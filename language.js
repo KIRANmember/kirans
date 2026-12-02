@@ -75,7 +75,6 @@
   const setLanguage = lang => {
     localStorage.setItem("pillmate-language",lang);
     document.documentElement.lang=lang==="hi"?"hi":lang==="gu"?"gu":"en";
-    document.querySelectorAll("[data-pillmate-language-menu]").forEach(x=>x.remove());
     const dict=translations[lang];
     document.querySelectorAll("body *").forEach(el=>{
       if(el.childNodes.length)el.childNodes.forEach(translateNode);
@@ -89,8 +88,7 @@
     });
     const button=document.getElementById("pillmate-language-button");
     if(button)button.textContent=lang==="hi"?"भाषा: हिन्दी":lang==="gu"?"ભાષા: ગુજરાતી":"Language: English";
-    const menu=document.getElementById("pillmate-language-menu");
-    if(menu)menu.remove();
+
   };
   const addControl = () => {
     if(document.getElementById("pillmate-language-button"))return;
@@ -104,6 +102,8 @@
     button.onclick=()=>{menu.hidden=!menu.hidden;};
     wrap.append(button,menu);document.body.appendChild(wrap);
   };
+  const nativeAlert=window.alert.bind(window);
+  window.alert=(message)=>nativeAlert(translate(String(message)));
   const start=()=>{
     addControl();
     setLanguage(current());
