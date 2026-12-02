@@ -39,9 +39,13 @@
     .nav-links { display: flex; gap: 27px; align-items: center; font-size: .8rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
     .nav-links a { opacity: .8; transition: opacity .2s; }
     .nav-links a:hover { opacity: 1; }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }\n    .login-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 9px 16px; border: 1px solid var(--gold); border-radius: 999px; color: var(--ink); background: var(--gold); font-size: .76rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; transition: transform .18s, background .18s; }\n    .login-button:hover { transform: translateY(-2px); background: #ffe18a; }\n    .sound-button { display: inline-flex; gap: 7px; align-items: center; border: 1px solid #ffffff77; padding: 10px 13px; color: inherit; border-radius: 999px; background: #ffffff12; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; backdrop-filter: blur(10px); }
-    .sound-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #ffd24d22; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
 
+    .nav-pillmate { width: 39px; height: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; align-content: center; padding: 5px; border: 1px solid #ffffff77; border-radius: 9px; background: #ffffff12; transform: perspective(90px) rotateX(8deg); transition: transform .18s, background .18s; }
+    .nav-pillmate span { display: block; min-width: 0; aspect-ratio: 1; border-radius: 3px; background: var(--gold); box-shadow: inset 0 -1px 0 #d99715; }
+    .nav-pillmate span:nth-child(3n + 2), .nav-pillmate span:nth-child(5) { background: #ffc8a6; }
+    .nav-pillmate:hover { transform: perspective(90px) rotateX(8deg) translateY(-2px); background: #ffffff22; }
+\n    .login-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 9px 16px; border: 1px solid var(--gold); border-radius: 999px; color: var(--ink); background: var(--gold); font-size: .76rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; transition: transform .18s, background .18s; }\n    .login-button:hover { transform: translateY(-2px); background: #ffe18a; }\n
     .hero { position: relative; min-height: 780px; display: grid; place-items: center; padding: 140px 0 80px; color: #fff; overflow: hidden; background: radial-gradient(circle at 50% 32%, #574b91 0, #33285f 31%, #1c1637 72%); }
     .hero::before { content: ""; position: absolute; inset: 0; opacity: .72; background-image: radial-gradient(#fff 1px, transparent 1px), radial-gradient(#fff 1px, transparent 1px); background-size: 78px 78px, 103px 103px; background-position: 9px 19px, 45px 61px; mask-image: linear-gradient(to bottom, #000, transparent 89%); }
     .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 36px; position: relative; z-index: 2; }
@@ -468,7 +472,7 @@
       .contact-grid { gap: 35px; } .contact-form { border-radius: 23px 23px 0 0; }
       .evolution { height: 190vh; } .evolution-grid { grid-template-columns: 1fr; gap: 0; } .evolution-copy { padding-top: 68px; } .evolution-copy p { min-height: 45px; } .evolution-figure { height: 430px; margin-top: -10px; } .evolution-tag { bottom: 0; }
     }
-    @media (max-width: 500px) { .shell { width: min(100% - 30px, 540px); } nav { padding-top: 17px; } .sound-button { font-size: 0; min-width: 38px; padding: 10px; justify-content: center; } .scene { transform: scale(.8); margin: -30px -10% -45px; } .hero { min-height: 810px; } .evolution-copy { padding-top: 52px; } .evolution-figure { transform: scale(.82); margin: -25px -10% 0; } .demo-box { transform: rotateX(54deg) rotateZ(-18deg) scale(.88); margin-top: -20px; } .sim-buttons { flex-wrap: wrap; justify-content: center; } .footer { align-items: start; flex-direction: column; } }
+    @media (max-width: 500px) { .shell { width: min(100% - 30px, 540px); } nav { padding-top: 17px; } .scene { transform: scale(.8); margin: -30px -10% -45px; } .hero { min-height: 810px; } .evolution-copy { padding-top: 52px; } .evolution-figure { transform: scale(.82); margin: -25px -10% 0; } .demo-box { transform: rotateX(54deg) rotateZ(-18deg) scale(.88); margin-top: -20px; } .sim-buttons { flex-wrap: wrap; justify-content: center; } .footer { align-items: start; flex-direction: column; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   
     /* PillMate hero orbit: replace decorative gems with medicine capsules */
@@ -869,7 +873,7 @@
   <div class="nav-wrap"><nav class="shell">
     <a class="logo" href="#top" aria-label="PillMate home"><span class="logo-mark"></span>PillMate</a>
     <div class="nav-links"><a href="#how">How it works</a><a href="#demo">Try PillMate</a><a href="#offer">Get PillMate</a><a href="#contact">Contact</a></div>
-    <div class="nav-actions"><a class="login-button" href="/auth/login.html">Log in</a><button class="sound-button" id="globalSound" type="button" aria-label="Play a gentle PillMate chime"><span class="sound-dot"></span>sound on</button></div>
+    <div class="nav-actions"><a class="login-button" href="/auth/login.html">Log in</a><a class="nav-pillmate" href="#demo" aria-label="Explore the PillMate box" title="Explore PillMate"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></a></div>
   </nav></div>
 
   <main id="main">
@@ -1078,7 +1082,7 @@
       setTimeout(() => selectedSlot.classList.remove('open'), 1900);
     }
     testButton.addEventListener('click', startAlarm); takeButton.addEventListener('click', takeDose);
-    document.getElementById('globalSound').addEventListener('click', () => playChime(1));
+
 
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); }), { threshold: .12 });
     document.querySelectorAll('.scroll-in').forEach(item => observer.observe(item));
