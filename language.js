@@ -166,6 +166,12 @@
     }
   };
   const current = () => localStorage.getItem("pillmate-language") || "en";
+  const originalDocumentTitle = document.title;
+  const attributesFor = node => {
+    const attrs = ["placeholder", "title", "aria-label", "alt", "data-label"];
+    if ((node.tagName === "INPUT" && ["button", "submit", "reset"].includes(node.type)) || node.tagName === "BUTTON") attrs.push("value");
+    return attrs;
+  };
   const original = new WeakMap();
   const translate = value => {
     const dict = translations[current()];
@@ -188,7 +194,7 @@
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     if (["SCRIPT","STYLE","NOSCRIPT"].includes(node.tagName)) return;
-    for (const attr of ["placeholder","title","aria-label","alt","data-label"]) {
+    for (const attr of attributesFor(node)) {
       if(node.hasAttribute(attr)){
         const key="__pillmate_"+attr;
         if(!node.hasAttribute(key))node.setAttribute(key,node.getAttribute(attr));
@@ -201,10 +207,11 @@
   const setLanguage = lang => {
     localStorage.setItem("pillmate-language",lang);
     document.documentElement.lang=lang==="hi"?"hi":lang==="gu"?"gu":"en";
+    document.title = translate(originalDocumentTitle);
     const dict=translations[lang];
     document.querySelectorAll("body *").forEach(el=>{
       if(el.childNodes.length)el.childNodes.forEach(translateNode);
-      for(const attr of ["placeholder","title","aria-label","alt","data-label"]){
+      for(const attr of attributesFor(el)){
         if(el.hasAttribute(attr)){
           const key="__pillmate_"+attr;
           if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(attr));
@@ -229,7 +236,11 @@
     wrap.append(button,menu);const dashHeader=document.querySelector(".dash-top");if(dashHeader){dashHeader.appendChild(wrap);}else{document.body.appendChild(wrap);}
   };
   const nativeAlert=window.alert.bind(window);
+  const nativeConfirm=window.confirm.bind(window);
+  const nativePrompt=window.prompt.bind(window);
   window.alert=(message)=>nativeAlert(translate(String(message)));
+  window.confirm=(message)=>nativeConfirm(translate(String(message)));
+  window.prompt=(message,defaultValue)=>nativePrompt(translate(String(message)),defaultValue);
   const start=()=>{
     addControl();
     setLanguage(current());
