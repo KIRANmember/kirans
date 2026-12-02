@@ -219,14 +219,14 @@
   const addControl = () => {
     if(document.getElementById("pillmate-language-button"))return;
     const style=document.createElement("style");
-    style.textContent="#pillmate-language-wrap{position:fixed;z-index:99999;top:14px;right:16px;font:600 13px/1.2 system-ui,sans-serif;color:#201a3e}#pillmate-language-button{border:1px solid #bfa15f;border-radius:999px;background:#fffdf7;color:#201a3e;padding:10px 14px;box-shadow:0 4px 18px #0002;cursor:pointer;font:inherit}#pillmate-language-menu{position:absolute;right:0;top:calc(100% + 7px);min-width:155px;padding:6px;border:1px solid #bfa15f;border-radius:12px;background:#fffdf7;box-shadow:0 8px 28px #0003}#pillmate-language-menu button{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;text-align:left;color:#201a3e;font:inherit;cursor:pointer}#pillmate-language-menu button:hover{background:#eee7d8}body:has(.nav-wrap) #pillmate-language-wrap{top:18px;right:max(24px,calc((100vw - 1180px)/2 + 210px))}@media(max-width:700px){body:has(.nav-wrap) #pillmate-language-wrap{top:74px;right:16px}}";
+    style.textContent="#pillmate-language-wrap{position:fixed;z-index:99999;top:14px;right:16px;font:600 13px/1.2 system-ui,sans-serif;color:#201a3e}#pillmate-language-button{border:1px solid #bfa15f;border-radius:999px;background:#fffdf7;color:#201a3e;padding:10px 14px;box-shadow:0 4px 18px #0002;cursor:pointer;font:inherit}#pillmate-language-menu{position:absolute;right:0;top:calc(100% + 7px);min-width:155px;padding:6px;border:1px solid #bfa15f;border-radius:12px;background:#fffdf7;box-shadow:0 8px 28px #0003}#pillmate-language-menu button{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;text-align:left;color:#201a3e;font:inherit;cursor:pointer}#pillmate-language-menu button:hover{background:#eee7d8}body:has(.nav-wrap) #pillmate-language-wrap{top:18px;right:max(24px,calc((100vw - 1180px)/2 + 210px))}body:has(.dash-top) #pillmate-language-wrap{position:relative;top:auto;right:auto;margin-left:auto;flex:0 0 auto}@media(max-width:700px){body:has(.nav-wrap) #pillmate-language-wrap{top:74px;right:16px}}";
     document.head.appendChild(style);
     const wrap=document.createElement("div");wrap.id="pillmate-language-wrap";
     const button=document.createElement("button");button.id="pillmate-language-button";button.type="button";button.setAttribute("aria-label","Language");button.textContent="Language: English";
     const menu=document.createElement("div");menu.id="pillmate-language-menu";menu.hidden=true;menu.setAttribute("data-pillmate-language-menu","");
     [["en","English"],["hi","हिन्दी"],["gu","ગુજરાતી"]].forEach(([code,label])=>{const option=document.createElement("button");option.type="button";option.textContent=label;option.onclick=()=>{menu.hidden=true;setLanguage(code);};menu.appendChild(option);});
     button.onclick=()=>{menu.hidden=!menu.hidden;};
-    wrap.append(button,menu);document.body.appendChild(wrap);
+    wrap.append(button,menu);const dashHeader=document.querySelector(".dash-top");if(dashHeader){dashHeader.appendChild(wrap);}else{document.body.appendChild(wrap);}
   };
   const nativeAlert=window.alert.bind(window);
   window.alert=(message)=>nativeAlert(translate(String(message)));
