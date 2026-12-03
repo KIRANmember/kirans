@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0f18">
-<title>Dashboard | PillMate</title><link rel="stylesheet" href="/auth/auth.css">
+<title>Dashboard | MemoryMate</title><link rel="stylesheet" href="/auth/auth.css">
 <style>
 .dash{width:min(100%,980px)}.dash-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.dash-top .brand{margin:0;justify-content:flex-start}.signout,.secondary{border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);padding:10px 14px;font-weight:700;cursor:pointer}.welcome{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.muted{color:var(--muted);line-height:1.6}.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:20px}.panel h2{margin:0 0 8px;font-size:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.field select,.field input{width:100%;height:47px;padding:0 13px;border:1px solid var(--border);border-radius:9px;background:#0d0f18;color:var(--text);font:inherit}.field select:focus,.field input:focus{outline:1px solid var(--gold)}.field small{display:block;color:var(--muted);font-size:11px;margin-top:6px}.submit{width:100%;height:48px;border:0;border-radius:9px;background:var(--gold);color:#171717;font-weight:850;cursor:pointer}.med-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}.med-card{border:1px solid var(--border);border-radius:12px;padding:18px;background:#101321}.med-card h3{margin:0 0 8px}.count{font-size:28px;font-weight:800;color:var(--gold)}.pill-meta{font-size:13px;color:var(--muted);line-height:1.7}.alert{color:var(--danger);font-weight:700;font-size:12px;margin-top:10px}.success-note{color:var(--success)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.refill-form{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:14px}.refill-form label{flex:1;min-width:120px;color:var(--muted);font-size:12px}.refill-form input{display:block;width:100%;height:40px;margin-top:5px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:#0d0f18;color:var(--text);font:inherit}.refill-form button,.pharmacy-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-weight:700;text-decoration:none;cursor:pointer}.pharmacy-link{color:var(--gold)}.message{display:none}.message.show{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.empty{border:1px dashed var(--border);border-radius:10px;padding:20px;color:var(--muted);text-align:center}.voice-consent{display:flex;align-items:flex-start;gap:9px;margin:16px 0 8px;color:var(--text);font-size:13px;line-height:1.45}.voice-consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--gold)}.voice-note{font-size:12px;margin:10px 0 0}.device-connect{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:9px;background:var(--gold);color:#171717;font:inherit;font-weight:850;text-decoration:none;cursor:pointer;box-sizing:border-box}.device-connect:hover{filter:brightness(1.06)}.device-connect:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.device-connect-hint{font-size:13px;margin:12px 0 0;color:var(--muted);line-height:1.55}.device-connect-hint strong{color:var(--text)}@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:19px}.dash-top{align-items:flex-start}}
 .review-btn{border:1px solid var(--gold);border-radius:9px;background:rgba(191,161,95,.12);color:var(--gold);padding:10px 14px;font-weight:800;cursor:pointer}.review-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.review-stat{background:#101321;border:1px solid var(--border);border-radius:11px;padding:14px}.review-stat strong{display:block;font-size:25px;color:var(--gold)}.review-stat span,.dose-row small{font-size:11px;color:var(--muted)}.dose-list{display:grid;gap:9px;margin-top:14px}.dose-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;background:#101321;border:1px solid var(--border);border-radius:10px}.dose-row small{display:block;margin-top:4px}.dose-actions{display:flex;gap:6px;flex-wrap:wrap}.dose-actions button{border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);padding:7px 9px;cursor:pointer;font-size:12px}.dose-actions button[data-status=taken]{border-color:var(--success);color:var(--success)}.dose-actions button[data-status=missed]{border-color:var(--danger);color:var(--danger)}.review-note{padding:13px;border-radius:10px;background:rgba(191,161,95,.08);border:1px solid rgba(191,161,95,.25);color:var(--muted);font-size:13px;line-height:1.55}@media(max-width:600px){.review-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.dose-row{align-items:flex-start;flex-direction:column}}</style>
 </head>
 <body>
 <main class="auth-shell dash">
-<header class="dash-top"><a class="brand" href="/"><span class="brand-mark"></span>PillMate</a><button class="signout" id="signout" type="button">Log out</button></header>
-<section><p class="eyebrow">Your PillMate space</p><h1 class="welcome">Welcome, <span id="user-name">there</span></h1><p class="muted">Set up your medication routine and keep an eye on what needs refilling.</p></section>
+<header class="dash-top"><a class="brand" href="/"><span class="brand-mark"></span>MemoryMate</a><button class="signout" id="signout" type="button">Log out</button></header>
+<section><p class="eyebrow">Your MemoryMate space</p><h1 class="welcome">Welcome, <span id="user-name">there</span></h1><p class="muted">Set up your medication routine and keep an eye on what needs refilling.</p></section>
 <section class="panel" aria-labelledby="device-connect-title">
-<h2 id="device-connect-title">Connect your PillMate device</h2>
-<p class="muted">Open the local setup page to connect or configure your PillMate device.</p>
+<h2 id="device-connect-title">Connect your MemoryMate device</h2>
+<p class="muted">Open the local setup page to connect or configure your MemoryMate device.</p>
 <a class="device-connect" id="connect-pillmate-wifi" href="http://192.168.4.1/" target="_blank" rel="noopener noreferrer">
-<span aria-hidden="true">⌁</span> Connect PillMate Wi-Fi
+<span aria-hidden="true">⌁</span> Connect MemoryMate Wi-Fi
 </a>
-<p class="device-connect-hint" id="device-connect-hint" role="status" aria-live="polite">If the setup page does not open, connect your phone or computer to the <strong>PillMate Wi-Fi</strong> network, then select this button again.</p>
+<p class="device-connect-hint" id="device-connect-hint" role="status" aria-live="polite">If the setup page does not open, connect your phone or computer to the <strong>MemoryMate Wi-Fi</strong> network, then select this button again.</p>
 <div class="message" id="device-sync-message" role="status" aria-live="polite"></div>
 </section>
 <section class="panel">
@@ -25,15 +25,15 @@
 <form id="profile-form">
 <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required autocomplete="tel"><small>Include country code, for example +91 for India.</small></div>
 <div class="field"><label for="voice-phone">Caregiver phone for voice refill alerts</label><input id="voice-phone" name="voice-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"><small>Only this number can receive automated refill calls.</small></div>
-<label class="voice-consent"><input id="voice-consent" name="voice-consent" type="checkbox">I confirm that this caregiver has agreed to receive PillMate’s automated voice refill alerts about medication stock.</label>
-<p class="muted voice-note">Voice alerts stay off until PillMate’s call provider is configured. You can opt out at any time.</p>
+<label class="voice-consent"><input id="voice-consent" name="voice-consent" type="checkbox">I confirm that this caregiver has agreed to receive MemoryMate’s automated voice refill alerts about medication stock.</label>
+<p class="muted voice-note">Voice alerts stay off until MemoryMate’s call provider is configured. You can opt out at any time.</p>
 <button class="submit" type="submit" id="save-profile">Save contact preferences</button><button class="secondary" type="button" id="voice-opt-out" hidden>Stop voice refill calls</button><div class="message" id="profile-message" role="status"></div>
 </form>
 </section>
 
 <section class="panel" aria-labelledby="voice-record-title">
 <h2 id="voice-record-title">Record a voice reminder</h2>
-<p class="muted">Record a short spoken reminder for your PillMate device. You can listen before saving it to your account.</p>
+<p class="muted">Record a short spoken reminder for your MemoryMate device. You can listen before saving it to your account.</p>
 <div class="actions">
 <button class="submit" style="width:auto;padding:0 18px" id="voice-record-start" type="button">Start recording</button>
 <button class="secondary" id="voice-record-stop" type="button" disabled>Stop recording</button>
@@ -70,7 +70,7 @@
 (async()=>{
 const $=id=>document.getElementById(id);let sb,user,profile;
 const show=(id,msg,type="success")=>{const el=$(id);el.textContent=msg;el.className="message show "+type};
-const sendRefillEmail=async medicationId=>{try{const {data,error}=await sb.functions.invoke("send-refill-email",{body:{medication_id:medicationId}});if(error)console.warn("PillMate refill email could not be sent:",error.message);return {data,error};}catch(error){console.warn("PillMate refill email could not be sent:",error);return {error};}};
+const sendRefillEmail=async medicationId=>{try{const {data,error}=await sb.functions.invoke("send-refill-email",{body:{medication_id:medicationId}});if(error)console.warn("MemoryMate refill email could not be sent:",error.message);return {data,error};}catch(error){console.warn("MemoryMate refill email could not be sent:",error);return {error};}};
 const PILLMATE_PENDING_SYNC_KEY="pillmate_pending_drawer_sync_v1";
 const parseOptionalNumber=(value,integer=false)=>{if(value===null||value==="")return null;const n=Number(value);return Number.isFinite(n)&&n>0&&(!integer||Number.isInteger(n))?n:NaN};
 const syncParams=window.location.hash.startsWith("#pillmate_sync=")
@@ -104,7 +104,7 @@ if(syncParams.get("pillmate_sync")==="1"){
       reminderTimes,scheduleMode,dayPattern,dosesPerDay,pillsPerDose,firstDoseTime,hourInterval,updatedAt
     }));
   }else{
-    sessionStorage.setItem(PILLMATE_PENDING_SYNC_KEY,JSON.stringify({error:"The PillMate setup data is incomplete or invalid. Please return to the device setup page and check the medicine details."}));
+    sessionStorage.setItem(PILLMATE_PENDING_SYNC_KEY,JSON.stringify({error:"The MemoryMate setup data is incomplete or invalid. Please return to the device setup page and check the medicine details."}));
   }
   // Remove the payload from the address bar after preserving it for login and sync.
   window.history.replaceState({},document.title,window.location.pathname);
@@ -143,15 +143,15 @@ if(pendingSync){
       if(syncError)throw syncError;
       if(payload.pillsPutIn<=Math.ceil(payload.pillsPutIn*.1)){const {data:syncMed}=await sb.from("medications").select("id").eq("user_id",user.id).eq("drawer_number",payload.drawer).maybeSingle();if(syncMed?.id)void sendRefillEmail(syncMed.id);}
       sessionStorage.removeItem(PILLMATE_PENDING_SYNC_KEY);
-      show("device-sync-message","Drawer "+payload.drawer+" — "+payload.medName+" and its "+payload.reminderTimes.join(", ")+" reminder schedule saved to your PillMate dashboard.");
+      show("device-sync-message","Drawer "+payload.drawer+" — "+payload.medName+" and its "+payload.reminderTimes.join(", ")+" reminder schedule saved to your MemoryMate dashboard.");
     }
   }catch(syncError){
-    show("device-sync-message","Could not save the PillMate medicine details: "+(syncError.message||"Please try again."),"error");
+    show("device-sync-message","Could not save the MemoryMate medicine details: "+(syncError.message||"Please try again."),"error");
   }
 }
 await loadMeds();
 await loadVoiceRecordings();
-$("connect-pillmate-wifi").addEventListener("click",()=>{$("device-connect-hint").textContent="Opening the PillMate setup page. If it does not load, connect your phone or computer to the PillMate Wi-Fi network and try again.";});
+$("connect-pillmate-wifi").addEventListener("click",()=>{$("device-connect-hint").textContent="Opening the MemoryMate setup page. If it does not load, connect your phone or computer to the MemoryMate Wi-Fi network and try again.";});
 $("signout").onclick=async()=>{await sb.auth.signOut();location.replace("/auth/login.html")};
 $("profile-form").onsubmit=async e=>{e.preventDefault();const phone=$("phone").value.trim(),voicePhone=$("voice-phone").value.trim(),hasConsent=$("voice-consent").checked;if(!/^\+[1-9]\d{7,14}$/.test(phone)){show("profile-message","Enter a valid WhatsApp number with country code, e.g. +919876543210.","error");return}if(voicePhone&&!/^\+[1-9]\d{7,14}$/.test(voicePhone)){show("profile-message","Enter a valid caregiver number with country code, e.g. +919876543210.","error");return}if(hasConsent&&!voicePhone){show("profile-message","Enter the caregiver’s voice-call number before recording consent.","error");return}const now=new Date().toISOString(),phoneChanged=voicePhone!==profile?.voice_call_phone;const consentAt=hasConsent?(phoneChanged?now:(profile?.voice_call_consent_at||now)):null;const optedOutAt=hasConsent?null:(voicePhone?(profile?.voice_call_opted_out_at||now):null);const {data:savedProfile,error}=await sb.from("profiles").upsert({id:user.id,full_name:user.user_metadata?.full_name||"",whatsapp_phone:phone,voice_call_phone:voicePhone||null,voice_call_consent_at:consentAt,voice_call_consent_version:hasConsent?"2026-11-17":null,voice_call_opted_out_at:optedOutAt}).select("whatsapp_phone,voice_call_phone,voice_call_consent_at,voice_call_consent_version,voice_call_opted_out_at").single();if(error)throw error;profile=savedProfile;$("voice-opt-out").hidden=!hasConsent;show("profile-message",hasConsent?"Caregiver voice-call consent saved.":"WhatsApp number saved; voice calls are opted out.")};
 $("voice-opt-out").onclick=async()=>{const {data:savedProfile,error}=await sb.from("profiles").update({voice_call_opted_out_at:new Date().toISOString()}).eq("id",user.id).select("whatsapp_phone,voice_call_phone,voice_call_consent_at,voice_call_consent_version,voice_call_opted_out_at").single();if(error){show("profile-message",error.message,"error");return}profile=savedProfile;$("voice-consent").checked=false;$("voice-opt-out").hidden=true;show("profile-message","Voice refill calls have been turned off.")};
@@ -231,7 +231,7 @@ voiceSave.onclick=async()=>{
     if(metaError){await sb.storage.from("pillmate-voice-reminders").remove([path]);throw metaError;}
     $("voice-record-name").value="";voiceBlob=null;voiceChunks=[];voicePreview.pause();voicePreview.removeAttribute("src");voicePreview.load();voicePreview.hidden=true;
     show("voice-record-message","Voice reminder saved as 16 kHz mono WAV audio.");
-    setVoiceStatus("Saved. Download this WAV file when you are ready to transfer it to PillMate-S3.");
+    setVoiceStatus("Saved. Download this WAV file when you are ready to transfer it to MemoryMate-S3.");
     await loadVoiceRecordings();
   }catch(error){voiceSave.disabled=false;show("voice-record-message","Could not save recording: "+(error.message||"Please try again."),"error");setVoiceStatus("Your recording is still available to retry.");}
 };
@@ -243,7 +243,7 @@ async function loadVoiceRecordings(){
   const rows=await Promise.all(data.map(async item=>{
     const {data:signed,error:signedError}=await sb.storage.from("pillmate-voice-reminders").createSignedUrl(item.storage_path,3600);
     if(signedError)return '<article class="med-card"><h3>'+escapeHtml(item.label)+'</h3><p class="pill-meta">Audio preview unavailable: '+escapeHtml(signedError.message)+'</p></article>';
-    return '<article class="med-card"><h3>'+escapeHtml(item.label)+'</h3><p class="pill-meta">'+new Date(item.created_at).toLocaleString()+' · '+escapeHtml(item.mime_type||"audio")+'</p><audio controls preload="none" src="'+escapeHtml(signed.signedUrl)+'" style="width:100%"></audio><p><a class="pharmacy-link" href="'+escapeHtml(signed.signedUrl)+'" download="'+escapeHtml(item.label.replace(/[^a-z0-9_-]+/gi,"-")||"pillmate-reminder")+'.wav">Download WAV for PillMate-S3</a></p></article>';
+    return '<article class="med-card"><h3>'+escapeHtml(item.label)+'</h3><p class="pill-meta">'+new Date(item.created_at).toLocaleString()+' · '+escapeHtml(item.mime_type||"audio")+'</p><audio controls preload="none" src="'+escapeHtml(signed.signedUrl)+'" style="width:100%"></audio><p><a class="pharmacy-link" href="'+escapeHtml(signed.signedUrl)+'" download="'+escapeHtml(item.label.replace(/[^a-z0-9_-]+/gi,"-")||"pillmate-reminder")+'.wav">Download WAV for MemoryMate-S3</a></p></article>';
   }));
   host.innerHTML=rows.join("");
 }
@@ -271,7 +271,7 @@ async function loadWeeklyReview(){
 
 async function loadMeds(){const {data,error}=await sb.from("medications").select("*").eq("user_id",user.id).eq("active",true).order("created_at",{ascending:false});if(error){$("med-list").innerHTML='<div class="empty">Database setup is needed before medications can be saved. Run the SQL setup file in Supabase.</div>';return}
 if(!data.length){$("med-list").innerHTML='<div class="empty">No medications added yet. Add your first medication above.</div>';return}
-$("med-list").innerHTML=data.map(m=>{const threshold=Math.ceil(Number(m.total_pills)*.1),low=Number(m.pills_remaining)<=threshold;return '<article class="med-card"><h3>'+escapeHtml(m.medicine_name)+'</h3><div class="count">'+Number(m.pills_remaining)+' pills left</div><div class="pill-meta">'+(m.drawer_number?'PillMate drawer: '+m.drawer_number+'<br>':'')+'Pack size: '+m.total_pills+'<br>Daily dose: '+m.daily_dose+' pill(s)'+(m.pills_on_dose_day?' on dose day: '+m.pills_on_dose_day:'')+(m.interval_days?'<br>Every '+m.interval_days+' day(s)':'')+(m.course_days?'<br>Course duration: '+m.course_days+' day(s)':'')+(m.schedule_mode?'<br>Schedule: '+(m.schedule_mode==="hourly_interval"?'Every '+m.hour_interval+' hours':'Fixed daily times'):'')+(m.day_pattern?'<br>Day pattern: '+({daily:'Every day',alternate:'Alternate days',weekly:'Weekly',custom_days:'Every '+m.interval_days+' days'}[m.day_pattern]||m.day_pattern):'')+'<br>Refill alert at: '+threshold+' or fewer<br>Reminder times: '+(m.reminder_times?.length?m.reminder_times.join(", "):"Not set")+'</div>'+(low?'<div class="alert">Refill soon — you are at or below your 10% threshold.</div>':'')+'<div class="actions"><button class="secondary" data-demo="'+m.id+'">Demo: simulate one day</button><a class="pharmacy-link" href="https://www.1mg.com/" target="_blank" rel="noopener noreferrer">Find a Pharmacy</a></div><form class="refill-form" data-refill="'+m.id+'"><label>Pills received<input name="quantity" type="number" min="1" step="1" required placeholder="e.g. 30"></label><button type="submit">Record refill</button></form></article>'}).join("");
+$("med-list").innerHTML=data.map(m=>{const threshold=Math.ceil(Number(m.total_pills)*.1),low=Number(m.pills_remaining)<=threshold;return '<article class="med-card"><h3>'+escapeHtml(m.medicine_name)+'</h3><div class="count">'+Number(m.pills_remaining)+' pills left</div><div class="pill-meta">'+(m.drawer_number?'MemoryMate drawer: '+m.drawer_number+'<br>':'')+'Pack size: '+m.total_pills+'<br>Daily dose: '+m.daily_dose+' pill(s)'+(m.pills_on_dose_day?' on dose day: '+m.pills_on_dose_day:'')+(m.interval_days?'<br>Every '+m.interval_days+' day(s)':'')+(m.course_days?'<br>Course duration: '+m.course_days+' day(s)':'')+(m.schedule_mode?'<br>Schedule: '+(m.schedule_mode==="hourly_interval"?'Every '+m.hour_interval+' hours':'Fixed daily times'):'')+(m.day_pattern?'<br>Day pattern: '+({daily:'Every day',alternate:'Alternate days',weekly:'Weekly',custom_days:'Every '+m.interval_days+' days'}[m.day_pattern]||m.day_pattern):'')+'<br>Refill alert at: '+threshold+' or fewer<br>Reminder times: '+(m.reminder_times?.length?m.reminder_times.join(", "):"Not set")+'</div>'+(low?'<div class="alert">Refill soon — you are at or below your 10% threshold.</div>':'')+'<div class="actions"><button class="secondary" data-demo="'+m.id+'">Demo: simulate one day</button><a class="pharmacy-link" href="https://www.1mg.com/" target="_blank" rel="noopener noreferrer">Find a Pharmacy</a></div><form class="refill-form" data-refill="'+m.id+'"><label>Pills received<input name="quantity" type="number" min="1" step="1" required placeholder="e.g. 30"></label><button type="submit">Record refill</button></form></article>'}).join("");
 data.filter(m=>Number(m.pills_remaining)<=Math.ceil(Number(m.total_pills)*.1)).forEach(m=>void sendRefillEmail(m.id));
 document.querySelectorAll("[data-refill]").forEach(form=>form.onsubmit=async e=>{e.preventDefault();const m=data.find(x=>x.id===form.dataset.refill);const quantity=Number(new FormData(form).get("quantity"));if(!Number.isInteger(quantity)||quantity<1){alert("Enter the number of pills received.");return}const next=Number(m.pills_remaining)+quantity,threshold=Math.ceil(Number(m.total_pills)*.1),updates={pills_remaining:next};if(next>threshold)updates.refill_email_sent_at=null;const {error}=await sb.from("medications").update(updates).eq("id",m.id).eq("user_id",user.id);if(error){alert(error.message);return}await loadMeds()});
 document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=async()=>{const m=data.find(x=>x.id===b.dataset.demo);const next=Math.max(0,Number(m.pills_remaining)-Number(m.daily_dose)),threshold=Math.ceil(Number(m.total_pills)*.1),crossed=Number(m.pills_remaining)>threshold&&next<=threshold;const {error}=await sb.from("medications").update({pills_remaining:next}).eq("id",m.id).eq("user_id",user.id);if(error){alert(error.message);return}if(crossed)void sendRefillEmail(m.id);await loadMeds()});
