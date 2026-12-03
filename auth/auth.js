@@ -2,7 +2,7 @@
   const configReady = () => window.PILLMATE_SUPABASE_URL && window.PILLMATE_SUPABASE_ANON_KEY && !window.PILLMATE_SUPABASE_URL.includes("YOUR_") && !window.PILLMATE_SUPABASE_ANON_KEY.includes("YOUR_");
   let client;
   const getClient = () => {
-    if (!configReady()) throw new Error("PillMate authentication is not connected yet. Supabase project settings need to be added.");
+    if (!configReady()) throw new Error("MemoryMate authentication is not connected yet. Supabase project settings need to be added.");
     if (!window.supabase?.createClient) throw new Error("Authentication library did not load. Please refresh and try again.");
     return client ||= window.supabase.createClient(window.PILLMATE_SUPABASE_URL, window.PILLMATE_SUPABASE_ANON_KEY);
   };
