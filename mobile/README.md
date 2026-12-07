@@ -10,6 +10,8 @@ React Native + Expo starter for the MemoryMate medication companion app.
 - Home overview backed by the signed-in user's medication records
 - Medication list and add-medication flow
 - Weekly dose history with taken / missed / skipped caregiver confirmations
+- Local phone stock alerts at 5 tablets remaining and at 3 days of estimated supply
+- Per-medicine stock decrement and refill controls; scheduled alerts are recalculated when stock is updated
 - Device and profile sections reserved for the existing dashboard workflows
 
 ## Setup
@@ -34,6 +36,14 @@ React Native + Expo starter for the MemoryMate medication companion app.
 ## Backend
 
 This app uses the existing Supabase project and existing tables. It does not create, alter, or delete database objects. Row Level Security remains responsible for user data isolation.
+
+## Low-stock notifications
+
+- Uses Expo local notifications, which are supported in Expo Go on Android.
+- The default fixed threshold is 5 tablets; the supply threshold is 3 days.
+- The app estimates days remaining from the `daily_dose` field, which is entered as tablets consumed per day.
+- Use **Record 1 used** after each tablet consumed and **Refill** after restocking so the local schedule stays accurate.
+- These are device-local scheduled alerts. They do not yet provide remote push notifications or cross-device delivery when stock is changed outside this phone.
 
 ## Next implementation stages
 
