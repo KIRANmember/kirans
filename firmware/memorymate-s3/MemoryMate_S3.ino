@@ -131,11 +131,15 @@ bool openScheduledDrawer(int drawer) {
     Serial.println("Skipped dose: another drawer cycle is active");
     return false;
   }
+  if (!sendC3Command("/beep/start")) {
+    lastMotionEvent = "Dose skipped: C3 beeper controller is offline";
+    Serial.println(lastMotionEvent);
+    return false;
+  }
   moveDrawer(index, openAngles[index]);
   activeDrawer = index;
   closePending = false;
   reminderActive = true;
-  sendC3Command("/beep/start");
   lastMotionEvent = "Drawer " + String(drawer) + " opened; waiting for motion";
   Serial.println(lastMotionEvent);
   return true;
@@ -328,8 +332,12 @@ void handleServo() {
   sendJson(200, "{\"ok\":true}");
 }
 void handleReminderStart() {
-  reminderActive = true;
   c3BeepingKnown = sendC3Command("/beep/start");
+  if (!c3BeepingKnown) {
+    sendJson(503, "{\"error\":\"C3 beeper controller is offline\"}");
+    return;
+  }
+  reminderActive = true;
   sendJson(200, "{\"ok\":true,\"reminderActive\":true}");
 }
 void handleReminderStop() {
