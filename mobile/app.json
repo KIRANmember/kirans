@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "MemoryMate",
+    "slug": "memorymate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F5F9FC"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.thekiran.memorymate"
+    },
+    "android": {
+      "package": "in.thekiran.memorymate",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
