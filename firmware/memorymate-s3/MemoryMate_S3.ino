@@ -245,7 +245,7 @@ void handleStatus() {
 void handleTimeSync() {
   DynamicJsonDocument doc(256);
   if (deserializeJson(doc, server.arg("plain"))) { sendJson(400, "{\"error\":\"Invalid JSON\"}"); return; }
-  long long epochMs = doc["epochMs"] | 0LL;
+  long long epochMs = doc["epochMs"].as<long long>();
   if (epochMs < 1700000000000LL) { sendJson(400, "{\"error\":\"Invalid phone time\"}"); return; }
   timeval tv;
   tv.tv_sec = (time_t)(epochMs / 1000LL);
@@ -272,7 +272,11 @@ void handleScheduleSync() {
     }
     for (JsonVariant v : item["times"].as<JsonArray>()) {
       const char *t = v.as<const char *>();
-      if (!t || strlen(t) != 5 || t[2] != ':' || t[0] < '0' || t[0] > '2' || t[1] < '0' || t[1] > '9' || t[3] < '0' || t[3] > '5' || t[4] < '0' || t[4] > '9') {
+      if (!t || strlen(t) != 5 || t[2] != ':' ||
+          !isDigit(t[0]) || !isDigit(t[1]) ||
+          !isDigit(t[3]) || !isDigit(t[4]) ||
+          String(t).substring(0, 2).toInt() > 23 ||
+          String(t).substring(3, 5).toInt() > 59) {
         sendJson(400, "{\"error\":\"Reminder times must use HH:MM 24-hour format\"}"); return;
       }
     }
