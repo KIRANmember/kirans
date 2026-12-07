@@ -11,7 +11,7 @@ This folder contains a staged firmware implementation based on the S3 and C3 sou
 
 ## Important hardware safety
 
-Automatic drawer movement is disabled until each drawer's open and closed angles are calibrated. Do not guess these values. Keep the drawer mechanism clear during manual servo calibration. The API will not automatically move an uncalibrated drawer.
+The configured starting positions are 70 degrees open and 140 degrees closed for each drawer. Keep the drawer mechanism clear and verify these positions physically on each drawer before relying on automatic dispensing. The app also pre-fills these values in Drawer calibration; save them to the S3.
 
 The current implementation treats PIR as a motion event only. It does not infer that medicine was swallowed. The app must still ask the user to confirm a dose.
 
