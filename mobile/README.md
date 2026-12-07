@@ -12,6 +12,7 @@ React Native + Expo starter for the MemoryMate medication companion app.
 - Weekly dose history with taken / missed / skipped caregiver confirmations
 - Local phone stock alerts at 5 tablets remaining and at 3 days of estimated supply
 - Per-medicine stock adjustment and refill controls; scheduled alerts are recalculated when stock is updated
+- A **Send test notification** button in Profile to trigger an immediate test alert without waiting for a stock threshold
 - Device and profile sections reserved for the existing dashboard workflows
 
 ## Setup
