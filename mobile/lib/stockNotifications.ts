@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
-import { Platform } from 'react-native';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -22,15 +21,8 @@ export type StockMedication = {
 };
 
 export async function prepareStockNotifications() {
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('stock-alerts', {
-      name: 'Medicine stock alerts',
-      importance: Notifications.AndroidImportance.HIGH,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#1676B8',
-    });
-  }
-
+  // Expo Go SDK 58 has a known Android bug in explicit notification-channel
+  // operations. Let expo-notifications use Android's fallback channel instead.
   const permissions = await Notifications.getPermissionsAsync();
   if (!permissions.granted) {
     const requested = await Notifications.requestPermissionsAsync();
