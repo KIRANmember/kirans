@@ -370,8 +370,9 @@ void setup() {
   for (int i = 0; i < 4; i++) {
     String openKey = "op" + String(i + 1);
     String closeKey = "cl" + String(i + 1);
-    openAngles[i] = preferences.getInt(openKey.c_str(), -1);
-    closedAngles[i] = preferences.getInt(closeKey.c_str(), -1);
+    // User-specified starting positions: 70 degrees open, 140 degrees closed.
+    openAngles[i] = preferences.getInt(openKey.c_str(), 70);
+    closedAngles[i] = preferences.getInt(closeKey.c_str(), 140);
   }
   setenv("TZ", "IST-5:30", 1);
   tzset();
