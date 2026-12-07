@@ -150,7 +150,7 @@ void closeActiveDrawer() {
 }
 
 void checkPIR() {
-  if (!reminderActive || activeDrawer < 0 || closePending) {
+  if (!reminderActive || closePending) {
     pirHighSince = 0;
     return;
   }
@@ -158,10 +158,14 @@ void checkPIR() {
     if (pirHighSince == 0) pirHighSince = millis();
     if (millis() - pirHighSince >= PIR_CONFIRM_MS) {
       motionEventCount++;
-      lastMotionEvent = "Motion detected; reminder stopped; drawer closing in 10 seconds";
       stopReminder();
-      closePending = true;
-      closeAt = millis() + CLOSE_AFTER_MOTION_MS;
+      if (activeDrawer >= 0) {
+        lastMotionEvent = "Motion detected; reminder stopped; drawer closing in 10 seconds";
+        closePending = true;
+        closeAt = millis() + CLOSE_AFTER_MOTION_MS;
+      } else {
+        lastMotionEvent = "Motion detected; manual reminder stopped";
+      }
       pirHighSince = 0;
     }
   } else {
