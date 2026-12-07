@@ -121,3 +121,19 @@ export async function refreshStockNotifications(
   const stale = allKeys.filter((key) => key.startsWith(prefix) && !activeKeys.has(key));
   if (stale.length) await AsyncStorage.multiRemove(stale);
 }
+
+
+export async function sendTestStockNotification() {
+  const granted = await prepareStockNotifications();
+  if (!granted) return false;
+
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: 'MemoryMate test notification',
+      body: 'Great! Phone notifications are working. Your medicine stock alerts can appear here.',
+      data: { kind: 'memorymate-test' },
+    },
+    trigger: null,
+  });
+  return true;
+}
