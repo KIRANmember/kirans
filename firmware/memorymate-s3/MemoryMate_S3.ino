@@ -205,8 +205,7 @@ void checkScheduledDoses() {
       uint32_t lastDay = preferences.getUInt(key, 0);
       uint32_t todayNumber = (uint32_t)(now.tm_year + 1900) * 10000UL + (uint32_t)(now.tm_mon + 1) * 100UL + (uint32_t)now.tm_mday;
       if (lastDay == todayNumber) continue;
-      preferences.putUInt(key, todayNumber);
-      openScheduledDrawer(drawer);
+      if (openScheduledDrawer(drawer)) preferences.putUInt(key, todayNumber);
     }
   }
 }
@@ -226,7 +225,12 @@ void handleStatus() {
   doc["localTime"] = timeBuffer;
   doc["reminderActive"] = reminderActive;
   doc["activeDrawer"] = activeDrawer >= 0 ? activeDrawer + 1 : 0;
-  doc["scheduleCount"] = deserializeJson(doc["scheduleCount"], schedulesJson) == DeserializationError::Ok ? 0 : 0;
+  DynamicJsonDocument scheduleDoc(8192);
+  if (!deserializeJson(scheduleDoc, schedulesJson)) {
+    doc["scheduleCount"] = scheduleDoc["schedules"].size();
+  } else {
+    doc["scheduleCount"] = 0;
+  }
   JsonArray calibrated = doc.createNestedArray("calibratedDrawers");
   for (int i = 0; i < 4; i++) if (drawerCalibrated(i)) calibrated.add(i + 1);
   String output;
