@@ -120,16 +120,16 @@ void stopReminder() {
   }
 }
 
-void openScheduledDrawer(int drawer) {
+bool openScheduledDrawer(int drawer) {
   int index = drawer - 1;
   if (!drawerCalibrated(index)) {
-    Serial.printf("Skipped drawer %d: servo angles not calibrated\n", drawer);
+    Serial.printf("Skipped drawer %d: servo angles not calibrated\\n", drawer);
     lastMotionEvent = "Dose skipped: drawer not calibrated";
-    return;
+    return false;
   }
   if (reminderActive || activeDrawer >= 0) {
     Serial.println("Skipped dose: another drawer cycle is active");
-    return;
+    return false;
   }
   moveDrawer(index, openAngles[index]);
   activeDrawer = index;
@@ -138,8 +138,8 @@ void openScheduledDrawer(int drawer) {
   sendC3Command("/beep/start");
   lastMotionEvent = "Drawer " + String(drawer) + " opened; waiting for motion";
   Serial.println(lastMotionEvent);
+  return true;
 }
-
 void closeActiveDrawer() {
   if (activeDrawer < 0) return;
   int index = activeDrawer;
