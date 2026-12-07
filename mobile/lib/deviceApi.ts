@@ -72,6 +72,20 @@ export async function syncDeviceSchedules(baseUrl: string, medications: DeviceMe
   return { ...scheduleResult, skipped: medications.length - eligible.length };
 }
 
+export function moveServo(baseUrl: string, drawer: number, angle: number) {
+  if (!Number.isInteger(drawer) || drawer < 1 || drawer > 4) {
+    throw new Error('Drawer number must be between 1 and 4.');
+  }
+  if (!Number.isInteger(angle) || angle < 0 || angle > 180) {
+    throw new Error('Servo angle must be between 0 and 180.');
+  }
+  return request<{ ok: boolean }>(
+    baseUrl,
+    `/api/servo?index=${drawer - 1}&angle=${angle}`,
+    'POST',
+  );
+}
+
 export function saveDrawerCalibration(
   baseUrl: string,
   drawer: number,
