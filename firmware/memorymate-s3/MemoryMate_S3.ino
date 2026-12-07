@@ -324,7 +324,6 @@ void handleServo() {
   sendJson(200, "{\"ok\":true}");
 }
 void handleReminderStart() {
-  if (activeDrawer < 0) { sendJson(409, "{\"error\":\"No scheduled drawer is active; manual reminder only\"}"); return; }
   reminderActive = true;
   c3BeepingKnown = sendC3Command("/beep/start");
   sendJson(200, "{\"ok\":true,\"reminderActive\":true}");
