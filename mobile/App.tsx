@@ -41,7 +41,7 @@ return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content"/><ScrollV
 function Shell({session}:{session:Session}){const [tab,T]=useState<Tab>('Home'),[meds,M]=useState<Med[]>([]),[logs,L]=useState<Log[]>([]),[busy,B]=useState(true),[adding,A]=useState(false),[name,N]=useState(''),[stock,S]=useState(''),[dose,D]=useState('1'),[times,Q]=useState('09:00'),[drawer,W]=useState('');
 const [,setClockTick]=useState(Date.now());
 const [deviceUrl,setDeviceUrl]=useState('memorymate-s3.local'),[deviceStatus,setDeviceStatus]=useState<any>(null),[deviceMessage,setDeviceMessage]=useState('Not connected'),[deviceBusy,setDeviceBusy]=useState(false);
-const [openAngles,setOpenAngles]=useState(['','','','']),[closedAngles,setClosedAngles]=useState(['','','','']);
+const [openAngles,setOpenAngles]=useState(['70','70','70','70']),[closedAngles,setClosedAngles]=useState(['140','140','140','140']);
 useEffect(()=>{const timer=setInterval(()=>setClockTick(Date.now()),10000);return()=>clearInterval(timer)},[]);
 useEffect(()=>{AsyncStorage.getItem('memorymate:s3-url').then(value=>{if(value)setDeviceUrl(value)}).catch(()=>{});},[]);
 const first=(session.user.user_metadata?.full_name||session.user.email||'there').toString().split(/[ @]/)[0];
