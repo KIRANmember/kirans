@@ -26,7 +26,8 @@
         if(data.password!==data.confirmPassword) throw new Error("Your passwords do not match.");
         if(data.password.length<8) throw new Error("Use a password with at least 8 characters.");
         if(!data.terms) throw new Error("Please accept the Terms and Privacy Policy to continue.");
-        const {data:result,error}=await sb.auth.signUp({email:data.email.trim(),password:data.password,options:{data:{full_name:data.fullName.trim()},emailRedirectTo:location.origin+"/auth/login.html"}});
+        const accountRole=["patient","doctor","caregiver"].includes(data.accountRole)?data.accountRole:"patient";
+        const {data:result,error}=await sb.auth.signUp({email:data.email.trim(),password:data.password,options:{data:{full_name:data.fullName.trim(),account_role:accountRole},emailRedirectTo:location.origin+"/auth/login.html"}});
         if(error) throw error;
         showMessage(result.session ? "Your account is ready. You can now log in." : "Account created. Check your email for a verification link before logging in.","success");
         form.reset();
