@@ -37,6 +37,7 @@ create index if not exists care_access_links_access_user_status_idx
   on public.care_access_links(access_user_id, status);
 
 alter table public.care_access_links enable row level security;
+grant select on table public.care_access_links to authenticated;
 
 drop policy if exists "Patients can view their care links" on public.care_access_links;
 create policy "Patients can view their care links"
@@ -251,6 +252,12 @@ revoke all on function public.request_patient_care_access(text) from public;
 revoke all on function public.respond_to_patient_care_access(uuid, boolean, boolean, boolean, boolean) from public;
 revoke all on function public.revoke_patient_care_access(uuid) from public;
 revoke all on function public.has_active_patient_permission(uuid, text) from public;
+revoke all on function public.ensure_my_memorymate_profile() from anon;
+revoke all on function public.set_my_memorymate_account_role(text) from anon;
+revoke all on function public.request_patient_care_access(text) from anon;
+revoke all on function public.respond_to_patient_care_access(uuid, boolean, boolean, boolean, boolean) from anon;
+revoke all on function public.revoke_patient_care_access(uuid) from anon;
+revoke all on function public.has_active_patient_permission(uuid, text) from anon;
 grant execute on function public.ensure_my_memorymate_profile() to authenticated;
 grant execute on function public.set_my_memorymate_account_role(text) to authenticated;
 grant execute on function public.request_patient_care_access(text) to authenticated;
