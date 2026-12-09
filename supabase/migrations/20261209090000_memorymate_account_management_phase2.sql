@@ -63,7 +63,9 @@ for update to authenticated using (patient_id = (select auth.uid()))
 with check (patient_id = (select auth.uid()));
 revoke all on public.patient_notifications from anon;
 revoke insert, delete on public.patient_notifications from authenticated;
-grant select, update on public.patient_notifications to authenticated;
+grant select on public.patient_notifications to authenticated;
+revoke update on public.patient_notifications from authenticated;
+grant update (read_at) on public.patient_notifications to authenticated;
 revoke all on public.medication_change_audit from anon;
 revoke insert, update, delete on public.medication_change_audit from authenticated;
 grant select on public.medication_change_audit to authenticated;
@@ -237,6 +239,10 @@ as $
 $;
 revoke all on function private.has_active_patient_permission(uuid, text) from public, anon;
 grant execute on function private.has_active_patient_permission(uuid, text) to authenticated;
+
+drop policy if exists "Care team can read permitted medication audit" on public.medication_change_audit;
+create policy "Care team can read permitted medication audit" on public.medication_change_audit
+for select to authenticated using (private.has_active_patient_permission(patient_id, 'view_medications'));
 
 drop policy if exists "Care team can view approved medications" on public.medications;
 create policy "Care team can view approved medications" on public.medications

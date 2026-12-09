@@ -9,6 +9,7 @@ import {
 import { supabase } from './lib/supabase';
 
 const palette = { blue: '#1676B8', navy: '#173B59', muted: '#718496', line: '#E4EBF1', white: '#FFFFFF', soft: '#E8F3FA', green: '#16845E', red: '#C94A4A' };
+type DoseLog = { id: string; user_id: string; medication_id: string; scheduled_at: string; status: 'taken' | 'missed' | 'skipped'; confirmed_by: string | null };
 type AuditRow = { id: string; patient_id: string; medication_id: string; actor_user_id: string | null; actor_role: string | null; action: string; old_values: Record<string, unknown> | null; new_values: Record<string, unknown> | null; created_at: string };
 type Medication = { id: string; user_id: string; medicine_name: string; total_pills: number; pills_remaining: number; daily_dose: number; reminder_times: string[] | null; active: boolean; drawer_number: number | null };
 type Props = { session: Session; onBack: () => void };
@@ -23,6 +24,7 @@ export default function CareAccessScreen({ session, onBack }: Props) {
   const [notifications, setNotifications] = useState<PatientNotification[]>([]);
   const [medications, setMedications] = useState<Medication[]>([]);
   const [auditRows, setAuditRows] = useState<AuditRow[]>([]);
+  const [doseLogs, setDoseLogs] = useState<DoseLog[]>([]);
   const [busy, setBusy] = useState(true);
   const [working, setWorking] = useState(false);
   const [inviteRole, setInviteRole] = useState<'doctor' | 'caregiver'>('doctor');
@@ -59,9 +61,15 @@ export default function CareAccessScreen({ session, onBack }: Props) {
         const rows = (data || []) as Medication[];
         setMedications(rows);
         setEditValues(Object.fromEntries(rows.map(m => [m.id, { name: m.medicine_name, times: (m.reminder_times || []).join(', ') }])));
+        const { data: logs, error: logError } = await supabase.from('medication_dose_logs')
+          .select('id,user_id,medication_id,scheduled_at,status,confirmed_by')
+          .in('user_id', patientIds).order('scheduled_at', { ascending: false }).limit(50);
+        if (logError) throw logError;
+        setDoseLogs((logs || []) as DoseLog[]);
       } else {
         setMedications([]);
         setEditValues({});
+        setDoseLogs([]);
       }
     } catch (e) {
       Alert.alert('Care access', e instanceof Error ? e.message : 'Could not load care access.');
@@ -229,6 +237,10 @@ export default function CareAccessScreen({ session, onBack }: Props) {
           </> : null}
         </Card>)}
       </>}
+      {doseLogs.length ? <><Text style={{ color: palette.navy, fontWeight: '900', fontSize: 17, marginTop: 18 }}>Patient dose history</Text>{doseLogs.map(item => <Card key={item.id}>
+        <Text style={{ color: palette.navy, fontWeight: '800' }}>{medications.find(m => m.id === item.medication_id)?.medicine_name || 'Medication'} · {item.status.toUpperCase()}</Text>
+        <Text style={{ color: palette.muted, marginTop: 4 }}>Patient {item.user_id.slice(0,8)}… · {new Date(item.scheduled_at).toLocaleString()}</Text>
+      </Card>)}</> : null}
       {auditRows.length ? <><Text style={{ color: palette.navy, fontWeight: '900', fontSize: 17, marginTop: 18 }}>Medication change history</Text>{auditRows.map(item => <Card key={item.id}>
         <Text style={{ color: palette.navy, fontWeight: '800' }}>{item.action[0].toUpperCase()+item.action.slice(1)} · {item.actor_role || 'account'}</Text>
         <Text style={{ color: palette.muted, marginTop: 4 }}>Patient {item.patient_id.slice(0,8)}… · Actor {item.actor_user_id ? item.actor_user_id.slice(0,8)+'…' : 'system'} · {new Date(item.created_at).toLocaleString()}</Text>
