@@ -7,7 +7,7 @@ const init=()=>{
  let session=null,timer=null,roundToken=0;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const read=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(_){return[]}};
- const refresh=()=>{const rows=read();history.innerHTML=rows.length?rows.map(x=>{const total=Number(x.total)||0,correct=Number(x.correct)||0,rounds=Number(x.rounds)||0,accuracy=Number.isFinite(Number(x.accuracy))?Math.max(0,Math.min(100,Number(x.accuracy))):(total?Math.round(correct/total*100):0),date=x.date||"Previous session";return '<article class="brain-history-item"><strong>'+esc(x.name||"Brain game")+'</strong><span>'+esc(date)+'</span><span>'+rounds+' rounds · '+accuracy+'% accuracy</span></article>'}).join(""):'<p class="muted">Your completed game reports will appear here on this device.</p>'};
+ const refresh=()=>{const rows=read();history.innerHTML=rows.length?rows.map(x=>{const total=Number(x.total)||0,correct=Number(x.correct)||0,rounds=Number(x.rounds)||0,started=Number(x.startedRounds)||rounds,accuracy=Number.isFinite(Number(x.accuracy))?Math.max(0,Math.min(100,Number(x.accuracy))):(total?Math.round(correct/total*100):null),date=x.date||"Previous session",summary=rounds?rounds+" completed rounds · "+(accuracy===null?"Not scored":accuracy+"% accuracy"):started?started+" round started · Not scored":"No rounds completed";return '<article class="brain-history-item"><strong>'+esc(x.name||"Brain game")+'</strong><span>'+esc(date)+'</span><span>'+summary+'</span></article>'}).join(""):'<p class="muted">Your completed game reports will appear here on this device.</p>'};
  const shuffle=a=>[...a].sort(()=>Math.random()-.5);
  const stats=()=>'<div class="brain-session-stats"><span><b>'+session.rounds+'</b> rounds</span><span><b>'+session.correct+'/'+session.total+'</b> correct</span><span><b>Level '+session.level+'</b> reached</span></div>';
  const setArea=html=>{area.innerHTML=html;};
@@ -17,7 +17,7 @@ const init=()=>{
   if(!session)return;
   stopTimer();roundToken++;
   const elapsed=Math.max(1,Math.round((Date.now()-session.started)/1000)),accuracy=session.total?Math.round(session.correct/session.total*100):0;
-  const entry={name:session.name,rounds:session.rounds,correct:session.correct,total:session.total,accuracy,level:session.level,seconds:elapsed,date:new Date().toLocaleString()};
+  const entry={name:session.name,rounds:session.rounds,startedRounds:session.startedRounds||session.rounds,correct:session.correct,total:session.total,accuracy:session.total?accuracy:null,level:session.level,seconds:elapsed,date:new Date().toLocaleString()};
   const rows=read();rows.unshift(entry);try{localStorage.setItem(STORE,JSON.stringify(rows.slice(0,10)))}catch(_){}
   refresh();report.hidden=false;
   report.innerHTML='<h3>Your '+esc(session.name)+' wellness report</h3><h2>'+accuracy+'% accuracy</h2>'+stats()+'<p><strong>Time played:</strong> '+Math.floor(elapsed/60)+' min '+(elapsed%60)+' sec</p><p>You completed '+session.rounds+' rounds and reached level '+session.level+'. Each round became more challenging as you continued.</p><p><strong>Wellness note:</strong> This report summarises only this game session. It is not a measure of brain health and is not a medical or cognitive assessment.</p><button type="button" class="submit" id="brain-session-again">Play again</button>';
@@ -51,7 +51,7 @@ const init=()=>{
  };
  root.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>{
   if(session)return;
-  report.hidden=true;session={kind:b.dataset.game,name:b.dataset.game==="number"?"Number recall":b.dataset.game==="words"?"Word recall":"Pattern memory",started:Date.now(),level:0,rounds:0,correct:0,total:0};
+  report.hidden=true;session={kind:b.dataset.game,name:b.dataset.game==="number"?"Number recall":b.dataset.game==="words"?"Word recall":"Pattern memory",started:Date.now(),level:0,rounds:0,startedRounds:0,correct:0,total:0};
   beginRound();
  }));
  refresh();
