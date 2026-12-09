@@ -10,9 +10,9 @@
     #kiran-ai-disclaimer{margin:12px;padding:10px;border-radius:10px;background:#fff8e7;color:#6c5623;font-size:11px;line-height:1.45}
     #kiran-ai-messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
     .kiran-ai-msg{max-width:88%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
-    .kiran-ai-user{align-self:flex-end;background:#26764e;color:white}.kiran-ai-bot{align-self:flex-start;background:#f0f6f1;color:#1c3d2b}
+    .kiran-ai-user{align-self:flex-end;background:#e1f1e6;color:#17452d;border:1px solid #b9d9c3}.kiran-ai-bot{align-self:flex-start;background:#f0f6f1;color:#1c3d2b}
     #kiran-ai-form{padding:12px;border-top:1px solid #e1ece4;display:flex;gap:8px}
-    #kiran-ai-input{min-width:0;flex:1;resize:none;border:1px solid #b8d4c2;border-radius:10px;padding:10px;font:inherit;background:#fff!important;color:#173d2b!important;-webkit-text-fill-color:#173d2b;caret-color:#26764e;
+    #kiran-ai-input{min-width:0;flex:1;resize:none;border:1px solid #b8d4c2;border-radius:10px;padding:10px;font:inherit;background:#fff!important;color:#173d2b!important;-webkit-text-fill-color:#173d2b;caret-color:#26764e; color-scheme:light;}
     #kiran-ai-send{border:0;border-radius:10px;padding:0 15px;background:#26764e;color:white;font-weight:700;cursor:pointer}
     #kiran-ai-input::placeholder{color:#66796d!important;opacity:1}#kiran-ai-input:focus{outline:3px solid #a9d9b9;outline-offset:1px}#kiran-ai-send:disabled{opacity:.5;cursor:not-allowed}
     @media(max-width:520px){#kiran-ai-launcher{right:14px;bottom:14px}#kiran-ai-panel{right:10px;bottom:76px;height:min(72vh,590px)}}
