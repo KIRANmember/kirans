@@ -45,7 +45,7 @@ export default function CareAccessScreen({ session, onBack }: Props) {
       setLinks(careLinks);
       setNotifications(inbox);
       const medicationPatientIds = careLinks.filter(x => x.access_user_id === userId && x.status === 'active' && x.can_view_medications).map(x => x.patient_id);
-      const historyPatientIds = careLinks.filter(x => x.access_user_id === userId && x.status === 'active' && x.can_view_dose_history).map(x => x.patient_id);
+      const historyPatientIds = profile.account_role === 'patient' ? [userId] : careLinks.filter(x => x.access_user_id === userId && x.status === 'active' && x.can_view_dose_history).map(x => x.patient_id);
       const auditPatientIds = profile.account_role === 'patient' ? [userId] : medicationPatientIds;
       if (auditPatientIds.length) {
         const { data: audit, error: auditError } = await supabase.from('medication_change_audit')
@@ -62,11 +62,6 @@ export default function CareAccessScreen({ session, onBack }: Props) {
         const rows = (data || []) as Medication[];
         setMedications(rows);
         setEditValues(Object.fromEntries(rows.map(m => [m.id, { name: m.medicine_name, times: (m.reminder_times || []).join(', ') }])));
-        const { data: logs, error: logError } = await supabase.from('medication_dose_logs')
-          .select('id,user_id,medication_id,scheduled_at,status,confirmed_by')
-          .in('user_id', patientIds).order('scheduled_at', { ascending: false }).limit(50);
-        if (logError) throw logError;
-        setDoseLogs((logs || []) as DoseLog[]);
       } else {
         setMedications([]);
         setEditValues({});
