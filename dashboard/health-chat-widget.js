@@ -12,9 +12,9 @@
     .kiran-ai-msg{max-width:88%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
     .kiran-ai-user{align-self:flex-end;background:#26764e;color:white}.kiran-ai-bot{align-self:flex-start;background:#f0f6f1;color:#1c3d2b}
     #kiran-ai-form{padding:12px;border-top:1px solid #e1ece4;display:flex;gap:8px}
-    #kiran-ai-input{min-width:0;flex:1;resize:none;border:1px solid #c9ddcf;border-radius:10px;padding:10px;font:inherit;color:#173d2b}
+    #kiran-ai-input{min-width:0;flex:1;resize:none;border:1px solid #b8d4c2;border-radius:10px;padding:10px;font:inherit;background:#fff!important;color:#173d2b!important;-webkit-text-fill-color:#173d2b;caret-color:#26764e;
     #kiran-ai-send{border:0;border-radius:10px;padding:0 15px;background:#26764e;color:white;font-weight:700;cursor:pointer}
-    #kiran-ai-send:disabled{opacity:.5;cursor:not-allowed}
+    #kiran-ai-input::placeholder{color:#66796d!important;opacity:1}#kiran-ai-input:focus{outline:3px solid #a9d9b9;outline-offset:1px}#kiran-ai-send:disabled{opacity:.5;cursor:not-allowed}
     @media(max-width:520px){#kiran-ai-launcher{right:14px;bottom:14px}#kiran-ai-panel{right:10px;bottom:76px;height:min(72vh,590px)}}
   `;
   document.head.append(style);
@@ -38,7 +38,7 @@
       const {data:{session},error:sessionError}=await client.auth.getSession();
       if(sessionError||!session)throw new Error("Please sign in again to use Kiran AI.");
       const {data,error}=await client.functions.invoke("website-health-chat",{body:{messages:history.slice(-12)}});
-      if(error)throw error;if(!data||typeof data.reply!=="string")throw new Error(data?.error||"No response received.");
+      if(error){let detail="Kiran AI is temporarily unavailable. Please try again.";try{const response=error.context;if(response&&typeof response.clone==="function"){const payload=await response.clone().json();if(payload?.error)detail=payload.error;}}catch{}throw new Error(detail);}if(!data||typeof data.reply!=="string")throw new Error(data?.error||"No response received.");
       pending.remove();history.push({role:"assistant",content:data.reply});add(data.reply,"assistant");
     }catch(err){pending.remove();add(err?.message||"Kiran AI is temporarily unavailable. Please try again.","assistant");}
     finally{send.disabled=false;input.focus();}
