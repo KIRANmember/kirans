@@ -341,36 +341,36 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 </script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (()=>{
-const button=document.getElementById("find-hospitals");
-const status=document.getElementById("hospital-status");
-const list=document.getElementById("hospital-results");
-const mapHost=document.getElementById("hospital-map");
-if(!button||!status||!list||!mapHost)return;
-mapHost.style.display="none";
-const mapsLink=(query)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
-const showLink=(url,message)=>{
- status.textContent=message;
- list.innerHTML='<div class="med-card"><h3>Nearby hospitals</h3><p class="pill-meta">Open Google Maps to see nearby hospitals, clinics, ratings and directions.</p><div class="actions"><a class="pharmacy-link" href="'+url+'" target="_blank" rel="noopener noreferrer">View nearby hospitals</a></div></div>';
-};
-const fallback=mapsLink("hospitals near me");
+const button=document.getElementById("find-hospitals"),status=document.getElementById("hospital-status"),list=document.getElementById("hospital-results"),host=document.getElementById("hospital-map");
+if(!button||!status||!list||!host)return;
+let map,layer;
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gmaps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const fallback=(q,msg)=>{status.textContent=msg;list.innerHTML='<div class="med-card"><h3>Nearby hospitals</h3><p>Search nearby hospitals and clinics on Google Maps.</p><div class="actions"><a class="pharmacy-link" target="_blank" rel="noopener" href="'+gmaps(q)+'">Open Google Maps</a></div></div>';};
 button.addEventListener("click",()=>{
- button.disabled=true;
- button.textContent="Finding hospitals…";
- status.textContent="Getting your location…";
- if(!navigator.geolocation){
-  showLink(fallback,"Location access is unavailable. You can still search hospitals in Google Maps.");
-  button.disabled=false;button.textContent="Find hospitals near me";return;
- }
- navigator.geolocation.getCurrentPosition(pos=>{
-  const lat=pos.coords.latitude,lon=pos.coords.longitude;
-  const url=mapsLink("hospitals near "+lat+","+lon);
-  showLink(url,"Your location is ready. Tap below to see nearby hospitals in Google Maps.");
-  button.disabled=false;button.textContent="Find hospitals near me";
- },()=>{
-  showLink(fallback,"Could not access your location. Open Google Maps and allow location access there for nearby results.");
-  button.disabled=false;button.textContent="Find hospitals near me";
- },{enableHighAccuracy:false,timeout:7000,maximumAge:600000});
+ button.disabled=true;button.textContent="Finding hospitals…";status.textContent="Getting your location…";
+ const done=()=>{button.disabled=false;button.textContent="Find hospitals near me";};
+ if(!navigator.geolocation){fallback("hospitals near me","Location is unavailable. Use Google Maps instead.");done();return;}
+ navigator.geolocation.getCurrentPosition(async pos=>{
+ const lat=pos.coords.latitude,lon=pos.coords.longitude;
+ host.style.display="block";
+ if(window.L){if(!map){map=L.map(host).setView([lat,lon],13);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);layer=L.layerGroup().addTo(map);}else{map.setView([lat,lon],13);layer.clearLayers();}L.marker([lat,lon]).addTo(layer).bindPopup("Your location");setTimeout(()=>map.invalidateSize(),150);}
+ status.textContent="Searching nearby hospitals…";
+ const q='[out:json][timeout:10];(node["amenity"~"^(hospital|clinic)$"](around:12000,'+lat+','+lon+');way["amenity"~"^(hospital|clinic)$"](around:12000,'+lat+','+lon+');relation["amenity"="hospital"](around:12000,'+lat+','+lon+');node["healthcare"~"^(hospital|clinic)$"](around:12000,'+lat+','+lon+');way["healthcare"~"^(hospital|clinic)$"](around:12000,'+lat+','+lon+'););out center tags;';
+ const urls=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"],cs=urls.map(()=>new AbortController());
+ try{
+ const data=await Promise.any(urls.map(async(u,i)=>{const t=setTimeout(()=>cs[i].abort(),10000);try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(q),signal:cs[i].signal});if(!r.ok)throw Error("server");return await r.json();}finally{clearTimeout(t);}}));cs.forEach(x=>x.abort());
+ const dist=p=>{const R=Math.PI/180,d1=(p.lat-lat)*R,d2=(p.lon-lon)*R,z=Math.sin(d1/2)**2+Math.cos(lat*R)*Math.cos(p.lat*R)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(z));};
+ const ps=(data.elements||[]).map(e=>{const t=e.tags||{},p=e.lat!=null?e:e.center;if(!p)return null;return {name:t.name||t["name:en"]||"Hospital or clinic",lat:p.lat,lon:p.lon,type:t.amenity==="clinic"||t.healthcare==="clinic"?"Clinic":"Hospital",address:[t["addr:street"],t["addr:suburb"],t["addr:city"]].filter(Boolean).join(", ")};}).filter(Boolean);
+ const nearest=[...new Map(ps.map(p=>[p.name+"|"+p.lat.toFixed(4)+"|"+p.lon.toFixed(4),p])).values()].sort((x,y)=>dist(x)-dist(y)).slice(0,5);
+ if(!nearest.length){fallback("hospitals near "+lat+","+lon,"No nearby listings found. Search Google Maps for more results.");done();return;}
+ if(window.L&&map){nearest.forEach(p=>L.marker([p.lat,p.lon]).addTo(layer).bindPopup("<b>"+esc(p.name)+"</b><br>"+esc(p.type)));map.fitBounds(L.latLngBounds([[lat,lon],...nearest.map(p=>[p.lat,p.lon])]),{padding:[24,24],maxZoom:14});}
+ list.innerHTML=nearest.map(p=>'<article class="med-card"><h3>'+esc(p.name)+'</h3><p class="pill-meta">'+esc(p.type)+' · '+dist(p).toFixed(1)+' km away'+(p.address?'<br>'+esc(p.address):"")+'</p><div class="actions"><a class="pharmacy-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lon+'">Get directions</a></div></article>').join("");
+ status.textContent="Showing the 5 closest hospitals or clinics. Tap a map pin or Get directions.";
+ }catch(e){cs.forEach(x=>x.abort());fallback("hospitals near "+lat+","+lon,"Hospital listings are temporarily unavailable. Search Google Maps around your location.");}
+ done();
+ },()=>{fallback("hospitals near me","Could not access your location. Allow location access or use Google Maps.");done();},{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
 });
 })();
-</script>>
+</script>
 <script src="/dashboard/brain-games.js"></script><script src="/dashboard/health-chat-widget.js"></script><script src="/language.js"></script></body></html>
