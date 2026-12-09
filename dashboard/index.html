@@ -27,6 +27,7 @@ body{background:linear-gradient(145deg,#f7fcf8 0%,#e8f4ec 55%,#fdfcf7 100%);colo
 .med-list{gap:18px}.med-card{background:#fbfefb;border:1px solid #cfe3d4;border-radius:17px;padding:21px;box-shadow:0 4px 14px rgba(27,75,47,.05)}.med-card h3{font-size:21px;color:#164630}.count{font-size:32px;color:#287a52}.pill-meta{font-size:16px;color:#557164;line-height:1.75}.alert{font-size:15px;color:#a53b34;background:#fff0ed;border-radius:9px;padding:9px 11px}.empty{font-size:17px;background:#f7fcf8;border-color:#a9cdb7}.review-stat,.dose-row{background:#fbfefb;border-color:#cfe3d4}.review-stat strong{font-size:30px;color:#287a52}.review-stat span,.dose-row small{font-size:14px}.dose-row{padding:17px}.dose-actions button{font-size:15px;padding:10px 12px;border-radius:9px}.review-note{font-size:16px;background:#f2faef;border-color:#cfe3d4}.voice-note,.device-connect-hint{font-size:15px}
 button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #74be91;outline-offset:3px}@media(max-width:600px){body{padding:20px 12px;font-size:16px}.panel{padding:21px;border-radius:17px}.panel h2{font-size:22px}.welcome{font-size:35px}.med-card{padding:18px}.dash-top .brand{font-size:29px}}
 </style>
+<style id="brain-game-icon-styles">#brain-games .game-choice{align-items:flex-start;min-height:150px}#brain-games .game-choice .game-choice-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#e5f2e9;font-size:27px;margin-bottom:5px}#brain-games .game-choice:focus-visible{outline:3px solid #36845b;outline-offset:3px}</style>
 </head>
 <body>
 <main class="auth-shell dash">
@@ -106,9 +107,9 @@ button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-vis
 <h2 id="brain-games-title">Brain games &amp; wellness</h2>
 <p class="muted">Enjoy short activities that practise memory, attention and pattern recognition. Each completed game gives you a personal activity report.</p>
 <div class="game-choice-grid" id="brain-game-choices">
-<button type="button" class="game-choice" data-game="number"><strong>Number recall</strong><span>Remember a number sequence</span></button>
-<button type="button" class="game-choice" data-game="pattern"><strong>Pattern memory</strong><span>Repeat a visual pattern</span></button>
-<button type="button" class="game-choice" data-game="words"><strong>Word recall</strong><span>Recall a short list of words</span></button>
+<button type="button" class="game-choice" data-game="number"><span class="game-choice-icon" aria-hidden="true">🔢</span><strong>Number recall</strong><span>Remember a number sequence</span></button>
+<button type="button" class="game-choice" data-game="pattern"><span class="game-choice-icon" aria-hidden="true">🧩</span><strong>Pattern memory</strong><span>Repeat a visual pattern</span></button>
+<button type="button" class="game-choice" data-game="words"><span class="game-choice-icon" aria-hidden="true">🔤</span><strong>Word recall</strong><span>Recall a short list of words</span></button>
 </div>
 <div id="brain-game-area" class="brain-game-area" aria-live="polite"><p class="muted">Choose a game above to begin. You can play at your own pace.</p></div>
 <div id="brain-wellness-report" class="brain-report" aria-live="polite" hidden></div>
