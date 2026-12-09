@@ -165,6 +165,29 @@
       "Use 24-hour time, separated by commas. You can leave this blank and add times later.":"24-કલાકના ફોર્મેટમાં સમય અલ્પવિરામથી અલગ લખો. ખાલી રાખીને પછી ઉમેરી શકો છો."
     }
   };
+  Object.assign(translations, {
+    kn: {
+      "Language: English":"ಭಾಷೆ: ಕನ್ನಡ","Language: हिन्दी":"ಭಾಷೆ: ಕನ್ನಡ","Language: ગુજરાતી":"ಭಾಷೆ: ಕನ್ನಡ","Language":"ಭಾಷೆ","English":"ಇಂಗ್ಲಿಷ್","Hindi":"ಹಿಂದಿ","Gujarati":"ಗುಜರಾತಿ","Kannada":"ಕನ್ನಡ","Marathi":"ಮರಾಠಿ","Bengali":"বাংলা",
+      "Your dashboard":"ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್","Emergency help":"ತುರ್ತು ಸಹಾಯ","Nearby hospitals":"ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳು","MemoryMate device":"MemoryMate ಸಾಧನ","Caregiver contact":"ಆರೈಕೆದಾರರ ಸಂಪರ್ಕ","Voice reminders":"ಧ್ವನಿ ಜ್ಞಾಪನೆಗಳು","Add medication":"ಔಷಧಿ ಸೇರಿಸಿ","My medications":"ನನ್ನ ಔಷಧಿಗಳು","Weekly review":"ವಾರದ ಪರಿಶೀಲನೆ","Brain games":"ಮೆದುಳಿನ ಆಟಗಳು","Care team access":"ಆರೈಕೆ ತಂಡದ ಪ್ರವೇಶ","Log out":"ಲಾಗ್ ಔಟ್",
+      "Your MemoryMate space":"ನಿಮ್ಮ MemoryMate ಸ್ಥಳ","Welcome,":"ಸ್ವಾಗತ,","there":"ಇಲ್ಲಿ","Set up your medication routine and keep an eye on what needs refilling.":"ನಿಮ್ಮ ಔಷಧಿ ವೇಳಾಪಟ್ಟಿಯನ್ನು ಹೊಂದಿಸಿ ಮತ್ತು ಮರುಪೂರಣ ಬೇಕಾದ ಔಷಧಿಗಳನ್ನು ಗಮನಿಸಿ.",
+      "Find hospitals near me":"ನನ್ನ ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಹುಡುಕಿ","Find hospitals around your current location. Allow location access when your browser asks.":"ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳದ ಹತ್ತಿರ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಹುಡುಕಿ. ಬ್ರೌಸರ್ ಕೇಳಿದಾಗ ಸ್ಥಳ ಪ್ರವೇಶಕ್ಕೆ ಅನುಮತಿ ನೀಡಿ.","Getting your location…":"ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ…","Searching nearby hospitals…":"ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…","Finding hospitals…":"ಆಸ್ಪತ್ರೆಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…","Get directions":"ದಾರಿ ಪಡೆಯಿರಿ","Open Google Maps":"Google Maps ತೆರೆಯಿರಿ","Hospital or clinic":"ಆಸ್ಪತ್ರೆ ಅಥವಾ ಕ್ಲಿನಿಕ್",
+      "Number Recall":"ಸಂಖ್ಯೆ ನೆನಪಿಸಿಕೊಳ್ಳಿ","Pattern Memory":"ಮಾದರಿ ನೆನಪಿನ ಆಟ","Word Recall":"ಪದಗಳನ್ನು ನೆನಪಿಸಿಕೊಳ್ಳಿ","Remember and repeat a sequence of numbers.":"ಸಂಖ್ಯೆಗಳ ಕ್ರಮವನ್ನು ನೆನಪಿಟ್ಟು ಮತ್ತೆ ನಮೂದಿಸಿ.","Look at a visual pattern and repeat it correctly.":"ಚಿತ್ರ ಮಾದರಿಯನ್ನು ನೋಡಿ ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಪುನರಾವರ್ತಿಸಿ.","Remember a short list of everyday words.":"ದೈನಂದಿನ ಬಳಕೆಯ ಕೆಲವು ಪದಗಳನ್ನು ನೆನಪಿಡಿ.","Play game":"ಆಟ ಪ್ರಾರಂಭಿಸಿ","Choose a game above to begin. You can play at your own pace.":"ಆರಂಭಿಸಲು ಮೇಲಿನ ಆಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ನಿಮ್ಮ ವೇಗದಲ್ಲಿ ಆಡಬಹುದು.","Recent activity reports":"ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ ವರದಿಗಳು","rounds":"ಸುತ್ತುಗಳು","accuracy":"ನಿಖರತೆ","Quit & view report":"ನಿಲ್ಲಿಸಿ ಮತ್ತು ವರದಿ ನೋಡಿ","Next level":"ಮುಂದಿನ ಹಂತ","Submit round":"ಸುತ್ತನ್ನು ಸಲ್ಲಿಸಿ","Your turn — repeat the sequence.":"ಈಗ ನಿಮ್ಮ ಸರದಿ — ಕ್ರಮವನ್ನು ಪುನರಾವರ್ತಿಸಿ.","Watch the pattern…":"ಮಾದರಿಯನ್ನು ಗಮನಿಸಿ…","Session ended. Your report is ready below.":"ಅಧಿವೇಶನ ಮುಗಿದಿದೆ. ನಿಮ್ಮ ವರದಿ ಕೆಳಗೆ ಸಿದ್ಧವಾಗಿದೆ.","Play again":"ಮತ್ತೆ ಆಟವಾಡಿ"
+    },
+    mr: {
+      "Language: English":"भाषा: मराठी","Language: हिन्दी":"भाषा: मराठी","Language: ગુજરાતી":"भाषा: मराठी","Language":"भाषा","English":"इंग्रजी","Hindi":"हिंदी","Gujarati":"गुजराती","Kannada":"कन्नड","Marathi":"मराठी","Bengali":"बंगाली",
+      "Your dashboard":"तुमचे डॅशबोर्ड","Emergency help":"आपत्कालीन मदत","Nearby hospitals":"जवळची रुग्णालये","MemoryMate device":"MemoryMate डिव्हाइस","Caregiver contact":"काळजीवाहूचा संपर्क","Voice reminders":"आवाजातील स्मरणपत्रे","Add medication":"औषध जोडा","My medications":"माझी औषधे","Weekly review":"साप्ताहिक आढावा","Brain games":"मेंदूचे खेळ","Care team access":"काळजी पथकाचा प्रवेश","Log out":"लॉग आउट",
+      "Your MemoryMate space":"तुमचे MemoryMate डॅशबोर्ड","Welcome,":"स्वागत आहे,","there":"इथे","Set up your medication routine and keep an eye on what needs refilling.":"तुमचे औषधांचे वेळापत्रक तयार करा आणि कोणत्या औषधांचा साठा पुन्हा भरायचा आहे ते पाहा.",
+      "Find hospitals near me":"माझ्या जवळची रुग्णालये शोधा","Find hospitals around your current location. Allow location access when your browser asks.":"तुमच्या सध्याच्या ठिकाणाजवळील रुग्णालये शोधा. ब्राउझरने विचारल्यास स्थान वापरण्याची परवानगी द्या.","Getting your location…":"तुमचे स्थान मिळवत आहे…","Searching nearby hospitals…":"जवळची रुग्णालये शोधत आहे…","Finding hospitals…":"रुग्णालये शोधत आहे…","Get directions":"मार्गदर्शन मिळवा","Open Google Maps":"Google Maps उघडा","Hospital or clinic":"रुग्णालय किंवा दवाखाना",
+      "Number Recall":"संख्या आठवा","Pattern Memory":"नमुना लक्षात ठेवा","Word Recall":"शब्द आठवा","Remember and repeat a sequence of numbers.":"संख्यांचा क्रम लक्षात ठेवा आणि पुन्हा सांगा.","Look at a visual pattern and repeat it correctly.":"चित्रातील नमुना पाहून तो योग्य क्रमाने पुन्हा तयार करा.","Remember a short list of everyday words.":"दररोज वापरले जाणारे काही शब्द लक्षात ठेवा.","Play game":"खेळ सुरू करा","Choose a game above to begin. You can play at your own pace.":"सुरू करण्यासाठी वरीलपैकी एक खेळ निवडा. तुम्ही तुमच्या गतीने खेळू शकता.","Recent activity reports":"अलीकडील खेळांचे अहवाल","rounds":"फेऱ्या","accuracy":"अचूकता","Quit & view report":"थांबा आणि अहवाल पाहा","Next level":"पुढील स्तर","Submit round":"फेरी सबमिट करा","Your turn — repeat the sequence.":"आता तुमची पाळी — क्रम पुन्हा करा.","Watch the pattern…":"नमुना लक्षात ठेवा…","Session ended. Your report is ready below.":"खेळ संपला. तुमचा अहवाल खाली तयार आहे.","Play again":"पुन्हा खेळा"
+    },
+    bn: {
+      "Language: English":"ভাষা: বাংলা","Language: हिन्दी":"ভাষা: বাংলা","Language: ગુજરાતી":"ভাষা: বাংলা","Language":"ভাষা","English":"ইংরেজি","Hindi":"হিন্দি","Gujarati":"গুজরাটি","Kannada":"কন্নড়","Marathi":"মারাঠি","Bengali":"বাংলা",
+      "Your dashboard":"আপনার ড্যাশবোর্ড","Emergency help":"জরুরি সহায়তা","Nearby hospitals":"কাছাকাছি হাসপাতাল","MemoryMate device":"MemoryMate ডিভাইস","Caregiver contact":"যত্নকারীর যোগাযোগ","Voice reminders":"ভয়েস রিমাইন্ডার","Add medication":"ওষুধ যোগ করুন","My medications":"আমার ওষুধ","Weekly review":"সাপ্তাহিক পর্যালোচনা","Brain games":"মস্তিষ্কের খেলা","Care team access":"কেয়ার টিমের প্রবেশাধিকার","Log out":"লগ আউট",
+      "Your MemoryMate space":"আপনার MemoryMate ড্যাশবোর্ড","Welcome,":"স্বাগতম,","there":"এখানে","Set up your medication routine and keep an eye on what needs refilling.":"আপনার ওষুধের সময়সূচি তৈরি করুন এবং কোন ওষুধ আবার ভরতে হবে তা নজরে রাখুন।",
+      "Find hospitals near me":"আমার কাছাকাছি হাসপাতাল খুঁজুন","Find hospitals around your current location. Allow location access when your browser asks.":"আপনার বর্তমান অবস্থানের কাছাকাছি হাসপাতাল খুঁজুন। ব্রাউজার অনুমতি চাইলে অবস্থান ব্যবহারের অনুমতি দিন।","Getting your location…":"আপনার অবস্থান নেওয়া হচ্ছে…","Searching nearby hospitals…":"কাছাকাছি হাসপাতাল খোঁজা হচ্ছে…","Finding hospitals…":"হাসপাতাল খোঁজা হচ্ছে…","Get directions":"দিকনির্দেশ পান","Open Google Maps":"Google Maps খুলুন","Hospital or clinic":"হাসপাতাল বা ক্লিনিক",
+      "Number Recall":"সংখ্যা মনে রাখুন","Pattern Memory":"নকশা মনে রাখুন","Word Recall":"শব্দ মনে রাখুন","Remember and repeat a sequence of numbers.":"সংখ্যার ধারাটি মনে রাখুন এবং আবার লিখুন।","Look at a visual pattern and repeat it correctly.":"ছবির নকশাটি দেখে সঠিকভাবে পুনরাবৃত্তি করুন।","Remember a short list of everyday words.":"প্রতিদিনের কিছু শব্দ মনে রাখুন।","Play game":"খেলা শুরু করুন","Choose a game above to begin. You can play at your own pace.":"শুরু করতে উপরের একটি খেলা বেছে নিন। নিজের গতিতে খেলুন।","Recent activity reports":"সাম্প্রতিক খেলার প্রতিবেদন","rounds":"রাউন্ড","accuracy":"সঠিকতার হার","Quit & view report":"শেষ করে প্রতিবেদন দেখুন","Next level":"পরের স্তর","Submit round":"রাউন্ড জমা দিন","Your turn — repeat the sequence.":"এবার আপনার পালা — ধারাটি পুনরাবৃত্তি করুন।","Watch the pattern…":"নকশাটি লক্ষ্য করুন…","Session ended. Your report is ready below.":"খেলা শেষ। আপনার প্রতিবেদন নিচে তৈরি হয়েছে।","Play again":"আবার খেলুন"
+    }
+  });
   const current = () => localStorage.getItem("pillmate-language") || "en";
   const originalDocumentTitle = document.title;
   const attributesFor = node => {
@@ -206,7 +229,7 @@
   };
   const setLanguage = lang => {
     localStorage.setItem("pillmate-language",lang);
-    document.documentElement.lang=lang==="hi"?"hi":lang==="gu"?"gu":"en";
+    document.documentElement.lang=lang;
     document.title = translate(originalDocumentTitle);
     const dict=translations[lang];
     document.querySelectorAll("body *").forEach(el=>{
@@ -220,7 +243,7 @@
       }
     });
     const button=document.getElementById("pillmate-language-button");
-    if(button)button.textContent=lang==="hi"?"भाषा: हिन्दी":lang==="gu"?"ભાષા: ગુજરાતી":"Language: English";
+    if(button)button.textContent=({hi:"भाषा: हिन्दी",gu:"ભાષા: ગુજરાતી",kn:"ಭಾಷೆ: ಕನ್ನಡ",mr:"भाषा: मराठी",bn:"ভাষা: বাংলা"})[lang]||"Language: English";
 
   };
   const addControl = () => {
@@ -234,7 +257,7 @@
     const wrap=document.createElement("div");wrap.id="pillmate-language-wrap";
     const button=document.createElement("button");button.id="pillmate-language-button";button.type="button";button.setAttribute("aria-label","Language");button.textContent="Language: English";
     const menu=document.createElement("div");menu.id="pillmate-language-menu";menu.hidden=true;menu.setAttribute("data-pillmate-language-menu","");
-    [["en","English"],["hi","हिन्दी"],["gu","ગુજરાતી"]].forEach(([code,label])=>{const option=document.createElement("button");option.type="button";option.textContent=label;option.onclick=()=>{menu.hidden=true;setLanguage(code);};menu.appendChild(option);});
+    [["en","English"],["hi","हिन्दी"],["gu","ગુજરાતી"],["kn","ಕನ್ನಡ"],["mr","मराठी"],["bn","বাংলা"]].forEach(([code,label])=>{const option=document.createElement("button");option.type="button";option.textContent=label;option.onclick=()=>{menu.hidden=true;setLanguage(code);};menu.appendChild(option);});
     button.onclick=()=>{menu.hidden=!menu.hidden;};
     wrap.append(button,menu);const dashHeader=document.querySelector(".dash-top");const navLinks=document.querySelector(".nav-wrap .nav-links");if(dashHeader){dashHeader.appendChild(wrap);}else if(navLinks){navLinks.appendChild(wrap);}else{document.body.appendChild(wrap);}
   };
