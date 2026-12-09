@@ -52,8 +52,6 @@ drop policy if exists "Patients can read their medication audit" on public.medic
 create policy "Patients can read their medication audit" on public.medication_change_audit
 for select to authenticated using (patient_id = (select auth.uid()));
 drop policy if exists "Care team can read permitted medication audit" on public.medication_change_audit;
-create policy "Care team can read permitted medication audit" on public.medication_change_audit
-for select to authenticated using (public.has_active_patient_permission(patient_id, 'view_medications'));
 
 drop policy if exists "Patients can read their notifications" on public.patient_notifications;
 create policy "Patients can read their notifications" on public.patient_notifications
