@@ -10,7 +10,7 @@ This uses the Gemini Developer API free tier. Google's current pricing page stat
 
 1. Create a Gemini API key in Google AI Studio: https://aistudio.google.com/app/apikey
 2. Add it as a Supabase Edge Function secret named `GEMINI_API_KEY`. Never put it in website JavaScript, GitHub, or a public environment variable.
-3. Optionally set `GEMINI_MODEL` to a model enabled for your project. Default: `gemini-3.8-flash`.
+3. Optionally set `GEMINI_MODEL` to a model enabled for your project. Default: `gemini-2.5-flash`.
 4. Deploy `supabase/functions/website-health-chat/index.ts` with JWT verification enabled.
 5. Open the dashboard while signed in and test only with fictional/general non-identifying prompts.
 
