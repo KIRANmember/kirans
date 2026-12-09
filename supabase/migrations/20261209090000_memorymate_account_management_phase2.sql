@@ -19,6 +19,7 @@ create table if not exists public.care_invitations (
 );
 create index if not exists care_invitations_patient_idx on public.care_invitations(patient_id, created_at desc);
 alter table public.care_invitations enable row level security;
+revoke all on public.care_invitations from anon, authenticated;
 
 create table if not exists public.medication_change_audit (
   id uuid primary key default gen_random_uuid(),
@@ -60,7 +61,11 @@ drop policy if exists "Patients can mark their notifications read" on public.pat
 create policy "Patients can mark their notifications read" on public.patient_notifications
 for update to authenticated using (patient_id = (select auth.uid()))
 with check (patient_id = (select auth.uid()));
+revoke all on public.patient_notifications from anon;
+revoke insert, delete on public.patient_notifications from authenticated;
 grant select, update on public.patient_notifications to authenticated;
+revoke all on public.medication_change_audit from anon;
+revoke insert, update, delete on public.medication_change_audit from authenticated;
 grant select on public.medication_change_audit to authenticated;
 
 create or replace function public.create_care_invitation(p_invited_role text)
@@ -230,7 +235,7 @@ as $
         else false end
   );
 $;
-revoke all on function private.has_active_patient_permission(uuid, text) from public;
+revoke all on function private.has_active_patient_permission(uuid, text) from public, anon;
 grant execute on function private.has_active_patient_permission(uuid, text) to authenticated;
 
 drop policy if exists "Care team can view approved medications" on public.medications;
@@ -260,10 +265,10 @@ for delete to authenticated using (private.has_active_patient_permission(user_id
 
 drop function if exists public.has_active_patient_permission(uuid, text);
 
-revoke all on function public.create_care_invitation(text) from public;
-revoke all on function public.redeem_care_invitation(text) from public;
-revoke all on function public.respond_to_care_access_request(uuid, boolean, boolean, boolean, boolean, boolean) from public;
-revoke all on function public.audit_medication_change() from public;
+revoke all on function public.create_care_invitation(text) from public, anon;
+revoke all on function public.redeem_care_invitation(text) from public, anon;
+revoke all on function public.respond_to_care_access_request(uuid, boolean, boolean, boolean, boolean, boolean) from public, anon;
+revoke all on function public.audit_medication_change() from public, anon, authenticated;
 grant execute on function public.create_care_invitation(text) to authenticated;
 grant execute on function public.redeem_care_invitation(text) to authenticated;
 grant execute on function public.respond_to_care_access_request(uuid, boolean, boolean, boolean, boolean, boolean) to authenticated;
