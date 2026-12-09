@@ -28,12 +28,40 @@ body{background:linear-gradient(145deg,#f7fcf8 0%,#e8f4ec 55%,#fdfcf7 100%);colo
 button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #74be91;outline-offset:3px}@media(max-width:600px){body{padding:20px 12px;font-size:16px}.panel{padding:21px;border-radius:17px}.panel h2{font-size:22px}.welcome{font-size:35px}.med-card{padding:18px}.dash-top .brand{font-size:29px}}
 </style>
 <style id="brain-game-icon-styles">#brain-games .game-choice{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--text);text-align:left;align-items:flex-start;min-height:158px;gap:10px;padding:20px}#brain-games .game-choice .game-choice-icon{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;border-radius:20px;margin:0 0 3px;background:linear-gradient(145deg,#e8f4ff,#d5e8ff);box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(31,75,112,.12)}#brain-games .game-choice[data-game="pattern"] .game-choice-icon{background:linear-gradient(145deg,#f0eaff,#dfd5ff);box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(83,55,139,.12)}#brain-games .game-choice[data-game="words"] .game-choice-icon{background:linear-gradient(145deg,#fff1df,#ffe0bd);box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(150,91,34,.12)}#brain-games .game-choice-icon svg{width:42px;height:42px;display:block}#brain-games .game-choice strong{font-size:16px;line-height:1.35}#brain-games .game-choice>span:last-child{font-size:13px;line-height:1.45;color:inherit;opacity:.86}#brain-games .game-choice:hover{background:rgba(116,190,145,.07)!important}#brain-games .game-choice:focus-visible{outline:3px solid #36845b;outline-offset:3px}</style>
+<style id="memorymate-sidebar-styles">
+.auth-shell.dash{width:min(100%,1180px);margin-left:270px;margin-right:auto}
+.mm-sidebar{position:fixed;z-index:50;left:22px;top:24px;bottom:24px;width:224px;padding:18px 12px;background:#fff;border:1px solid #cfe0d5;border-radius:18px;box-shadow:0 8px 28px rgba(31,77,51,.09);overflow-y:auto}
+.mm-sidebar-title{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#648071;padding:8px 11px 14px}
+.mm-sidebar-nav{display:grid;gap:5px}
+.mm-sidebar-nav a{display:flex;align-items:center;gap:11px;padding:12px 11px;border-radius:11px;color:#244d38;text-decoration:none;font-size:14px;font-weight:700;line-height:1.25;transition:background .15s,color .15s}
+.mm-sidebar-nav a span{width:23px;text-align:center;font-size:17px}
+.mm-sidebar-nav a:hover,.mm-sidebar-nav a:focus-visible{background:#e8f5ec;color:#17633e;outline:none}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+.panel[id]{scroll-margin-top:22px}
+@media(max-width:900px){.auth-shell.dash{width:min(100%,1080px);margin:0 auto}.mm-sidebar{position:relative;inset:auto;width:auto;margin:0 0 18px;padding:12px}.mm-sidebar-title{padding:5px 8px 10px}.mm-sidebar-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-sidebar-nav a{padding:10px 8px;font-size:13px}}
+@media(max-width:420px){.mm-sidebar-nav{grid-template-columns:1fr 1fr}.mm-sidebar-nav a{font-size:12px;gap:6px}}
+</style>
 </head>
 <body>
 <main class="auth-shell dash">
+<aside class="mm-sidebar" aria-label="Dashboard navigation">
+<div class="mm-sidebar-title">Your dashboard</div>
+<nav class="mm-sidebar-nav">
+<a href="#emergency-help"> <span>🆘</span> Emergency help</a>
+<a href="#nearby-hospitals"><span>🏥</span> Nearby hospitals</a>
+<a href="#device-connect"><span>⌁</span> MemoryMate device</a>
+<a href="#caregiver-contact"><span>☎</span> Caregiver contact</a>
+<a href="#voice-record"><span>🎙</span> Voice reminders</a>
+<a href="#add-medication"><span>＋</span> Add medication</a>
+<a href="#your-medications"><span>💊</span> My medications</a>
+<a href="#weekly-review"><span>▦</span> Weekly review</a>
+<a href="#brain-games"><span>🧠</span> Brain games</a>
+<a href="#care-access"><span>👥</span> Care team access</a>
+</nav>
+</aside>
 <header class="dash-top"><a class="brand" href="/"><span class="brand-mark"></span>MemoryMate</a><button class="signout" id="signout" type="button">Log out</button></header>
 <section><p class="eyebrow">Your MemoryMate space</p><h1 class="welcome">Welcome, <span id="user-name">there</span></h1><p class="muted">Set up your medication routine and keep an eye on what needs refilling.</p></section>
-<section class="panel emergency-panel" aria-labelledby="emergency-help-title">
+<section class="panel emergency-panel" id="emergency-help" aria-labelledby="emergency-help-title">
 <h2 id="emergency-help-title">Emergency help</h2>
 <p class="emergency-copy">If you or someone nearby needs urgent police, ambulance, fire or other emergency assistance in India, call the national emergency number.</p>
 <a class="emergency-call" href="tel:112" aria-label="Call India's emergency number 112">☎ Call 112 now</a>
@@ -50,7 +78,7 @@ button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-vis
 <div id="hospital-results" class="med-list" aria-live="polite"><div class="empty">Tap “Find hospitals near me” to load nearby places.</div></div>
 <p class="emergency-note">Hospital listings are from OpenStreetMap and may be incomplete or out of date. In an emergency in India, call 112.</p>
 </section>
-<section class="panel" aria-labelledby="device-connect-title">
+<section class="panel" id="device-connect" aria-labelledby="device-connect-title">
 <h2 id="device-connect-title">Connect your MemoryMate device</h2>
 <p class="muted">Open the local setup page to connect or configure your MemoryMate device.</p>
 <a class="device-connect" id="connect-pillmate-wifi" href="http://192.168.4.1/" target="_blank" rel="noopener noreferrer">
@@ -59,7 +87,7 @@ button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-vis
 <p class="device-connect-hint" id="device-connect-hint" role="status" aria-live="polite">If the setup page does not open, connect your phone or computer to the <strong>MemoryMate Wi-Fi</strong> network, then select this button again.</p>
 <div class="message" id="device-sync-message" role="status" aria-live="polite"></div>
 </section>
-<section class="panel">
+<section class="panel" id="caregiver-contact">
 <h2>Caregiver contact and voice alerts</h2><p class="muted">Keep your WhatsApp number for existing reminders. Voice calls use a separately consented caregiver number. Refill email alerts are sent to your registered account email: <strong id="registered-email"></strong>.</p>
 <form id="profile-form">
 <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required autocomplete="tel"><small>Include country code, for example +91 for India.</small></div>
@@ -70,7 +98,7 @@ button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-vis
 </form>
 </section>
 
-<section class="panel" aria-labelledby="voice-record-title">
+<section class="panel" id="voice-record" aria-labelledby="voice-record-title">
 <h2 id="voice-record-title">Record a voice reminder</h2>
 <p class="muted">Record a short spoken reminder for your MemoryMate device. You can listen before saving it to your account.</p>
 <div class="actions">
@@ -84,7 +112,7 @@ button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-vis
 <div class="message" id="voice-record-message" role="status" aria-live="polite"></div>
 <div id="voice-recordings" class="med-list"><div class="empty">Your saved voice reminders will appear here.</div></div>
 </section>
-<section class="panel">
+<section class="panel" id="add-medication">
 <h2>Add a medication</h2><p class="muted">Enter the pack size, how many pills are left right now, and your daily dose.</p>
 <form id="med-form">
 <div class="grid">
@@ -97,7 +125,7 @@ button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-vis
 <button class="submit" type="submit" id="add-med">Add medication</button><div class="message" id="med-message" role="status"></div>
 </form>
 </section>
-<section class="panel">
+<section class="panel" id="your-medications">
 <div class="section-head"><div><h2>Your medications</h2><p class="muted">Refill threshold is 10% of the original pack size, rounded up.</p></div><button class="secondary" id="refresh" type="button">Refresh</button></div>
 <div id="med-list" class="med-list"><div class="empty">Loading your medications…</div></div>
 <p class="muted" style="font-size:12px;margin-top:16px">Use Record refill after you physically receive a new pack. It adds the number of pills received to your current stock. Find a Pharmacy opens Tata 1mg; it does not place an order automatically.</p>
