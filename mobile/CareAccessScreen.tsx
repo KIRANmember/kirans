@@ -44,8 +44,9 @@ export default function CareAccessScreen({ session, onBack }: Props) {
       const [careLinks, inbox] = await Promise.all([listMyCareLinks(userId), getPatientNotifications(userId)]);
       setLinks(careLinks);
       setNotifications(inbox);
-      const patientIds = careLinks.filter(x => x.access_user_id === userId && x.status === 'active' && x.can_view_medications).map(x => x.patient_id);
-      const auditPatientIds = profile.account_role === 'patient' ? [userId] : patientIds;
+      const medicationPatientIds = careLinks.filter(x => x.access_user_id === userId && x.status === 'active' && x.can_view_medications).map(x => x.patient_id);
+      const historyPatientIds = careLinks.filter(x => x.access_user_id === userId && x.status === 'active' && x.can_view_dose_history).map(x => x.patient_id);
+      const auditPatientIds = profile.account_role === 'patient' ? [userId] : medicationPatientIds;
       if (auditPatientIds.length) {
         const { data: audit, error: auditError } = await supabase.from('medication_change_audit')
           .select('id,patient_id,medication_id,actor_user_id,actor_role,action,old_values,new_values,created_at')
@@ -53,10 +54,10 @@ export default function CareAccessScreen({ session, onBack }: Props) {
         if (auditError) throw auditError;
         setAuditRows((audit || []) as AuditRow[]);
       } else setAuditRows([]);
-      if (patientIds.length) {
+      if (medicationPatientIds.length) {
         const { data, error } = await supabase.from('medications')
           .select('id,user_id,medicine_name,total_pills,pills_remaining,daily_dose,reminder_times,active,drawer_number')
-          .in('user_id', patientIds).eq('active', true).order('medicine_name');
+          .in('user_id', medicationPatientIds).eq('active', true).order('medicine_name');
         if (error) throw error;
         const rows = (data || []) as Medication[];
         setMedications(rows);
@@ -69,8 +70,14 @@ export default function CareAccessScreen({ session, onBack }: Props) {
       } else {
         setMedications([]);
         setEditValues({});
-        setDoseLogs([]);
       }
+      if (historyPatientIds.length) {
+        const { data: logs, error: logError } = await supabase.from('medication_dose_logs')
+          .select('id,user_id,medication_id,scheduled_at,status,confirmed_by')
+          .in('user_id', historyPatientIds).order('scheduled_at', { ascending: false }).limit(50);
+        if (logError) throw logError;
+        setDoseLogs((logs || []) as DoseLog[]);
+      } else setDoseLogs([]);
     } catch (e) {
       Alert.alert('Care access', e instanceof Error ? e.message : 'Could not load care access.');
     } finally { setBusy(false); }
@@ -97,10 +104,10 @@ export default function CareAccessScreen({ session, onBack }: Props) {
     catch (e) { Alert.alert('Could not redeem code', e instanceof Error ? e.message : 'Check the code and account type.'); }
     finally { setWorking(false); }
   }
-  async function decide(link: CareLink, approve: boolean, manage: boolean, recordDoses = false) {
+  async function decide(link: CareLink, approve: boolean, viewMedications: boolean, viewHistory: boolean, manage: boolean, recordDoses = false) {
     setWorking(true);
     try {
-      await respondToCareRequest({ linkId: link.id, approve, canViewMedications: approve, canViewDoseHistory: approve, canRecordDoses: recordDoses, canManageMedications: manage });
+      await respondToCareRequest({ linkId: link.id, approve, canViewMedications: approve && viewMedications, canViewDoseHistory: approve && viewHistory, canRecordDoses: approve && recordDoses, canManageMedications: approve && manage });
       await load();
     } catch (e) { Alert.alert('Could not update request', e instanceof Error ? e.message : 'Try again.'); }
     finally { setWorking(false); }
@@ -196,11 +203,12 @@ export default function CareAccessScreen({ session, onBack }: Props) {
         {incoming.map(link => <Card key={link.id}>
           <Text style={{ color: palette.navy, fontWeight: '800' }}>Pending {link.requested_role} request</Text>
           <Text style={{ color: palette.muted, marginTop: 4 }}>{link.requester_name || 'Care team member'} · {new Date(link.requested_at).toLocaleString()}</Text>
-          <Action label="Approve read-only access" onPress={() => decide(link, true, false)}/>
-          <Action label="Approve and allow medication management" secondary onPress={() => decide(link, true, true)}/>
-          {link.requested_role === 'caregiver' ? <Action label="Approve and allow dose recording" secondary onPress={() => decide(link, true, false, true)}/> : null}
-          {link.requested_role === 'caregiver' ? <Text style={{ color: palette.muted, fontSize: 11, marginTop: 5 }}>Dose recording remains disabled unless separately enabled by the patient.</Text> : null}
-          <Action label="Decline request" secondary onPress={() => decide(link, false, false)}/>
+          <Action label="Approve medication view only" onPress={() => decide(link, true, true, false, false)}/>
+          <Action label="Approve dose history view only" secondary onPress={() => decide(link, true, false, true, false)}/>
+          <Action label="Approve medication and history view" secondary onPress={() => decide(link, true, true, true, false)}/>
+          <Action label="Approve and allow medication management" secondary onPress={() => decide(link, true, true, true, true)}/>
+          {link.requested_role === 'caregiver' ? <Action label="Approve caregiver dose recording" secondary onPress={() => decide(link, true, true, true, false, true)}/> : null}
+          <Action label="Decline request" secondary onPress={() => decide(link, false, false, false, false)}/>
         </Card>)}
         {activeTeam.map(link => <Card key={link.id}>
           <Text style={{ color: palette.navy, fontWeight: '800' }}>{link.requester_name || link.requested_role} · {link.requested_role}</Text>
