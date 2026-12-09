@@ -225,7 +225,7 @@ grant usage on schema private to authenticated;
 create or replace function private.has_active_patient_permission(p_patient_id uuid, p_permission text)
 returns boolean language sql stable security definer
 set search_path = ''
-as $
+as $$
   select auth.uid() is not null and exists (
     select 1 from public.care_access_links l
     where l.patient_id = p_patient_id and l.access_user_id = (select auth.uid()) and l.status = 'active'
@@ -236,7 +236,7 @@ as $
         when 'manage_medications' then l.can_manage_medications
         else false end
   );
-$;
+$$;
 revoke all on function private.has_active_patient_permission(uuid, text) from public, anon;
 grant execute on function private.has_active_patient_permission(uuid, text) to authenticated;
 
