@@ -347,7 +347,7 @@ let map,markers;
 const say=t=>{status.textContent=t};
 const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initMap=(lat,lon)=>{
- if(!window.L){say("The map could not load. Please check your internet connection and try again.");return false}
+ if(!window.L){map=null;markers=null;mapHost.innerHTML="<p style=\"padding:16px\">Map tiles are unavailable right now. Hospital results can still load below.</p>";return true}
  if(!map){map=L.map(mapHost).setView([lat,lon],13);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);markers=L.layerGroup().addTo(map)}
  else{map.setView([lat,lon],13);markers.clearLayers()}
  L.marker([lat,lon]).addTo(markers).bindPopup("Your approximate location");
@@ -361,34 +361,35 @@ const run=async()=>{
   const {latitude:lat,longitude:lon}=pos.coords;
   if(!initMap(lat,lon)){button.disabled=false;button.textContent="Find hospitals near me";return}
   say("Searching for nearby hospitals…");
-  const query='[out:json][timeout:25];(node["amenity"~"^(hospital|clinic)$"](around:15000,'+lat+','+lon+');way["amenity"~"^(hospital|clinic)$"](around:15000,'+lat+','+lon+');relation["amenity"~"^(hospital|clinic)$"](around:15000,'+lat+','+lon+');node["healthcare"~"^(hospital|clinic)$"](around:15000,'+lat+','+lon+');way["healthcare"~"^(hospital|clinic)$"](around:15000,'+lat+','+lon+');relation["healthcare"~"^(hospital|clinic)$"](around:15000,'+lat+','+lon+'););out center tags;';
+  const query='[out:json][timeout:8];(node["amenity"~"^(hospital|clinic)$"](around:10000,'+lat+','+lon+');way["amenity"~"^(hospital|clinic)$"](around:10000,'+lat+','+lon+');node["healthcare"~"^(hospital|clinic)$"](around:10000,'+lat+','+lon+');way["healthcare"~"^(hospital|clinic)$"](around:10000,'+lat+','+lon+'););out center tags;';
   try{
-   let data=null,lastError=null;
    const endpoints=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"];
-   for(const endpoint of endpoints){
+   const controllers=endpoints.map(()=>new AbortController());
+   const requests=endpoints.map((endpoint,index)=>(async()=>{
+    const timeout=setTimeout(()=>controllers[index].abort(),9000);
     try{
-     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
-     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query),signal:controller.signal});
-     clearTimeout(timeout);
+     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query),signal:controllers[index].signal});
      if(!response.ok)throw new Error("Search server returned "+response.status);
      const result=await response.json();
      if(!result||!Array.isArray(result.elements))throw new Error("Invalid hospital search response");
-     data=result;break;
-    }catch(err){lastError=err}
-   }
-   if(!data)throw new Error("Nearby hospital search is busy right now. Please try again in a minute or use Google Maps.");
+     return result;
+    }finally{clearTimeout(timeout)}
+   })());
+   let data;
+   try{data=await Promise.any(requests)}catch(_){throw new Error("Hospital listings are taking too long. Try Google Maps for nearby results.")}
+   controllers.forEach(controller=>controller.abort());
 
    const places=(data.elements||[]).map(el=>{const t=el.tags||{},p=el.lat?{lat:el.lat,lon:el.lon}:el.center;if(!p)return null;return {name:t.name||t["name:en"]||"Hospital or clinic",lat:p.lat,lon:p.lon,phone:t.phone||t["contact:phone"]||"",address:[t["addr:housenumber"],t["addr:street"],t["addr:suburb"],t["addr:city"]].filter(Boolean).join(", "),type:t.amenity==="clinic"?"Clinic":"Hospital"}}).filter(Boolean);
    const distanceKm=p=>{const rad=x=>x*Math.PI/180;const dLat=rad(p.lat-lat),dLon=rad(p.lon-lon),a=Math.sin(dLat/2)**2+Math.cos(rad(lat))*Math.cos(rad(p.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))};
    const unique=[...new Map(places.map(p=>[p.name+"|"+p.lat.toFixed(4)+"|"+p.lon.toFixed(4),p])).values()].sort((a,b)=>distanceKm(a)-distanceKm(b)).slice(0,5);
    if(!unique.length){say("No hospitals or clinics were found within 15 km. Try Google Maps for a wider search.");list.innerHTML='<div class="empty">No nearby listings found. <a href="https://www.google.com/maps/search/hospitals+near+me/" target="_blank" rel="noopener">Search hospitals in Google Maps</a>.</div>';return}
-   unique.forEach(p=>{const marker=L.marker([p.lat,p.lon]).addTo(markers);const maps="https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lon;marker.bindPopup("<strong>"+safe(p.name)+"</strong><br>"+safe(p.address||p.type));});
-   const bounds=L.latLngBounds([[lat,lon],...unique.map(p=>[p.lat,p.lon])]);map.fitBounds(bounds,{padding:[24,24],maxZoom:14});
+   if(window.L&&map&&markers)unique.forEach(p=>{const marker=L.marker([p.lat,p.lon]).addTo(markers);const maps="https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lon;marker.bindPopup("<strong>"+safe(p.name)+"</strong><br>"+safe(p.address||p.type));});
+   if(window.L&&map){const bounds=L.latLngBounds([[lat,lon],...unique.map(p=>[p.lat,p.lon])]);map.fitBounds(bounds,{padding:[24,24],maxZoom:14});}
    list.innerHTML=unique.map(p=>{const maps="https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lon;return '<article class="med-card"><h3>'+safe(p.name)+'</h3><p class="pill-meta">'+safe(p.type)+(p.address?"<br>"+safe(p.address):"")+'</p><div class="actions">'+(p.phone?'<a class="pharmacy-link" href="tel:'+safe(p.phone.replace(/[^+\d]/g,""))+'">Call hospital</a>':"")+'<a class="pharmacy-link" href="'+maps+'" target="_blank" rel="noopener">Get directions</a></div></article>'}).join("");
    say("Showing the "+unique.length+" closest hospitals or clinics within approximately 15 km.");
   }catch(e){say(e.message||"Could not load hospital listings. Please try again.");list.innerHTML='<div class="empty">Hospital search failed. <a href="https://www.google.com/maps/search/hospitals+near+me/" target="_blank" rel="noopener">Open Google Maps hospital search</a>.</div>'}
   finally{button.disabled=false;button.textContent="Find hospitals near me"}
- },err=>{button.disabled=false;button.textContent="Find hospitals near me";say(err.code===1?"Location permission was denied. Allow location access in your browser settings, then try again.":"Could not get your location. Please try again or use Google Maps.");list.innerHTML='<div class="empty"><a href="https://www.google.com/maps/search/hospitals+near+me/" target="_blank" rel="noopener">Search hospitals near me in Google Maps</a>.</div>'},{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+ },err=>{button.disabled=false;button.textContent="Find hospitals near me";say(err.code===1?"Location permission was denied. Allow location access in your browser settings, then try again.":"Could not get your location. Please try again or use Google Maps.");list.innerHTML='<div class="empty"><a href="https://www.google.com/maps/search/hospitals+near+me/" target="_blank" rel="noopener">Search hospitals near me in Google Maps</a>.</div>'},{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
 };
 button.addEventListener("click",run);
 })();
