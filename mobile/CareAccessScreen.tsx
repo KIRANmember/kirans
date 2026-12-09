@@ -9,6 +9,7 @@ import {
 import { supabase } from './lib/supabase';
 
 const palette = { blue: '#1676B8', navy: '#173B59', muted: '#718496', line: '#E4EBF1', white: '#FFFFFF', soft: '#E8F3FA', green: '#16845E', red: '#C94A4A' };
+type AuditRow = { id: string; patient_id: string; medication_id: string; actor_user_id: string | null; actor_role: string | null; action: string; old_values: Record<string, unknown> | null; new_values: Record<string, unknown> | null; created_at: string };
 type Medication = { id: string; user_id: string; medicine_name: string; total_pills: number; pills_remaining: number; daily_dose: number; reminder_times: string[] | null; active: boolean; drawer_number: number | null };
 type Props = { session: Session; onBack: () => void };
 function Card({ children }: { children: React.ReactNode }) { return <View style={{ backgroundColor: palette.white, borderWidth: 1, borderColor: palette.line, borderRadius: 14, padding: 14, marginTop: 10 }}>{children}</View>; }
@@ -21,6 +22,7 @@ export default function CareAccessScreen({ session, onBack }: Props) {
   const [links, setLinks] = useState<CareLink[]>([]);
   const [notifications, setNotifications] = useState<PatientNotification[]>([]);
   const [medications, setMedications] = useState<Medication[]>([]);
+  const [auditRows, setAuditRows] = useState<AuditRow[]>([]);
   const [busy, setBusy] = useState(true);
   const [working, setWorking] = useState(false);
   const [inviteRole, setInviteRole] = useState<'doctor' | 'caregiver'>('doctor');
@@ -41,6 +43,14 @@ export default function CareAccessScreen({ session, onBack }: Props) {
       setLinks(careLinks);
       setNotifications(inbox);
       const patientIds = careLinks.filter(x => x.access_user_id === userId && x.status === 'active' && x.can_view_medications).map(x => x.patient_id);
+      const auditPatientIds = profile.account_role === 'patient' ? [userId] : patientIds;
+      if (auditPatientIds.length) {
+        const { data: audit, error: auditError } = await supabase.from('medication_change_audit')
+          .select('id,patient_id,medication_id,actor_user_id,actor_role,action,old_values,new_values,created_at')
+          .in('patient_id', auditPatientIds).order('created_at', { ascending: false }).limit(50);
+        if (auditError) throw auditError;
+        setAuditRows((audit || []) as AuditRow[]);
+      } else setAuditRows([]);
       if (patientIds.length) {
         const { data, error } = await supabase.from('medications')
           .select('id,user_id,medicine_name,total_pills,pills_remaining,daily_dose,reminder_times,active,drawer_number')
@@ -60,6 +70,7 @@ export default function CareAccessScreen({ session, onBack }: Props) {
   useEffect(() => { load(); }, []);
 
   async function changeRole(next: CareRole) {
+    if (next === role) return;
     setWorking(true);
     try { const profile = await setCareRole(next); setRole(profile.account_role); await load(); }
     catch (e) { Alert.alert('Account type not changed', e instanceof Error ? e.message : 'Resolve pending or active links first.'); }
@@ -78,10 +89,10 @@ export default function CareAccessScreen({ session, onBack }: Props) {
     catch (e) { Alert.alert('Could not redeem code', e instanceof Error ? e.message : 'Check the code and account type.'); }
     finally { setWorking(false); }
   }
-  async function decide(link: CareLink, approve: boolean, manage: boolean) {
+  async function decide(link: CareLink, approve: boolean, manage: boolean, recordDoses = false) {
     setWorking(true);
     try {
-      await respondToCareRequest({ linkId: link.id, approve, canViewMedications: approve, canViewDoseHistory: approve, canRecordDoses: false, canManageMedications: manage });
+      await respondToCareRequest({ linkId: link.id, approve, canViewMedications: approve, canViewDoseHistory: approve, canRecordDoses: recordDoses, canManageMedications: manage });
       await load();
     } catch (e) { Alert.alert('Could not update request', e instanceof Error ? e.message : 'Try again.'); }
     finally { setWorking(false); }
@@ -179,6 +190,7 @@ export default function CareAccessScreen({ session, onBack }: Props) {
           <Text style={{ color: palette.muted, marginTop: 4 }}>{link.requester_name || 'Care team member'} · {new Date(link.requested_at).toLocaleString()}</Text>
           <Action label="Approve read-only access" onPress={() => decide(link, true, false)}/>
           <Action label="Approve and allow medication management" secondary onPress={() => decide(link, true, true)}/>
+          {link.requested_role === 'caregiver' ? <Action label="Approve and allow dose recording" secondary onPress={() => decide(link, true, false, true)}/> : null}
           {link.requested_role === 'caregiver' ? <Text style={{ color: palette.muted, fontSize: 11, marginTop: 5 }}>Dose recording remains disabled unless separately enabled by the patient.</Text> : null}
           <Action label="Decline request" secondary onPress={() => decide(link, false, false)}/>
         </Card>)}
@@ -217,6 +229,12 @@ export default function CareAccessScreen({ session, onBack }: Props) {
           </> : null}
         </Card>)}
       </>}
+      {auditRows.length ? <><Text style={{ color: palette.navy, fontWeight: '900', fontSize: 17, marginTop: 18 }}>Medication change history</Text>{auditRows.map(item => <Card key={item.id}>
+        <Text style={{ color: palette.navy, fontWeight: '800' }}>{item.action[0].toUpperCase()+item.action.slice(1)} · {item.actor_role || 'account'}</Text>
+        <Text style={{ color: palette.muted, marginTop: 4 }}>Patient {item.patient_id.slice(0,8)}… · Actor {item.actor_user_id ? item.actor_user_id.slice(0,8)+'…' : 'system'} · {new Date(item.created_at).toLocaleString()}</Text>
+        <Text style={{ color: palette.muted, fontSize: 11, marginTop: 4 }}>Previous: {item.old_values ? String(item.old_values.medicine_name || '—') + ' · reminders ' + JSON.stringify(item.old_values.reminder_times || []) : '—'}</Text>
+        <Text style={{ color: palette.muted, fontSize: 11 }}>Current: {item.new_values ? String(item.new_values.medicine_name || '—') + ' · reminders ' + JSON.stringify(item.new_values.reminder_times || []) : '—'}</Text>
+      </Card>)}</> : null}
       {notifications.length ? <><Text style={{ color: palette.navy, fontWeight: '900', fontSize: 17, marginTop: 18 }}>Notifications</Text>{notifications.map(item => <Card key={item.id}>
         <Text style={{ color: palette.navy, fontWeight: '800' }}>{item.title}</Text>
         <Text style={{ color: palette.muted, marginTop: 4 }}>{item.message}</Text>
