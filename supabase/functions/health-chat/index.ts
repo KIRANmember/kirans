@@ -120,7 +120,7 @@ Deno.serve(async (request: Request) => {
         instructions: SYSTEM_INSTRUCTIONS,
         input: messages.map((message) => ({
           role: message.role,
-          content: [{ type: "input_text", text: message.content }],
+          content: message.content,
         })),
         max_output_tokens: 700,
         store: false,
