@@ -7,7 +7,7 @@ const init=()=>{
  let session=null,timer=null,roundToken=0;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const read=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(_){return[]}};
- const refresh=()=>{const rows=read();history.innerHTML=rows.length?rows.map(x=>'<article class="brain-history-item"><strong>'+esc(x.name)+'</strong><span>'+esc(x.date)+'</span><span>'+x.rounds+' rounds · '+x.accuracy+'% accuracy</span></article>').join(""):'<p class="muted">Your completed game reports will appear here on this device.</p>'};
+ const refresh=()=>{const rows=read();history.innerHTML=rows.length?rows.map(x=>{const total=Number(x.total)||0,correct=Number(x.correct)||0,rounds=Number(x.rounds)||0,accuracy=Number.isFinite(Number(x.accuracy))?Math.max(0,Math.min(100,Number(x.accuracy))):(total?Math.round(correct/total*100):0),date=x.date||"Previous session";return '<article class="brain-history-item"><strong>'+esc(x.name||"Brain game")+'</strong><span>'+esc(date)+'</span><span>'+rounds+' rounds · '+accuracy+'% accuracy</span></article>'}).join(""):'<p class="muted">Your completed game reports will appear here on this device.</p>'};
  const shuffle=a=>[...a].sort(()=>Math.random()-.5);
  const stats=()=>'<div class="brain-session-stats"><span><b>'+session.rounds+'</b> rounds</span><span><b>'+session.correct+'/'+session.total+'</b> correct</span><span><b>Level '+session.level+'</b> reached</span></div>';
  const setArea=html=>{area.innerHTML=html;};
