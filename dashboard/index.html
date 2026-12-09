@@ -102,6 +102,22 @@ button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-vis
 <p class="muted" style="font-size:12px;margin-top:16px">Use Record refill after you physically receive a new pack. It adds the number of pills received to your current stock. Find a Pharmacy opens Tata 1mg; it does not place an order automatically.</p>
 </section>
 <section class="panel" id="weekly-review"><div class="section-head"><div><h2>Weekly medication review</h2><p class="muted">Review scheduled doses and record the caretaker's confirmation.</p></div><button class="review-btn" id="weekly-review-toggle" type="button">Open weekly review</button></div><div id="weekly-review-content" hidden><p class="muted" id="review-period"></p><div class="review-summary" id="review-summary"></div><div class="review-note" id="review-insights"></div><div id="review-dose-list" class="dose-list"></div><p class="muted" style="font-size:11px;margin-top:14px">Caretaker-recorded activity is not proof of ingestion, a diagnosis, or a substitute for advice from the prescribing clinician.</p></div></section>
+<section class="panel" id="brain-games" aria-labelledby="brain-games-title">
+<h2 id="brain-games-title">Brain games &amp; wellness</h2>
+<p class="muted">Enjoy short activities that practise memory, attention and pattern recognition. Each completed game gives you a personal activity report.</p>
+<div class="game-choice-grid" id="brain-game-choices">
+<button type="button" class="game-choice" data-game="number"><strong>Number recall</strong><span>Remember a number sequence</span></button>
+<button type="button" class="game-choice" data-game="pattern"><strong>Pattern memory</strong><span>Repeat a visual pattern</span></button>
+<button type="button" class="game-choice" data-game="words"><strong>Word recall</strong><span>Recall a short list of words</span></button>
+</div>
+<div id="brain-game-area" class="brain-game-area" aria-live="polite"><p class="muted">Choose a game above to begin. You can play at your own pace.</p></div>
+<div id="brain-wellness-report" class="brain-report" aria-live="polite" hidden></div>
+<div class="brain-history">
+<h3>Recent activity reports</h3>
+<div id="brain-game-history"><p class="muted">Your completed game reports will appear here on this device.</p></div>
+</div>
+<p class="emergency-note">These games are for enjoyment and mental activity only. Scores are not medical tests and cannot diagnose, monitor or rule out memory or cognitive conditions. Your reports are saved only in this browser on this device.</p>
+</section>
 <section class="panel" id="care-access" aria-labelledby="care-access-title"><h2 id="care-access-title">Care team access</h2><p class="muted" id="care-access-description">Loading your secure care-access settings…</p><div id="care-access-content" class="med-list"></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth/supabase-config.js"></script>
