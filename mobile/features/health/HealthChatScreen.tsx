@@ -56,29 +56,29 @@ export default function HealthChatScreen({ userId, onBack }: HealthChatScreenPro
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
   const [loading, setLoading] = useState(false);
-  const [historyReady, setHistoryReady] = useState(false);
+  const [loadedStorageKey, setLoadedStorageKey] = useState<string | null>(null);
   const scrollRef = useRef<ScrollView>(null);
 
   const storageKey = `${STORAGE_PREFIX}${userId}`;
+  const historyReady = loadedStorageKey === storageKey;
 
   useEffect(() => {
     let active = true;
-    setHistoryReady(false);
+    setLoadedStorageKey(null);
+    setMessages([]);
     AsyncStorage.getItem(storageKey)
       .then((stored) => {
         if (!active) return;
         if (stored) {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed)) setMessages(parsed);
-        } else {
-          setMessages([]);
         }
       })
       .catch(() => {
         if (active) setMessages([]);
       })
       .finally(() => {
-        if (active) setHistoryReady(true);
+        if (active) setLoadedStorageKey(storageKey);
       });
     return () => {
       active = false;
