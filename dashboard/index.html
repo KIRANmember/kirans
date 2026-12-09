@@ -41,6 +41,22 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 @media(max-width:900px){.auth-shell.dash{width:min(100%,1080px);margin:0 auto}.mm-sidebar{position:relative;inset:auto;width:auto;margin:0 0 18px;padding:12px}.mm-sidebar-title{padding:5px 8px 10px}.mm-sidebar-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-sidebar-nav a{padding:10px 8px;font-size:13px}}
 @media(max-width:420px){.mm-sidebar-nav{grid-template-columns:1fr 1fr}.mm-sidebar-nav a{font-size:12px;gap:6px}}
 </style>
+<style id="memorymate-brain-card-refresh">
+.mm-game-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.mm-game-cards .mm-game-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0;padding:0 0 16px!important;border:1px solid #dce9df!important;border-radius:18px;background:#fff!important;overflow:hidden;text-align:left;box-shadow:0 5px 18px rgba(32,75,49,.08)!important}
+.mm-grandparent-art{height:155px;width:100%;display:flex;align-items:center;justify-content:center;gap:24px;position:relative;overflow:hidden}
+.mm-grandparent-art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#eaf4ff,#d9e9fb)}
+.mm-pattern-art:before{background:linear-gradient(135deg,#f1eaff,#e4dafa)}
+.mm-words-art:before{background:linear-gradient(135deg,#fff2df,#ffe3c3)}
+.mm-grandparent,.mm-tablet{position:relative;display:grid;place-items:center}
+.mm-grandparent{font-size:76px;filter:drop-shadow(0 5px 4px rgba(0,0,0,.12))}
+.mm-tablet{width:72px;height:84px;border:5px solid #344c55;border-radius:13px;background:#fff;font-size:33px;box-shadow:0 5px 12px rgba(0,0,0,.15);transform:rotate(-7deg)}
+.mm-game-cards .mm-game-card strong{padding:5px 17px 0;font-size:19px;line-height:1.25;color:#183f2e}
+.mm-game-description{padding:0 17px 5px;font-size:14px;line-height:1.5;color:#5d7065}
+.mm-play-label{margin:3px 17px 0;padding:10px 13px;border-radius:11px;background:#e8f4e8;color:#205d3e;font-weight:800;text-align:center}
+.mm-game-cards .mm-game-card:hover{transform:translateY(-2px);border-color:#9dc9aa!important}
+@media(max-width:720px){.mm-game-cards{grid-template-columns:1fr}.mm-grandparent-art{height:135px}}
+</style>
 </head>
 <body>
 <main class="auth-shell dash">
@@ -134,10 +150,10 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 <section class="panel" id="brain-games" aria-labelledby="brain-games-title">
 <h2 id="brain-games-title">Brain games &amp; wellness</h2>
 <p class="muted">Enjoy short activities that practise memory, attention and pattern recognition. Each completed game gives you a personal activity report.</p>
-<div class="game-choice-grid" id="brain-game-choices">
-<button type="button" class="game-choice" data-game="number"><span class="game-choice-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="5" width="32" height="38" rx="8" fill="#3478D4"/><rect x="12" y="9" width="24" height="30" rx="4" fill="#fff" opacity=".16"/><g fill="#fff"><rect x="15" y="14" width="7" height="7" rx="2"/><rect x="26" y="14" width="7" height="7" rx="2"/><rect x="15" y="25" width="7" height="7" rx="2"/><rect x="26" y="25" width="7" height="7" rx="2"/></g><path d="M17 17h3m-3 11h3m8-11h1m-1 11h1" stroke="#3478D4" stroke-width="1.5" stroke-linecap="round"/></svg></span><strong>Number recall</strong><span>Remember a number sequence</span></button>
-<button type="button" class="game-choice" data-game="pattern"><span class="game-choice-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="7" width="15" height="15" rx="4" fill="#8B6AE8"/><rect x="26" y="7" width="15" height="15" rx="4" fill="#B6A3F5"/><rect x="7" y="26" width="15" height="15" rx="4" fill="#C7B8FA"/><path d="M26 26h6a3 3 0 1 1 6 0h3v15H26V26Z" fill="#7654D5"/><path d="M14.5 12v5m-2.5-2.5h5m21-2.5v5m-2.5-2.5h5M14.5 31v5m-2.5-2.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><strong>Pattern memory</strong><span>Repeat a visual pattern</span></button>
-<button type="button" class="game-choice" data-game="words"><span class="game-choice-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="8" width="36" height="32" rx="8" fill="#E58A36"/><path d="M15 18h18M15 24h18M15 30h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="31" r="5" fill="#FFD49F"/><path d="m32 31 1.5 1.5L36 29" stroke="#A85B19" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Word recall</strong><span>Recall a short list of words</span></button>
+<div class="game-choice-grid mm-game-cards" id="brain-game-choices">
+<button type="button" class="game-choice mm-game-card" data-game="number"><span class="mm-grandparent-art mm-number-art" aria-hidden="true"><span class="mm-grandparent">👴🏻</span><span class="mm-tablet">🔢</span></span><strong>Number Recall</strong><span class="mm-game-description">Remember and repeat a sequence of numbers.</span><span class="mm-play-label">Play game →</span></button>
+<button type="button" class="game-choice mm-game-card" data-game="pattern"><span class="mm-grandparent-art mm-pattern-art" aria-hidden="true"><span class="mm-grandparent">👵🏻</span><span class="mm-tablet">🟪🟨</span></span><strong>Pattern Memory</strong><span class="mm-game-description">Look at a visual pattern and repeat it correctly.</span><span class="mm-play-label">Play game →</span></button>
+<button type="button" class="game-choice mm-game-card" data-game="words"><span class="mm-grandparent-art mm-words-art" aria-hidden="true"><span class="mm-grandparent">👴🏽</span><span class="mm-tablet">📝</span></span><strong>Word Recall</strong><span class="mm-game-description">Remember a short list of everyday words.</span><span class="mm-play-label">Play game →</span></button>
 </div>
 <div id="brain-game-area" class="brain-game-area" aria-live="polite"><p class="muted">Choose a game above to begin. You can play at your own pace.</p></div>
 <div id="brain-wellness-report" class="brain-report" aria-live="polite" hidden></div>
