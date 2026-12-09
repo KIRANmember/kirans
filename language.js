@@ -186,6 +186,13 @@
       "Your MemoryMate space":"আপনার MemoryMate ড্যাশবোর্ড","Welcome,":"স্বাগতম,","there":"এখানে","Set up your medication routine and keep an eye on what needs refilling.":"আপনার ওষুধের সময়সূচি তৈরি করুন এবং কোন ওষুধ আবার ভরতে হবে তা নজরে রাখুন।",
       "Find hospitals near me":"আমার কাছাকাছি হাসপাতাল খুঁজুন","Find hospitals around your current location. Allow location access when your browser asks.":"আপনার বর্তমান অবস্থানের কাছাকাছি হাসপাতাল খুঁজুন। ব্রাউজার অনুমতি চাইলে অবস্থান ব্যবহারের অনুমতি দিন।","Getting your location…":"আপনার অবস্থান নেওয়া হচ্ছে…","Searching nearby hospitals…":"কাছাকাছি হাসপাতাল খোঁজা হচ্ছে…","Finding hospitals…":"হাসপাতাল খোঁজা হচ্ছে…","Get directions":"দিকনির্দেশ পান","Open Google Maps":"Google Maps খুলুন","Hospital or clinic":"হাসপাতাল বা ক্লিনিক",
       "Number Recall":"সংখ্যা মনে রাখুন","Pattern Memory":"নকশা মনে রাখুন","Word Recall":"শব্দ মনে রাখুন","Remember and repeat a sequence of numbers.":"সংখ্যার ধারাটি মনে রাখুন এবং আবার লিখুন।","Look at a visual pattern and repeat it correctly.":"ছবির নকশাটি দেখে সঠিকভাবে পুনরাবৃত্তি করুন।","Remember a short list of everyday words.":"প্রতিদিনের কিছু শব্দ মনে রাখুন।","Play game":"খেলা শুরু করুন","Choose a game above to begin. You can play at your own pace.":"শুরু করতে উপরের একটি খেলা বেছে নিন। নিজের গতিতে খেলুন।","Recent activity reports":"সাম্প্রতিক খেলার প্রতিবেদন","rounds":"রাউন্ড","accuracy":"সঠিকতার হার","Quit & view report":"শেষ করে প্রতিবেদন দেখুন","Next level":"পরের স্তর","Submit round":"রাউন্ড জমা দিন","Your turn — repeat the sequence.":"এবার আপনার পালা — ধারাটি পুনরাবৃত্তি করুন।","Watch the pattern…":"নকশাটি লক্ষ্য করুন…","Session ended. Your report is ready below.":"খেলা শেষ। আপনার প্রতিবেদন নিচে তৈরি হয়েছে।","Play again":"আবার খেলুন"
+    },
+    or: {
+      "Language: English":"ଭାଷା: ଓଡ଼ିଆ","Language: हिन्दी":"ଭାଷା: ଓଡ଼ିଆ","Language: ગુજરાતી":"ଭାଷା: ଓଡ଼ିଆ","Language":"ଭାଷା","English":"ଇଂରାଜୀ","Hindi":"ହିନ୍ଦୀ","Gujarati":"ଗୁଜରାଟୀ","Kannada":"କନ୍ନଡ଼","Marathi":"ମରାଠୀ","Bengali":"ବଙ୍ଗଳା","Odia":"ଓଡ଼ିଆ",
+      "Your dashboard":"ଆପଣଙ୍କ ଡ୍ୟାସବୋର୍ଡ","Emergency help":"ଜରୁରୀକାଳୀନ ସହାୟତା","Nearby hospitals":"ନିକଟସ୍ଥ ଡାକ୍ତରଖାନା","MemoryMate device":"MemoryMate ଡିଭାଇସ୍","Caregiver contact":"ଯତ୍ନକାରୀଙ୍କ ଯୋଗାଯୋଗ","Voice reminders":"ଭଏସ୍ ସ୍ମାରକ","Add medication":"ଔଷଧ ଯୋଡ଼ନ୍ତୁ","My medications":"ମୋର ଔଷଧ","Weekly review":"ସାପ୍ତାହିକ ସମୀକ୍ଷା","Brain games":"ମସ୍ତିଷ୍କ ଖେଳ","Care team access":"ଯତ୍ନ ଦଳ ପ୍ରବେଶ","Log out":"ଲଗ୍ ଆଉଟ୍",
+      "Your MemoryMate space":"ଆପଣଙ୍କ MemoryMate ଡ୍ୟାସବୋର୍ଡ","Welcome,":"ସ୍ୱାଗତ,","there":"ଏଠାରେ","Set up your medication routine and keep an eye on what needs refilling.":"ଆପଣଙ୍କ ଔଷଧ ସମୟସୂଚୀ ସଜାନ୍ତୁ ଏବଂ କେଉଁ ଔଷଧ ପୁଣି ଭରିବା ଦରକାର ତାହା ଧ୍ୟାନ ରଖନ୍ତୁ।",
+      "Find hospitals near me":"ମୋ ନିକଟରେ ଡାକ୍ତରଖାନା ଖୋଜନ୍ତୁ","Find hospitals around your current location. Allow location access when your browser asks.":"ଆପଣଙ୍କ ବର୍ତ୍ତମାନ ସ୍ଥାନ ନିକଟରେ ଡାକ୍ତରଖାନା ଖୋଜନ୍ତୁ। ବ୍ରାଉଜର୍ ପଚାରିଲେ ସ୍ଥାନ ଅନୁମତି ଦିଅନ୍ତୁ।","Getting your location…":"ଆପଣଙ୍କ ସ୍ଥାନ ନିଆଯାଉଛି…","Searching nearby hospitals…":"ନିକଟସ୍ଥ ଡାକ୍ତରଖାନା ଖୋଜାଯାଉଛି…","Finding hospitals…":"ଡାକ୍ତରଖାନା ଖୋଜାଯାଉଛି…","Get directions":"ରାସ୍ତା ଦେଖନ୍ତୁ","Open Google Maps":"Google Maps ଖୋଲନ୍ତୁ","Hospital or clinic":"ଡାକ୍ତରଖାନା କିମ୍ବା କ୍ଲିନିକ୍",
+      "Number Recall":"ସଂଖ୍ୟା ମନେରଖନ୍ତୁ","Pattern Memory":"ଚିତ୍ର ଢାଞ୍ଚା ମନେରଖନ୍ତୁ","Word Recall":"ଶବ୍ଦ ମନେରଖନ୍ତୁ","Remember and repeat a sequence of numbers.":"ସଂଖ୍ୟାର କ୍ରମ ମନେରଖି ପୁଣି କହନ୍ତୁ।","Look at a visual pattern and repeat it correctly.":"ଚିତ୍ରର ଢାଞ୍ଚା ଦେଖି ଠିକ୍ ଭାବରେ ପୁଣି ତିଆରି କରନ୍ତୁ।","Remember a short list of everyday words.":"ଦୈନନ୍ଦିନ ଜୀବନର କିଛି ଶବ୍ଦ ମନେରଖନ୍ତୁ।","Play game":"ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ","Choose a game above to begin. You can play at your own pace.":"ଆରମ୍ଭ କରିବାକୁ ଉପରୁ ଗୋଟିଏ ଖେଳ ବାଛନ୍ତୁ। ନିଜ ଗତିରେ ଖେଳନ୍ତୁ।","Recent activity reports":"ସାମ୍ପ୍ରତିକ ଖେଳ ରିପୋର୍ଟ","rounds":"ରାଉଣ୍ଡ","accuracy":"ସଠିକତା","Quit & view report":"ବନ୍ଦ କରି ରିପୋର୍ଟ ଦେଖନ୍ତୁ","Next level":"ପରବର୍ତ୍ତୀ ସ୍ତର","Submit round":"ରାଉଣ୍ଡ ଦାଖଲ କରନ୍ତୁ","Your turn — repeat the sequence.":"ଏବେ ଆପଣଙ୍କ ପାଳି — କ୍ରମଟି ପୁଣି କରନ୍ତୁ।","Watch the pattern…":"ଢାଞ୍ଚାଟି ଧ୍ୟାନରେ ଦେଖନ୍ତୁ…","Session ended. Your report is ready below.":"ଖେଳ ଶେଷ। ଆପଣଙ୍କ ରିପୋର୍ଟ ତଳେ ପ୍ରସ୍ତୁତ ଅଛି।","Play again":"ପୁଣି ଖେଳନ୍ତୁ"
     }
   });
   const current = () => localStorage.getItem("pillmate-language") || "en";
@@ -243,7 +250,7 @@
       }
     });
     const button=document.getElementById("pillmate-language-button");
-    if(button)button.textContent=({hi:"भाषा: हिन्दी",gu:"ભાષા: ગુજરાતી",kn:"ಭಾಷೆ: ಕನ್ನಡ",mr:"भाषा: मराठी",bn:"ভাষা: বাংলা"})[lang]||"Language: English";
+    if(button)button.textContent=({hi:"भाषा: हिन्दी",gu:"ભાષા: ગુજરાતી",kn:"ಭಾಷೆ: ಕನ್ನಡ",mr:"भाषा: मराठी",bn:"ভাষা: বাংলা",or:"ଭାଷା: ଓଡ଼ିଆ"})[lang]||"Language: English";
 
   };
   const addControl = () => {
@@ -257,7 +264,7 @@
     const wrap=document.createElement("div");wrap.id="pillmate-language-wrap";
     const button=document.createElement("button");button.id="pillmate-language-button";button.type="button";button.setAttribute("aria-label","Language");button.textContent="Language: English";
     const menu=document.createElement("div");menu.id="pillmate-language-menu";menu.hidden=true;menu.setAttribute("data-pillmate-language-menu","");
-    [["en","English"],["hi","हिन्दी"],["gu","ગુજરાતી"],["kn","ಕನ್ನಡ"],["mr","मराठी"],["bn","বাংলা"]].forEach(([code,label])=>{const option=document.createElement("button");option.type="button";option.textContent=label;option.onclick=()=>{menu.hidden=true;setLanguage(code);};menu.appendChild(option);});
+    [["en","English"],["hi","हिन्दी"],["gu","ગુજરાતી"],["kn","ಕನ್ನಡ"],["mr","मराठी"],["bn","বাংলা"],["or","ଓଡ଼ିଆ"]].forEach(([code,label])=>{const option=document.createElement("button");option.type="button";option.textContent=label;option.onclick=()=>{menu.hidden=true;setLanguage(code);};menu.appendChild(option);});
     button.onclick=()=>{menu.hidden=!menu.hidden;};
     wrap.append(button,menu);const dashHeader=document.querySelector(".dash-top");const navLinks=document.querySelector(".nav-wrap .nav-links");if(dashHeader){dashHeader.appendChild(wrap);}else if(navLinks){navLinks.appendChild(wrap);}else{document.body.appendChild(wrap);}
   };
