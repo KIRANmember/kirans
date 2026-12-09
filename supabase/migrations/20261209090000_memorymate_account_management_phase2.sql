@@ -177,6 +177,9 @@ declare
   v_patient_id uuid; v_medication_id uuid; v_old jsonb; v_new jsonb;
   v_action text; v_actor_role text; v_medicine_name text;
 begin
+  if tg_op = 'UPDATE' and old.user_id is distinct from new.user_id then
+    raise exception 'Medication ownership cannot be changed';
+  end if;
   if tg_op = 'DELETE' then
     v_patient_id := old.user_id; v_medication_id := old.id; v_old := to_jsonb(old);
     v_new := null; v_action := 'deleted'; v_medicine_name := old.medicine_name;
@@ -210,21 +213,15 @@ drop trigger if exists medication_change_audit_trigger on public.medications;
 create trigger medication_change_audit_trigger after insert or update or delete
 on public.medications for each row execute function public.audit_medication_change();
 
-drop policy if exists "Approved care team can insert medications" on public.medications;
-create policy "Approved care team can insert medications" on public.medications
-for insert to authenticated with check (public.has_active_patient_permission(user_id, 'manage_medications'));
-drop policy if exists "Approved care team can update medications" on public.medications;
-create policy "Approved care team can update medications" on public.medications
-for update to authenticated using (public.has_active_patient_permission(user_id, 'manage_medications'))
-with check (public.has_active_patient_permission(user_id, 'manage_medications'));
-drop policy if exists "Approved care team can delete medications" on public.medications;
-create policy "Approved care team can delete medications" on public.medications
-for delete to authenticated using (public.has_active_patient_permission(user_id, 'manage_medications'));
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated;
 
-create or replace function public.has_active_patient_permission(p_patient_id uuid, p_permission text)
-returns boolean language sql stable security definer set search_path = public, auth
-as $$
-  select exists (
+create or replace function private.has_active_patient_permission(p_patient_id uuid, p_permission text)
+returns boolean language sql stable security definer
+set search_path = pg_catalog, public, auth
+as $
+  select auth.uid() is not null and exists (
     select 1 from public.care_access_links l
     where l.patient_id = p_patient_id and l.access_user_id = (select auth.uid()) and l.status = 'active'
       and case p_permission
@@ -234,7 +231,36 @@ as $$
         when 'manage_medications' then l.can_manage_medications
         else false end
   );
-$$;
+$;
+revoke all on function private.has_active_patient_permission(uuid, text) from public;
+grant execute on function private.has_active_patient_permission(uuid, text) to authenticated;
+
+drop policy if exists "Care team can view approved medications" on public.medications;
+create policy "Care team can view approved medications" on public.medications
+for select to authenticated using (private.has_active_patient_permission(user_id, 'view_medications'));
+drop policy if exists "Care team can view approved dose logs" on public.medication_dose_logs;
+create policy "Care team can view approved dose logs" on public.medication_dose_logs
+for select to authenticated using (private.has_active_patient_permission(user_id, 'view_dose_history'));
+drop policy if exists "Approved caregivers can record dose logs" on public.medication_dose_logs;
+create policy "Approved caregivers can record dose logs" on public.medication_dose_logs
+for insert to authenticated with check (
+  confirmed_by = (select auth.uid())
+  and private.has_active_patient_permission(user_id, 'record_doses')
+  and exists (select 1 from public.medications m where m.id = medication_id and m.user_id = medication_dose_logs.user_id)
+);
+
+drop policy if exists "Approved care team can insert medications" on public.medications;
+create policy "Approved care team can insert medications" on public.medications
+for insert to authenticated with check (private.has_active_patient_permission(user_id, 'manage_medications'));
+drop policy if exists "Approved care team can update medications" on public.medications;
+create policy "Approved care team can update medications" on public.medications
+for update to authenticated using (private.has_active_patient_permission(user_id, 'manage_medications'))
+with check (private.has_active_patient_permission(user_id, 'manage_medications'));
+drop policy if exists "Approved care team can delete medications" on public.medications;
+create policy "Approved care team can delete medications" on public.medications
+for delete to authenticated using (private.has_active_patient_permission(user_id, 'manage_medications'));
+
+drop function if exists public.has_active_patient_permission(uuid, text);
 
 revoke all on function public.create_care_invitation(text) from public;
 revoke all on function public.redeem_care_invitation(text) from public;
