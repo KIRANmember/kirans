@@ -60,6 +60,7 @@ export default function CareAccessScreen({ session, onBack }: Props) {
   useEffect(() => { load(); }, []);
 
   async function changeRole(next: CareRole) {
+    if (next === role) return;
     setWorking(true);
     try { const profile = await setCareRole(next); setRole(profile.account_role); await load(); }
     catch (e) { Alert.alert('Account type not changed', e instanceof Error ? e.message : 'Resolve pending or active links first.'); }
@@ -78,10 +79,10 @@ export default function CareAccessScreen({ session, onBack }: Props) {
     catch (e) { Alert.alert('Could not redeem code', e instanceof Error ? e.message : 'Check the code and account type.'); }
     finally { setWorking(false); }
   }
-  async function decide(link: CareLink, approve: boolean, manage: boolean) {
+  async function decide(link: CareLink, approve: boolean, manage: boolean, recordDoses = false) {
     setWorking(true);
     try {
-      await respondToCareRequest({ linkId: link.id, approve, canViewMedications: approve, canViewDoseHistory: approve, canRecordDoses: false, canManageMedications: manage });
+      await respondToCareRequest({ linkId: link.id, approve, canViewMedications: approve, canViewDoseHistory: approve, canRecordDoses: recordDoses, canManageMedications: manage });
       await load();
     } catch (e) { Alert.alert('Could not update request', e instanceof Error ? e.message : 'Try again.'); }
     finally { setWorking(false); }
@@ -179,6 +180,7 @@ export default function CareAccessScreen({ session, onBack }: Props) {
           <Text style={{ color: palette.muted, marginTop: 4 }}>{link.requester_name || 'Care team member'} · {new Date(link.requested_at).toLocaleString()}</Text>
           <Action label="Approve read-only access" onPress={() => decide(link, true, false)}/>
           <Action label="Approve and allow medication management" secondary onPress={() => decide(link, true, true)}/>
+          {link.requested_role === 'caregiver' ? <Action label="Approve and allow dose recording" secondary onPress={() => decide(link, true, false, true)}/> : null}
           {link.requested_role === 'caregiver' ? <Text style={{ color: palette.muted, fontSize: 11, marginTop: 5 }}>Dose recording remains disabled unless separately enabled by the patient.</Text> : null}
           <Action label="Decline request" secondary onPress={() => decide(link, false, false)}/>
         </Card>)}

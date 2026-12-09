@@ -67,7 +67,7 @@ grant select on public.medication_change_audit to authenticated;
 
 create or replace function public.create_care_invitation(p_invited_role text)
 returns text language plpgsql security definer
-set search_path = public, auth, extensions
+set search_path = ''
 as $$
 declare v_code text;
 begin
@@ -86,7 +86,7 @@ $$;
 
 create or replace function public.redeem_care_invitation(p_code text)
 returns uuid language plpgsql security definer
-set search_path = public, auth, extensions
+set search_path = ''
 as $$
 declare v_invite public.care_invitations; v_role text; v_name text; v_link_id uuid;
 begin
@@ -128,7 +128,7 @@ create or replace function public.respond_to_care_access_request(
   p_can_view_dose_history boolean default true, p_can_record_doses boolean default false,
   p_can_manage_medications boolean default false
 )
-returns void language plpgsql security definer set search_path = public, auth
+returns void language plpgsql security definer set search_path = ''
 as $$
 declare v_role text; v_access_user uuid;
 begin
@@ -154,7 +154,7 @@ end;
 $$;
 
 create or replace function public.revoke_patient_care_access(p_link_id uuid)
-returns void language plpgsql security definer set search_path = public, auth
+returns void language plpgsql security definer set search_path = ''
 as $$
 declare v_access_user uuid;
 begin
@@ -171,7 +171,7 @@ end;
 $$;
 
 create or replace function public.audit_medication_change()
-returns trigger language plpgsql security definer set search_path = public, auth
+returns trigger language plpgsql security definer set search_path = ''
 as $$
 declare
   v_patient_id uuid; v_medication_id uuid; v_old jsonb; v_new jsonb;
@@ -219,7 +219,7 @@ grant usage on schema private to authenticated;
 
 create or replace function private.has_active_patient_permission(p_patient_id uuid, p_permission text)
 returns boolean language sql stable security definer
-set search_path = pg_catalog, public, auth
+set search_path = ''
 as $
   select auth.uid() is not null and exists (
     select 1 from public.care_access_links l
