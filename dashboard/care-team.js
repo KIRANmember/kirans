@@ -54,7 +54,11 @@
     if (error) throw error;
     return data;
   };
-  const safeTimeList = value => String(value || "").split(",").map(x => x.trim()).filter(Boolean);
+  const safeTimeList = value => String(value || "").split(",").map(x => {
+    const time = x.trim();
+    const match = time.match(/^(\d{1,2}):([0-5]\d)$/);
+    return match && Number(match[1]) <= 23 ? String(Number(match[1])).padStart(2, "0") + ":" + match[2] : time;
+  }).filter(Boolean);
 
   async function load() {
     host.replaceChildren();
@@ -321,18 +325,29 @@
       const t = Number(total.input.value), r = Number(remaining.input.value), d = Number(dose.input.value);
       const reminderTimes = safeTimeList(times.input.value);
       if (!med.input.value.trim() || !Number.isInteger(t) || t < 1 || !Number.isInteger(r) || r < 0 || r > t || !Number.isFinite(d) || d <= 0 ||
-          reminderTimes.some(x => !/^([01]\d|2[0-3]):[0-5]\d$/.test(x))) {
-        status.textContent = "Check the medicine name, pill counts, daily dose and reminder times."; return;
+          reminderTimes.length === 0 || reminderTimes.some(x => !/^([01]\d|2[0-3]):[0-5]\d$/.test(x))) {
+        status.textContent = "Check the medicine name, pill counts, daily dose and reminder times. Use a time such as 09:00 or 9:00.";
+        status.classList.add("alert");
+        return;
       }
       save.disabled = true;
+      status.classList.remove("alert");
+      status.textContent = "Saving medication…";
       const payload = { user_id: patient.patient_id, medicine_name: med.input.value.trim(), total_pills: t,
         pills_remaining: r, daily_dose: d, reminder_times: reminderTimes };
-      const response = existing
-        ? await sb.from("medications").update(payload).eq("id", existing.id).eq("user_id", patient.patient_id)
-        : await sb.from("medications").insert(payload);
-      if (response.error) { status.textContent = response.error.message; save.disabled = false; return; }
-      status.textContent = existing ? "Medication updated. The change has been recorded." : "Medication added. The change has been recorded.";
-      await openPatient(patient);
+      try {
+        const response = existing
+          ? await sb.from("medications").update(payload).eq("id", existing.id).eq("user_id", patient.patient_id).select("id").single()
+          : await sb.from("medications").insert(payload).select("id").single();
+        if (response.error) throw response.error;
+        if (!response.data || !response.data.id) throw new Error("The database did not confirm that the medication was saved. Please refresh and check the medication list.");
+        status.textContent = existing ? "Medication updated successfully." : "Medication added successfully.";
+        await openPatient(patient);
+      } catch (error) {
+        status.textContent = "Could not save medication: " + (error.message || "Unknown error");
+        status.classList.add("alert");
+        save.disabled = false;
+      }
     });
     formCard.append(form);
     return formCard;
