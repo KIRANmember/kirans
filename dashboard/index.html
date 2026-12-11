@@ -168,16 +168,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline
 <p class="device-connect-hint" id="device-connect-hint" role="status" aria-live="polite">If the setup page does not open, connect your phone or computer to the <strong>MemoryMate Wi-Fi</strong> network, then select this button again.</p>
 <div class="message" id="device-sync-message" role="status" aria-live="polite"></div>
 </section>
-<section class="panel" id="caregiver-contact">
-<h2>Caregiver contact and voice alerts</h2><p class="muted">Keep your WhatsApp number for existing reminders. Voice calls use a separately consented caregiver number. Refill email alerts are sent to your registered account email: <strong id="registered-email"></strong>.</p>
-<form id="profile-form">
-<div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required autocomplete="tel"><small>Include country code, for example +91 for India.</small></div>
-<div class="field"><label for="voice-phone">Caregiver phone for voice refill alerts</label><input id="voice-phone" name="voice-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"><small>Only this number can receive automated refill calls.</small></div>
-<label class="voice-consent"><input id="voice-consent" name="voice-consent" type="checkbox">I confirm that this caregiver has agreed to receive MemoryMate’s automated voice refill alerts about medication stock.</label>
-<p class="muted voice-note">Voice alerts stay off until MemoryMate’s call provider is configured. You can opt out at any time.</p>
-<button class="submit" type="submit" id="save-profile">Save contact preferences</button><button class="secondary" type="button" id="voice-opt-out" hidden>Stop voice refill calls</button><div class="message" id="profile-message" role="status"></div>
-</form>
-</section>
+
 
 <section class="panel" id="voice-record" aria-labelledby="voice-record-title">
 <h2 id="voice-record-title">Record a voice reminder</h2>
@@ -278,8 +269,7 @@ try{
 if(!window.PILLMATE_SUPABASE_URL||!window.PILLMATE_SUPABASE_ANON_KEY)throw new Error("Supabase configuration is missing.");
 sb=window.supabase.createClient(window.PILLMATE_SUPABASE_URL,window.PILLMATE_SUPABASE_ANON_KEY);
 const {data,error}=await sb.auth.getSession();if(error)throw error;if(!data.session){location.replace("/auth/login.html");return}
-user=data.session.user;$("user-name").textContent=user.user_metadata?.full_name||user.email;$("registered-email").textContent=user.email||"No email is registered";
-const {data:loadedProfile,error:pe}=await sb.from("profiles").select("whatsapp_phone,voice_call_phone,voice_call_consent_at,voice_call_consent_version,voice_call_opted_out_at").eq("id",user.id).maybeSingle();if(pe)throw pe;profile=loadedProfile;if(profile?.whatsapp_phone)$("phone").value=profile.whatsapp_phone;if(profile?.voice_call_phone)$("voice-phone").value=profile.voice_call_phone;else if(profile?.whatsapp_phone)$("voice-phone").value=profile.whatsapp_phone;$("voice-consent").checked=Boolean(profile?.voice_call_consent_at&&!profile?.voice_call_opted_out_at);$("voice-opt-out").hidden=!profile?.voice_call_consent_at||Boolean(profile?.voice_call_opted_out_at);
+user=data.session.user;$("user-name").textContent=user.user_metadata?.full_name||user.email;
 const pendingSync=sessionStorage.getItem(PILLMATE_PENDING_SYNC_KEY);
 if(pendingSync){
   try{
@@ -318,8 +308,6 @@ await loadMeds();
 await loadVoiceRecordings();
 $("connect-pillmate-wifi").addEventListener("click",()=>{$("device-connect-hint").textContent="Opening the MemoryMate setup page. If it does not load, connect your phone or computer to the MemoryMate Wi-Fi network and try again.";});
 $("signout").onclick=async()=>{await sb.auth.signOut();location.replace("/auth/login.html")};
-$("profile-form").onsubmit=async e=>{e.preventDefault();const phone=$("phone").value.trim(),voicePhone=$("voice-phone").value.trim(),hasConsent=$("voice-consent").checked;if(!/^\+[1-9]\d{7,14}$/.test(phone)){show("profile-message","Enter a valid WhatsApp number with country code, e.g. +919876543210.","error");return}if(voicePhone&&!/^\+[1-9]\d{7,14}$/.test(voicePhone)){show("profile-message","Enter a valid caregiver number with country code, e.g. +919876543210.","error");return}if(hasConsent&&!voicePhone){show("profile-message","Enter the caregiver’s voice-call number before recording consent.","error");return}const now=new Date().toISOString(),phoneChanged=voicePhone!==profile?.voice_call_phone;const consentAt=hasConsent?(phoneChanged?now:(profile?.voice_call_consent_at||now)):null;const optedOutAt=hasConsent?null:(voicePhone?(profile?.voice_call_opted_out_at||now):null);const {data:savedProfile,error}=await sb.from("profiles").upsert({id:user.id,full_name:user.user_metadata?.full_name||"",whatsapp_phone:phone,voice_call_phone:voicePhone||null,voice_call_consent_at:consentAt,voice_call_consent_version:hasConsent?"2026-11-17":null,voice_call_opted_out_at:optedOutAt}).select("whatsapp_phone,voice_call_phone,voice_call_consent_at,voice_call_consent_version,voice_call_opted_out_at").single();if(error)throw error;profile=savedProfile;$("voice-opt-out").hidden=!hasConsent;show("profile-message",hasConsent?"Caregiver voice-call consent saved.":"WhatsApp number saved; voice calls are opted out.")};
-$("voice-opt-out").onclick=async()=>{const {data:savedProfile,error}=await sb.from("profiles").update({voice_call_opted_out_at:new Date().toISOString()}).eq("id",user.id).select("whatsapp_phone,voice_call_phone,voice_call_consent_at,voice_call_consent_version,voice_call_opted_out_at").single();if(error){show("profile-message",error.message,"error");return}profile=savedProfile;$("voice-consent").checked=false;$("voice-opt-out").hidden=true;show("profile-message","Voice refill calls have been turned off.")};
 $("med-form").onsubmit=async e=>{e.preventDefault();const total=Number($("total").value),remaining=Number($("remaining").value),daily=Number($("daily").value);if(!Number.isInteger(total)||total<1||!Number.isInteger(remaining)||remaining<0||remaining>total||!Number.isFinite(daily)||daily<=0){show("med-message","Check the pill counts and daily dosage. Remaining pills cannot exceed the pack size.","error");return}
 const times=$("times").value.split(",").map(x=>x.trim()).filter(Boolean);if(times.some(t=>!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))){show("med-message","Enter reminder times in HH:MM 24-hour format, separated by commas.","error");return}
 const {data:created,error}=await sb.from("medications").insert({user_id:user.id,medicine_name:$("medicine").value.trim(),total_pills:total,pills_remaining:remaining,daily_dose:daily,reminder_times:times}).select("id").single();if(error)throw error;$("med-form").reset();show("med-message","Medication added.");if(remaining<=Math.ceil(total*.1))void sendRefillEmail(created.id);await loadMeds()};
