@@ -138,17 +138,20 @@
           " · Medication management: " + (link.can_manage_medications ? "Yes" : "No") +
           (link.requested_role === "caregiver" ? " · Dose recording: " + (link.can_record_doses ? "Yes" : "No") : "")
         ));
+        const editor = el("div", "care-permission-editor");
+        editor.hidden = true;
+        editor.style.cssText = "margin-top:14px;padding:16px;border:1px solid #e7ddec;border-radius:14px;background:#fcf9fd";
         const viewPermission = permissionToggle("View medication list", link.can_view_medications);
         const historyPermission = permissionToggle("View dose history", link.can_view_dose_history);
         const managePermission = permissionToggle("Add, edit and discontinue medicines", link.can_manage_medications);
-        item.append(el("p", "pill-meta", "You can change these permissions at any time. Medication management requires medication-list access."));
-        item.append(viewPermission.wrap, historyPermission.wrap, managePermission.wrap);
+        editor.append(el("p", "pill-meta", "Update this person's access at any time. Medication management requires medication-list access."));
+        editor.append(viewPermission.wrap, historyPermission.wrap, managePermission.wrap);
         let recordPermission = null;
         if (link.requested_role === "caregiver") {
           recordPermission = permissionToggle("Record doses", link.can_record_doses);
-          item.append(recordPermission.wrap);
+          editor.append(recordPermission.wrap);
         }
-        item.append(button("Save permissions", async e => {
+        editor.append(button("Save permission changes", async e => {
           e.disabled = true;
           try {
             await rpc("update_care_access_permissions", {
@@ -160,7 +163,13 @@
             });
             await load();
           } catch (error) { alert(error.message); e.disabled = false; }
-        }));
+        }, "submit"));
+        const change = button("Change permissions", () => {
+          editor.hidden = !editor.hidden;
+          change.textContent = editor.hidden ? "Change permissions" : "Cancel changes";
+          if (!editor.hidden) editor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        item.append(change, editor);
         item.append(button("Revoke access", async e => {
           if (!confirm("Revoke this person's access to your MemoryMate information?")) return;
           e.disabled = true;
