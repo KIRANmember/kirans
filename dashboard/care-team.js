@@ -65,6 +65,7 @@
   }
 
   async function renderPatientHome() {
+    host.replaceChildren();
     description.textContent = "You are in control. Invite a doctor or caregiver, choose exactly what they can do, and revoke access whenever you wish.";
 
     const invite = card("Invite someone to your care team");
@@ -120,7 +121,7 @@
               p_can_view_medications: view.input.checked,
               p_can_view_dose_history: history.input.checked,
               p_can_record_doses: link.requested_role === "caregiver" && record.input.checked,
-              p_can_manage_medications: manage.input.checked
+              p_can_manage_medications: manage.input.checked && view.input.checked
             });
             await load();
           } catch (error) { alert(error.message); e.disabled = false; }
@@ -159,6 +160,7 @@
   }
 
   async function renderCareProfessionalHome() {
+    host.replaceChildren();
     description.textContent = "Your linked patients appear here. Open a patient to review their medicines and make changes only when they have granted medication-management permission.";
 
     const connect = card("Add a patient");
