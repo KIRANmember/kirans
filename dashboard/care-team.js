@@ -106,10 +106,10 @@
       const item = card((link.requester_name || "MemoryMate member") + " · " + link.requested_role);
       item.append(el("p", "pill-meta", "Status: " + link.status));
       if (link.status === "pending") {
-        item.append(el("p", "pill-meta", "Choose what this person may access after you approve."));
+        item.append(el("p", "pill-meta", link.requested_role === "doctor" ? "A doctor can manage medicines only if you approve this permission. It is pre-selected for convenience; you can switch it off before approving." : "Choose exactly what this caregiver may access after you approve."));
         const view = permissionToggle("View medication list", true);
         const history = permissionToggle("View dose history", true);
-        const manage = permissionToggle("Add, edit and discontinue medicines", false);
+        const manage = permissionToggle(link.requested_role === "doctor" ? "Allow doctor to add, edit and discontinue medicines" : "Allow caregiver to add, edit and discontinue medicines", link.requested_role === "doctor");
         const record = permissionToggle("Record doses as taken or missed", link.requested_role === "caregiver");
         item.append(view.wrap, history.wrap, manage.wrap);
         if (link.requested_role === "caregiver") item.append(record.wrap);
@@ -236,7 +236,7 @@
     activePatient = patient;
     host.replaceChildren();
     const top = card(patient.patient_name);
-    top.append(el("p", "pill-meta", "Patient workspace · " + (patient.can_manage_medications ? "Medication management enabled" : "Read-only medication access")));
+    top.append(el("p", "pill-meta", "Patient workspace · " + (patient.can_manage_medications ? "You can add, edit and discontinue medicines." : "Read-only access. The patient has not enabled medication management for this account.")));
     top.append(button("← Back to my patients", () => { activePatient = null; renderCareProfessionalHome(); }));
     host.append(top);
 
@@ -248,6 +248,7 @@
     meds.forEach(med => medPanel.append(renderMedication(med, patient)));
     host.append(medPanel);
     if (patient.can_manage_medications) host.append(renderMedicationForm(patient));
+    else note(host, "To make medication changes, ask the patient to open Care Team Access and enable “Add, edit and discontinue medicines” for your account.");
     if (patient.can_view_dose_history) await renderDoseHistory(patient, meds);
   }
 
