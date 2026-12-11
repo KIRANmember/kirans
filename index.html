@@ -71,9 +71,23 @@
 .form-note{font-size:11px;color:#8b808e;margin:3px 0 0}
 @media(max-width:800px){.contact{padding:65px 25px}.contact-grid{grid-template-columns:1fr;gap:35px}.contact-form{padding:22px}}
 
+
+/* Keep the fixed 3D product above chapter backgrounds, but below foreground content. */
+.chapters{z-index:auto!important}
+.chapter{isolation:auto!important}
+.stage{z-index:4!important}
+.chapter .copy,.connected-copy,.care-network,.connected-device-wrap,.photo-frame,.side-photo,.floating-card,.note{position:relative;z-index:10}
+.connected-device-wrap{position:absolute;z-index:11}
+.care-network{position:absolute;z-index:13}
+.photo-frame,.side-photo{z-index:10}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.nav-login{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:1px solid #c9b9cc;border-radius:999px;color:#302632;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,border-color .2s}
+.nav-login:hover{background:#eee5f2;border-color:#9875ad}
+@media(max-width:800px){.nav-actions{gap:8px}.nav-login{padding:10px 12px;font-size:9px}}
+
 </style></head><body>
 <div class="grain"></div><div class="scrollbar"><i id="bar"></i></div>
-<header class="nav"><a class="brand" href="#home"><span class="brand-mark">M</span> MEMORYMATE<sup style="font-size:8px">®</sup></a><nav class="navlinks"><a href="#home">The idea</a><a href="#reminders">The routine</a><a href="#independence">Independence</a><a href="#connected">Together</a></nav><a class="nav-cta" href="#contact">Contact Us ↗</a></header>
+<header class="nav"><a class="brand" href="#home"><span class="brand-mark">M</span> MEMORYMATE<sup style="font-size:8px">®</sup></a><nav class="navlinks"><a href="#home">The idea</a><a href="#reminders">The routine</a><a href="#independence">Independence</a><a href="#connected">Together</a></nav><div class="nav-actions"><a class="nav-login" href="/auth/login.html">Log in</a><a class="nav-cta" href="#contact">Contact Us ↗</a></div></header>
 <div class="rail" aria-label="Page progress"><button class="active" data-go="home"></button><button data-go="reminders"></button><button data-go="independence"></button><button data-go="connected"></button><button data-go="family"></button><small>01 — 05</small></div>
 <div class="stage"><div class="halo"><i class="orbit-dot"></i></div><div class="stage-shadow"></div><canvas id="product"></canvas><div class="stage-tag">A little more care, every day</div></div>
 <div class="scroll-cue" id="cue"><i></i> Scroll to explore</div>
