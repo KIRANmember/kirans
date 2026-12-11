@@ -138,6 +138,29 @@
           " · Medication management: " + (link.can_manage_medications ? "Yes" : "No") +
           (link.requested_role === "caregiver" ? " · Dose recording: " + (link.can_record_doses ? "Yes" : "No") : "")
         ));
+        const viewPermission = permissionToggle("View medication list", link.can_view_medications);
+        const historyPermission = permissionToggle("View dose history", link.can_view_dose_history);
+        const managePermission = permissionToggle("Add, edit and discontinue medicines", link.can_manage_medications);
+        item.append(el("p", "pill-meta", "You can change these permissions at any time. Medication management requires medication-list access."));
+        item.append(viewPermission.wrap, historyPermission.wrap, managePermission.wrap);
+        let recordPermission = null;
+        if (link.requested_role === "caregiver") {
+          recordPermission = permissionToggle("Record doses", link.can_record_doses);
+          item.append(recordPermission.wrap);
+        }
+        item.append(button("Save permissions", async e => {
+          e.disabled = true;
+          try {
+            await rpc("update_care_access_permissions", {
+              p_link_id: link.id,
+              p_can_view_medications: viewPermission.input.checked,
+              p_can_view_dose_history: historyPermission.input.checked,
+              p_can_record_doses: !!(recordPermission && recordPermission.input.checked),
+              p_can_manage_medications: managePermission.input.checked
+            });
+            await load();
+          } catch (error) { alert(error.message); e.disabled = false; }
+        }));
         item.append(button("Revoke access", async e => {
           if (!confirm("Revoke this person's access to your MemoryMate information?")) return;
           e.disabled = true;
