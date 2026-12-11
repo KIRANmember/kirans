@@ -66,6 +66,62 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 .mm-play-label{margin:4px 17px 0!important}
 @media(max-width:720px){.mm-grandparent-photo{height:210px}}
 </style>
+
+<style id="memorymate-dashboard-calm-refresh">
+/* A quieter, more spacious dashboard that inherits the MemoryMate landing-page palette. */
+.auth-shell.dash::before,.auth-shell.dash::after{content:none!important;display:none!important}
+body:has(.dash){display:block;min-height:100vh;padding:34px 28px 64px;background:#f6f2ee;color:#29232a;font-family:'DM Sans',sans-serif;font-size:15px}
+.auth-shell.dash{width:min(100%,1120px);margin:0 0 0 260px;display:block;min-height:0}
+.dash-top{display:flex;align-items:center;gap:18px;margin:0 0 42px;padding:0 0 20px;border-bottom:1px solid #e4dce3}
+.dash-top .brand{font:700 25px/1 Manrope,sans-serif;letter-spacing:-.055em;color:#29232a;margin:0}
+.dash-top .brand-mark{width:34px;height:34px;box-shadow:none;transform:none;border-radius:10px;background:#8055a4}
+.dash-top .brand-mark:after{background:none;content:'M';color:#fff;transform:none}
+.signout,.secondary,.review-btn,.refill-form button,.pharmacy-link{font-weight:600;font-size:13px;border-radius:999px;min-height:40px;padding:9px 15px}
+#pillmate-language-wrap{margin-left:auto!important;color:#625766!important}
+#pillmate-language-button{font-size:13px!important;font-weight:600!important;color:#625766!important;letter-spacing:0!important;text-transform:none!important}
+#pillmate-language-menu{background:#fff!important;color:#29232a!important;border:1px solid #e6dce7!important;box-shadow:0 14px 35px #2a1c3018!important}
+#pillmate-language-menu button{color:#3d3340!important;font:500 13px 'DM Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+#pillmate-language-menu button:hover{background:#f3edf5!important}
+.welcome{font:600 clamp(30px,4vw,42px)/1.15 Manrope,sans-serif!important;letter-spacing:-.045em!important;color:#29232a!important;margin:0 0 10px}
+.eyebrow{font-size:10px!important;letter-spacing:.2em!important;font-weight:700!important;color:#8055a4!important;text-transform:uppercase}
+.muted{font-size:15px!important;line-height:1.7!important;color:#756c76!important;max-width:680px}
+.panel{background:#fff!important;border:1px solid #e8e0e8!important;border-radius:18px!important;padding:24px!important;margin-top:18px!important;box-shadow:0 5px 22px rgba(45,30,49,.035)!important}
+.panel h2{font:600 19px/1.3 Manrope,sans-serif!important;letter-spacing:-.025em!important;color:#342a37!important;margin:0 0 12px!important}
+.panel h2:before{display:none!important;content:none!important}
+.section-head{align-items:center}
+.field label,.refill-form label{font-size:13px!important;font-weight:600!important;color:#514652!important}
+.field select,.field input,.refill-form input{min-height:46px!important;height:46px!important;border:1px solid #e1d8e2!important;border-radius:10px!important;background:#fff!important;color:#342a37!important;font-size:14px!important}
+.field select:focus,.field input:focus,.refill-form input:focus{outline:3px solid #eee4f3!important;border-color:#a98cbd!important}
+.field small,.field .muted{font-size:12px!important;color:#847985!important}
+.submit,.device-connect{min-height:46px!important;border-radius:999px!important;background:#8055a4!important;color:#fff!important;font-size:13px!important;font-weight:650!important;box-shadow:none!important}
+.submit:hover,.device-connect:hover{background:#6f478f!important;transform:translateY(-1px)}
+.med-list{gap:12px!important}
+.med-card,.review-stat,.dose-row{background:#fcfafc!important;border:1px solid #eee7ef!important;border-radius:13px!important;box-shadow:none!important}
+.med-card{padding:17px!important}
+.med-card h3{font:600 16px Manrope,sans-serif!important;color:#382e3b!important}
+.count{font-size:26px!important;font-weight:650!important;color:#8055a4!important}
+.pill-meta,.emergency-copy{font-size:13px!important;line-height:1.65!important;color:#746b75!important}
+.actions{gap:8px!important}
+.empty{border:1px dashed #d9cedc!important;background:#fcfafc!important;font-size:14px!important}
+.emergency-panel{border:1px solid #f0d9d5!important;background:#fffaf9!important;box-shadow:none!important}
+.emergency-panel h2{color:#733c38!important}
+.emergency-call{min-height:48px!important;border-radius:11px!important;font-size:15px!important;font-weight:650!important;box-shadow:none!important}
+.emergency-note{font-size:12px!important}
+.review-stat strong{font-size:25px!important;font-weight:650!important;color:#8055a4!important}
+.review-stat span,.dose-row small{font-size:12px!important}
+.dose-actions button{font-size:12px!important;border-radius:8px!important}
+.review-note{font-size:13px!important;background:#f8f4fa!important;border-color:#e9dfed!important}
+.mm-sidebar{background:#fff!important;border:1px solid #ebe3eb!important;border-radius:16px!important;box-shadow:0 5px 22px rgba(45,30,49,.04)!important}
+.mm-sidebar-title{font-size:10px!important;letter-spacing:.16em!important;font-weight:700!important;color:#8a7d8c!important}
+.mm-sidebar-nav a{font-size:13px!important;font-weight:500!important;color:#514653!important;border-radius:9px!important;padding:10px!important}
+.mm-sidebar-nav a:hover,.mm-sidebar-nav a:focus-visible{background:#f4eef7!important;color:#704b8d!important}
+.mm-sidebar-nav a span{font-size:15px!important}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline-offset:3px}
+@media(max-width:900px){body:has(.dash){padding:22px 16px 44px}.auth-shell.dash{width:100%;margin:0}.dash-top{margin-bottom:30px}.mm-sidebar{position:relative;inset:auto;width:auto;margin:0 0 22px;padding:12px}.mm-sidebar-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body:has(.dash){padding:16px 12px 36px}.dash-top{gap:10px;flex-wrap:wrap}.dash-top .brand{font-size:22px}.panel{padding:18px!important}.welcome{font-size:30px!important}.muted{font-size:14px!important}#pillmate-language-wrap{margin-left:0!important}}
+</style>
+
 </head>
 <body>
 <main class="auth-shell dash">
