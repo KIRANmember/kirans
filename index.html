@@ -12,7 +12,7 @@
 .brand{display:flex;align-items:center;gap:10px;font:900 18px Manrope;letter-spacing:-.07em}.brand-mark{width:30px;height:30px;border-radius:9px 9px 9px 3px;background:var(--violet);color:white;display:grid;place-items:center}
 .navlinks{display:flex;gap:30px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.nav-cta{border:1px solid var(--ink);border-radius:30px;padding:12px 18px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
 .progress{position:fixed;z-index:45;top:0;left:0;height:3px;background:var(--violet);width:0}
-.stage{position:fixed;z-index:4;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}.stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.stage{position:fixed;z-index:4;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}.stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.stage.connected-mode{z-index:13}.connected .connected-copy{z-index:15}.connected .device-wrap{z-index:14}.connected .phone{z-index:16}.connected .care-cards{z-index:17}
 .stage-halo{position:absolute;width:min(57vw,760px);height:min(30vw,390px);border:1px solid #bfa8d0;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 0 24px #b89bd218,0 0 90px #c4a5d72b;opacity:.8}
 .stage-shadow{position:absolute;bottom:16%;width:34vw;height:5vw;border-radius:50%;background:#6d4e7b26;filter:blur(28px)}
 .stage-label{position:absolute;right:5vw;bottom:7vh;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8a7d87}
@@ -75,13 +75,13 @@ const backPlate=new THREE.Mesh(new THREE.BoxGeometry(2.5,1.25,.05),trimMat);back
 const wordGroup=new THREE.Group();for(let i=0;i<10;i++){const bar=new THREE.Mesh(new THREE.BoxGeometry(.09,.48,.025),darkMat);bar.position.x=(i-4.5)*.2;wordGroup.add(bar)}wordGroup.position.set(0,0,-.65);root.add(wordGroup);
 const side=new THREE.Mesh(new THREE.BoxGeometry(.08,1.6,.08),trimMat);side.position.set(1.66,0,0);root.add(side);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(2.3,64),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.0}));floor.rotation.x=-Math.PI/2;floor.position.y=-2;scene.add(floor);
-const sections=[...document.querySelectorAll('.chapter')];let scroll=0,target=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;scroll=max>0?scrollY/max:0;document.getElementById('progress').style.width=(scroll*100)+'%'}
+const sections=[...document.querySelectorAll('.chapter')];let scroll=0,target=0;const stage=document.querySelector('.stage');const connectedSection=document.querySelector('#connected');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;scroll=max>0?scrollY/max:0;document.getElementById('progress').style.width=(scroll*100)+'%';const r=connectedSection.getBoundingClientRect();const active=r.top<innerHeight*.72&&r.bottom>innerHeight*.28;stage.classList.toggle('connected-mode',active)}
 addEventListener('scroll',updateScroll,{passive:true});updateScroll();
 function fit(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<620?48:34;camera.position.z=innerWidth<620?10.5:9;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}
 addEventListener('resize',fit);
 function animate(){requestAnimationFrame(animate);target+=(scroll-target)*.075;const t=target;root.rotation.y=t*Math.PI*2.2+.28;root.rotation.x=Math.sin(t*Math.PI*2)*.12;root.rotation.z=Math.sin(t*Math.PI*2.4)*.045;
-const mobile=innerWidth<620;root.position.x=mobile?0:(t<.2?1.55:t<.42?-.95:t<.62?1.05:-.85);root.position.y=Math.sin(t*Math.PI*4)*.16+(mobile?-.45:0);const scale=mobile?.78:(t>.45&&t<.68?.78:1.0);root.scale.setScalar(scale);
+const mobile=innerWidth<620;root.position.x=mobile?0:(stage.classList.contains('connected-mode')?1.05:(t<.2?1.55:t<.42?-.95:t<.62?1.05:-.85));root.position.y=Math.sin(t*Math.PI*4)*.16+(mobile?-.45:0);const scale=mobile?.72:(stage.classList.contains('connected-mode')?.82:(t>.45&&t<.68?.78:1.0));root.scale.setScalar(scale);
 drawerGroup.children.forEach((m,i)=>{if(m.geometry.type==='BoxGeometry'&&i%4===1){const phase=Math.max(0,Math.sin((t*2.8+i*.7)*Math.PI));m.position.z=frontZ+.09+phase*.13}});
 if(reduced){root.rotation.y=.45;root.position.x=mobile?0:1.1}
 renderer.render(scene,camera)}animate();
