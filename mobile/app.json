@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "splash": {
-      "backgroundColor": "#F5F9FC"
+      "backgroundColor": "#F6F1EC"
     },
     "ios": {
       "supportsTablet": true,
@@ -15,7 +15,7 @@
     "android": {
       "package": "in.thekiran.memorymate",
       "adaptiveIcon": {
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#F6F1EC"
       }
     },
     "web": {
