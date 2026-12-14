@@ -20,6 +20,14 @@
     },
     "web": {
       "bundler": "metro"
-    }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "MemoryMate uses your location when you activate SOS so you can share it with your emergency contacts."
+        }
+      ]
+    ]
   }
 }
