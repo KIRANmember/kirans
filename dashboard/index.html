@@ -369,7 +369,6 @@ if(pendingSync){
 }
 await loadMeds();
 await loadVoiceRecordings();
-await loadWeeklyReportSettings();
 $("connect-pillmate-wifi").addEventListener("click",()=>{$("device-connect-hint").textContent="Opening the MemoryMate setup page. If it does not load, connect your phone or computer to the MemoryMate Wi-Fi network and try again.";});
 $("signout").onclick=async()=>{await sb.auth.signOut();location.replace("/auth/login.html")};
 $("med-form").onsubmit=async e=>{e.preventDefault();const total=Number($("total").value),remaining=Number($("remaining").value),daily=Number($("daily").value);if(!Number.isInteger(total)||total<1||!Number.isInteger(remaining)||remaining<0||remaining>total||!Number.isFinite(daily)||daily<=0){show("med-message","Check the pill counts and daily dosage. Remaining pills cannot exceed the pack size.","error");return}
@@ -476,6 +475,7 @@ async function loadWeeklyReportSettings(){try{const r=await reportAction("get_pr
 $("weekly-report-save").onclick=async()=>{try{reportStatus.textContent="Saving settings…";await reportAction("save_preferences",{recipient_email:reportEmail.value.trim(),day_of_week:Number(reportDay.value),send_hour:Number(reportHour.value),timezone:reportZone.value,enabled:true,consent:reportConsent.checked});reportStatus.textContent="Weekly reports enabled. Your first report will arrive on the next selected day and time.";await loadWeeklyReportSettings();}catch(e){reportStatus.textContent=e.message||"Could not save settings.";}}
 $("weekly-report-test").onclick=async()=>{try{reportStatus.textContent="Generating and emailing a test report…";const r=await reportAction("send_test");reportStatus.textContent="Test report sent to "+r.to+".";}catch(e){reportStatus.textContent=e.message||"Could not send test report.";}}
 $("weekly-report-disable").onclick=async()=>{try{reportStatus.textContent="Turning reports off…";await reportAction("save_preferences",{recipient_email:reportEmail.value.trim()||user.email,day_of_week:Number(reportDay.value),send_hour:Number(reportHour.value),timezone:reportZone.value,enabled:false,consent:false});reportConsent.checked=false;reportStatus.textContent="Weekly reports are now turned off.";await loadWeeklyReportSettings();}catch(e){reportStatus.textContent=e.message||"Could not turn off reports.";}}
+if(new URLSearchParams(location.search).get("view")==="weekly-report")await loadWeeklyReportSettings();
 async function loadWeeklyReview(){
  const host=$("review-dose-list");host.innerHTML='<div class="empty">Loading this week…</div>';
  const mr=await sb.from("medications").select("*").eq("user_id",user.id).eq("active",true);
