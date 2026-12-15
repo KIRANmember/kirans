@@ -121,32 +121,87 @@ button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline
 @media(max-width:600px){body:has(.dash){padding:16px 12px 36px}.dash-top{gap:10px;flex-wrap:wrap}.dash-top .brand{font-size:22px}.panel{padding:18px!important}.welcome{font-size:30px!important}.muted{font-size:14px!important}#pillmate-language-wrap{margin-left:0!important}}
 </style>
 
+<script>document.documentElement.dataset.view=new URLSearchParams(location.search).get("view")||"home";</script>
+<style id="memorymate-explore-dashboard">
+:root{--mm-paper:#f5f0eb;--mm-ink:#29212d;--mm-muted:#756a73;--mm-purple:#8058a2;--mm-line:#e5dbe5}
+body{background:var(--mm-paper)!important;color:var(--mm-ink)!important;font-family:"DM Sans",sans-serif!important}
+.auth-shell.dash{width:min(100%,1240px)!important;margin:0 auto!important;padding:24px 28px 70px!important}
+.mm-sidebar{display:none!important}
+.dash-top{border-bottom:1px solid var(--mm-line);padding:4px 0 18px;margin-bottom:30px!important}
+.dash-top .brand{font:800 29px Manrope,sans-serif!important;letter-spacing:-.07em;color:var(--mm-ink)!important}
+.brand-mark{display:inline-grid!important;place-items:center;width:38px;height:38px;background:var(--mm-purple)!important;color:white!important;border-radius:12px!important;font-weight:900}
+.signout{border:1px solid #cdbed2!important;border-radius:28px!important;background:#fff!important;color:#4d3b54!important}
+#home-welcome{position:relative;min-height:590px;display:grid;grid-template-columns:minmax(280px,.85fr) minmax(360px,1.15fr);align-items:center;gap:12px;padding:45px 4vw 35px;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#e8dced 0%,#f2eaf1 37%,#f5f0eb 76%)}
+#home-welcome .home-copy{position:relative;z-index:2;max-width:480px}
+#home-welcome .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--mm-purple);font-weight:800}
+#home-welcome h1{font:800 clamp(46px,6vw,76px)/.98 Manrope,sans-serif;letter-spacing:-.085em;color:var(--mm-ink);margin:16px 0}
+#home-welcome p{font-size:17px;line-height:1.7;color:var(--mm-muted);max-width:390px}
+#home-welcome .home-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8a7d8c;margin-top:30px}
+#memorymate-home-product{width:100%;height:510px;display:block;position:relative;z-index:1;cursor:grab}
+#home-welcome .home-product-halo{position:absolute;width:48%;height:34%;right:5%;top:31%;border:1px solid #c5a8d5;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 0 20px #9c77b41a,0 0 70px #9c77b422;pointer-events:none}
+#home-welcome .home-product-halo:before{content:"";position:absolute;inset:16px -18px;border:1px solid #c5a8d577;border-radius:50%}
+.mm-explore{padding:45px 0 10px}
+.mm-explore-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+.mm-explore-head h2{font:800 clamp(30px,4vw,43px) Manrope,sans-serif;letter-spacing:-.07em;margin:0;color:var(--mm-ink)}
+.mm-explore-head p{color:var(--mm-muted);margin:8px 0 0}
+.mm-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.mm-explore-card{min-height:165px;padding:22px;border:1px solid var(--mm-line);border-radius:19px;background:#fff;color:var(--mm-ink);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:9px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.mm-explore-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #34243b12;border-color:#c8b3d3}
+.mm-explore-card .card-icon{width:43px;height:43px;border-radius:14px;background:#f0e7f4;color:var(--mm-purple);display:grid;place-items:center;font-size:21px}
+.mm-explore-card strong{font:700 17px Manrope,sans-serif}
+.mm-explore-card small{font-size:13px;line-height:1.45;color:var(--mm-muted)}
+.mm-explore-card .card-arrow{margin-top:auto;color:var(--mm-purple);font-weight:800}
+.dash-top .back-home{display:none;margin-left:auto;margin-right:12px;color:#704b8d;text-decoration:none;font-weight:700;font-size:14px}
+html[data-view="home"] .feature-panel{display:none!important}
+html[data-view="home"] #home-welcome,html[data-view="home"] #home-explore{display:block!important}
+html[data-view]:not([data-view="home"]) #home-welcome,html[data-view]:not([data-view="home"]) #home-explore{display:none!important}
+html[data-view="add-medication"] .feature-panel:not(#add-medication){display:none!important}
+html[data-view="your-medications"] .feature-panel:not(#your-medications){display:none!important}
+html[data-view="weekly-review"] .feature-panel:not(#weekly-review){display:none!important}
+html[data-view="emergency-help"] .feature-panel:not(#emergency-help){display:none!important}
+html[data-view="nearby-hospitals"] .feature-panel:not(#nearby-hospitals){display:none!important}
+html[data-view="device-connect"] .feature-panel:not(#device-connect){display:none!important}
+html[data-view="voice-record"] .feature-panel:not(#voice-record){display:none!important}
+html[data-view="brain-games"] .feature-panel:not(#brain-games){display:none!important}
+html[data-view="care-access"] .feature-panel:not(#care-access){display:none!important}
+html[data-view]:not([data-view="home"]) .dash-top .back-home{display:inline-flex}
+html[data-view]:not([data-view="home"]) .dash-top{align-items:center}
+html[data-view="add-medication"] #add-medication{margin-top:12px;max-width:850px}
+html[data-view="add-medication"] #add-medication h2{font:800 36px Manrope,sans-serif;letter-spacing:-.06em}
+html[data-view="add-medication"] #add-medication .panel{box-shadow:0 16px 50px #37253b0c}
+.feature-panel{scroll-margin-top:20px}
+@media(max-width:850px){.auth-shell.dash{padding:16px 16px 50px!important}#home-welcome{grid-template-columns:1fr;min-height:auto;padding:35px 25px 20px;gap:0}#home-welcome .home-copy{max-width:600px}#memorymate-home-product{height:350px;margin-top:-5px}#home-welcome .home-product-halo{width:75%;height:28%;right:10%;top:58%}.mm-explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dash-top .brand{font-size:24px!important}#home-welcome{padding:30px 20px 12px;border-radius:22px}#home-welcome h1{font-size:48px}#memorymate-home-product{height:290px}.mm-explore{padding-top:34px}.mm-explore-grid{grid-template-columns:1fr 1fr;gap:10px}.mm-explore-card{min-height:155px;padding:16px}.mm-explore-card strong{font-size:15px}.mm-explore-card small{font-size:12px}.mm-explore-head{display:block}}
+@media(prefers-reduced-motion:reduce){.mm-explore-card{transition:none!important}}
+</style>
 </head>
 <body>
 <main class="auth-shell dash">
-<aside class="mm-sidebar" aria-label="Dashboard navigation">
-<div class="mm-sidebar-title">Your dashboard</div>
-<nav class="mm-sidebar-nav">
-<a href="#emergency-help"> <span>🆘</span> Emergency help</a>
-<a href="#nearby-hospitals"><span>🏥</span> Nearby hospitals</a>
-<a href="#device-connect"><span>⌁</span> MemoryMate device</a>
-<a href="#voice-record"><span>🎙</span> Voice reminders</a>
-<a href="#add-medication"><span>＋</span> Add medication</a>
-<a href="#your-medications"><span>💊</span> My medications</a>
-<a href="#weekly-review"><span>▦</span> Weekly review</a>
-<a href="#brain-games"><span>🧠</span> Brain games</a>
-<a href="#care-access"><span>👥</span> Care team access</a>
-</nav>
-</aside>
-<header class="dash-top"><a class="brand" href="/"><span class="brand-mark"></span>MemoryMate</a><button class="signout" id="signout" type="button">Log out</button></header>
-<section><p class="eyebrow">Your MemoryMate space</p><h1 class="welcome">Welcome, <span id="user-name">there</span></h1><p class="muted">Set up your medication routine and keep an eye on what needs refilling.</p></section>
+
+<header class="dash-top"><a class="brand" href="/dashboard/"><span class="brand-mark">M</span>MemoryMate</a><a class="back-home" href="/dashboard/">← Back to your space</a><button class="signout" id="signout" type="button">Log out</button></header>
+<section id="home-welcome">
+<div class="home-copy"><p class="eyebrow">YOUR MEMORYMATE SPACE</p><h1>Welcome,<br><span id="home-user-name">there</span>.</h1><p>Your care routine, thoughtfully connected. Take a look around and explore your MemoryMate space.</p><div class="home-kicker">A little more care, every day · MemoryMate</div></div>
+<div class="home-product-halo" aria-hidden="true"></div><canvas id="memorymate-home-product" aria-label="Rotating 3D MemoryMate medication box"></canvas>
+</section>
+<section id="home-explore" class="mm-explore"><div class="mm-explore-head"><div><h2>Explore your space</h2><p>Choose what you would like to do today.</p></div></div>
+<div class="mm-explore-grid">
+<a class="mm-explore-card" href="?view=add-medication"><span class="card-icon">＋</span><strong>Add medication</strong><small>Set up a medicine, pill count and reminders.</small><span class="card-arrow">Open page ↗</span></a>
+<a class="mm-explore-card" href="?view=your-medications"><span class="card-icon">💊</span><strong>My medications</strong><small>View your medicines and manage refills.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=weekly-review"><span class="card-icon">▦</span><strong>Medication routine</strong><small>Review doses and weekly progress.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=brain-games"><span class="card-icon">🧠</span><strong>Brain games</strong><small>Play memory games and view activity reports.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=care-access"><span class="card-icon">👥</span><strong>Care team</strong><small>Manage connected doctors and caregivers.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=nearby-hospitals"><span class="card-icon">🏥</span><strong>Nearby hospitals</strong><small>Find hospitals and clinics around you.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=device-connect"><span class="card-icon">⌁</span><strong>MemoryMate device</strong><small>Connect and configure your device.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=voice-record"><span class="card-icon">🎙</span><strong>Voice reminders</strong><small>Record and save a spoken reminder.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=emergency-help"><span class="card-icon">🆘</span><strong>Emergency help</strong><small>Quick access to India's emergency number 112.</small><span class="card-arrow">Open page ↗</span></a>
+</div></section>
 <section class="panel emergency-panel" id="emergency-help" aria-labelledby="emergency-help-title">
 <h2 id="emergency-help-title">Emergency help</h2>
 <p class="emergency-copy">If you or someone nearby needs urgent police, ambulance, fire or other emergency assistance in India, call the national emergency number.</p>
 <a class="emergency-call" href="tel:112" aria-label="Call India's emergency number 112">☎ Call 112 now</a>
 <p class="emergency-note">112 is India's nationwide emergency response number. Tapping the button opens your phone's calling app. Use it only for genuine emergencies.</p>
 </section>
-<section class="panel" id="nearby-hospitals" aria-labelledby="nearby-hospitals-title">
+<section class="panel feature-panel" id="nearby-hospitals" aria-labelledby="nearby-hospitals-title">
 <h2 id="nearby-hospitals-title">Nearby hospitals</h2>
 <p class="muted">Find hospitals around your current location. Allow location access when your browser asks.</p>
 <div class="actions" style="margin-top:12px">
@@ -157,7 +212,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline
 <div id="hospital-results" class="med-list" aria-live="polite"><div class="empty">Tap “Find hospitals near me” to load nearby places.</div></div>
 <p class="emergency-note">Hospital listings are from OpenStreetMap and may be incomplete or out of date. In an emergency in India, call 112.</p>
 </section>
-<section class="panel" id="device-connect" aria-labelledby="device-connect-title">
+<section class="panel feature-panel" id="device-connect" aria-labelledby="device-connect-title">
 <h2 id="device-connect-title">Connect your MemoryMate device</h2>
 <p class="muted">Open the local setup page to connect or configure your MemoryMate device.</p>
 <a class="device-connect" id="connect-pillmate-wifi" href="http://192.168.4.1/" target="_blank" rel="noopener noreferrer">
@@ -168,7 +223,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline
 </section>
 
 
-<section class="panel" id="voice-record" aria-labelledby="voice-record-title">
+<section class="panel feature-panel" id="voice-record" aria-labelledby="voice-record-title">
 <h2 id="voice-record-title">Record a voice reminder</h2>
 <p class="muted">Record a short spoken reminder for your MemoryMate device. You can listen before saving it to your account.</p>
 <div class="actions">
@@ -182,7 +237,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline
 <div class="message" id="voice-record-message" role="status" aria-live="polite"></div>
 <div id="voice-recordings" class="med-list"><div class="empty">Your saved voice reminders will appear here.</div></div>
 </section>
-<section class="panel" id="add-medication">
+<section class="panel feature-panel" id="add-medication">
 <h2>Add a medication</h2><p class="muted">Enter the pack size, how many pills are left right now, and your daily dose.</p>
 <form id="med-form">
 <div class="grid">
@@ -195,13 +250,13 @@ button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline
 <button class="submit" type="submit" id="add-med">Add medication</button><div class="message" id="med-message" role="status"></div>
 </form>
 </section>
-<section class="panel" id="your-medications">
+<section class="panel feature-panel" id="your-medications">
 <div class="section-head"><div><h2>Your medications</h2><p class="muted">Refill threshold is 10% of the original pack size, rounded up.</p></div><button class="secondary" id="refresh" type="button">Refresh</button></div>
 <div id="med-list" class="med-list"><div class="empty">Loading your medications…</div></div>
 <p class="muted" style="font-size:12px;margin-top:16px">Use Record refill after you physically receive a new pack. It adds the number of pills received to your current stock. Find a Pharmacy opens Tata 1mg; it does not place an order automatically.</p>
 </section>
-<section class="panel" id="weekly-review"><div class="section-head"><div><h2>Weekly medication review</h2><p class="muted">Review scheduled doses and record the caretaker's confirmation.</p></div><button class="review-btn" id="weekly-review-toggle" type="button">Open weekly review</button></div><div id="weekly-review-content" hidden><p class="muted" id="review-period"></p><div class="review-summary" id="review-summary"></div><div class="review-note" id="review-insights"></div><div id="review-dose-list" class="dose-list"></div><p class="muted" style="font-size:11px;margin-top:14px">Caretaker-recorded activity is not proof of ingestion, a diagnosis, or a substitute for advice from the prescribing clinician.</p></div></section>
-<section class="panel" id="brain-games" aria-labelledby="brain-games-title">
+<section class="panel feature-panel" id="weekly-review"><div class="section-head"><div><h2>Weekly medication review</h2><p class="muted">Review scheduled doses and record the caretaker's confirmation.</p></div><button class="review-btn" id="weekly-review-toggle" type="button">Open weekly review</button></div><div id="weekly-review-content" hidden><p class="muted" id="review-period"></p><div class="review-summary" id="review-summary"></div><div class="review-note" id="review-insights"></div><div id="review-dose-list" class="dose-list"></div><p class="muted" style="font-size:11px;margin-top:14px">Caretaker-recorded activity is not proof of ingestion, a diagnosis, or a substitute for advice from the prescribing clinician.</p></div></section>
+<section class="panel feature-panel" id="brain-games" aria-labelledby="brain-games-title">
 <h2 id="brain-games-title">Brain games &amp; wellness</h2>
 <p class="muted">Enjoy short activities that practise memory, attention and pattern recognition. Each completed game gives you a personal activity report.</p>
 <div class="game-choice-grid mm-game-cards" id="brain-game-choices">
@@ -217,7 +272,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #a98cbd!important;outline
 </div>
 <p class="emergency-note">These games are for enjoyment and mental activity only. Scores are not medical tests and cannot diagnose, monitor or rule out memory or cognitive conditions. Your reports are saved only in this browser on this device.</p>
 </section>
-<section class="panel" id="care-access" aria-labelledby="care-access-title"><h2 id="care-access-title">Care team access</h2><p class="muted" id="care-access-description">Loading your secure care-access settings…</p><div id="care-access-content" class="med-list"></div></section>
+<section class="panel feature-panel" id="care-access" aria-labelledby="care-access-title"><h2 id="care-access-title">Care team access</h2><p class="muted" id="care-access-description">Loading your secure care-access settings…</p><div id="care-access-content" class="med-list"></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth/supabase-config.js"></script>
 <script>
@@ -267,7 +322,7 @@ try{
 if(!window.PILLMATE_SUPABASE_URL||!window.PILLMATE_SUPABASE_ANON_KEY)throw new Error("Supabase configuration is missing.");
 sb=window.supabase.createClient(window.PILLMATE_SUPABASE_URL,window.PILLMATE_SUPABASE_ANON_KEY);
 const {data,error}=await sb.auth.getSession();if(error)throw error;if(!data.session){location.replace("/auth/login.html");return}
-user=data.session.user;$("user-name").textContent=user.user_metadata?.full_name||user.email;
+user=data.session.user;const displayName=user.user_metadata?.full_name||user.email?.split("@")[0]||"there";$("user-name").textContent=displayName;const homeName=$("home-user-name");if(homeName)homeName.textContent=displayName;
 const pendingSync=sessionStorage.getItem(PILLMATE_PENDING_SYNC_KEY);
 if(pendingSync){
   try{
@@ -466,4 +521,31 @@ button.addEventListener("click",()=>{
 });
 })();
 </script>
-<script src="/dashboard/brain-games.js"></script><script src="/dashboard/health-chat-widget.js?v=orb-voice-1"></script><script src="/language.js"></script></body></html>
+<script src="/dashboard/brain-games.js"></script><script src="/dashboard/health-chat-widget.js?v=orb-voice-1"></script><script src="/language.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+const canvas=document.getElementById("memorymate-home-product");
+if(canvas){
+try{
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,.1,9.2);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+scene.add(new THREE.HemisphereLight(0xfff7ed,0x9e879e,2.2));const key=new THREE.DirectionalLight(0xfff4e8,3.1);key.position.set(-4,7,8);scene.add(key);const rim=new THREE.DirectionalLight(0xc9a8ee,3);rim.position.set(5,3,-6);scene.add(rim);const front=new THREE.PointLight(0xffffff,28,20);front.position.set(0,1,6);scene.add(front);
+const mat=(color,roughness=.35,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness}),white=mat("#fffdf8",.24),warm=mat("#e6d9c5",.48),gold=mat("#c6a66d",.27,.25),ink=mat("#463b45",.5);
+const product=new THREE.Group();scene.add(product);
+function roundedBox(parent,w,h,d,r,material,x=0,y=0,z=0){const shape=new THREE.Shape(),a=-w/2,b=-h/2;shape.moveTo(a+r,b);shape.lineTo(a+w-r,b);shape.quadraticCurveTo(a+w,b,a+w,b+r);shape.lineTo(a+w,b+h-r);shape.quadraticCurveTo(a+w,b+h,a+w-r,b+h);shape.lineTo(a+r,b+h);shape.quadraticCurveTo(a,b+h,a,b+h-r);shape.lineTo(a,b+r);shape.quadraticCurveTo(a,b,a+r,b);const geo=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:r*.35,bevelThickness:r*.35,curveSegments:8});geo.center();const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);parent.add(mesh);return mesh}
+function cube(parent,w,h,d,material,x=0,y=0,z=0){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);parent.add(mesh);return mesh}
+roundedBox(product,3.65,2.55,1.72,.16,white);roundedBox(product,3.43,2.31,1.74,.12,warm,0,0,.02);roundedBox(product,3.34,2.22,1.76,.1,white,0,0,.05);
+cube(product,3.14,2.02,.07,ink,0,0,.95);cube(product,3.05,1.94,.08,warm,0,0,1);
+const colors=["#ffad24","#8bcd42","#f4a32e","#91ce42"],labels=[["DAILY","CARE"],["MEDICINE","TIME"],["STAY","WELL"],["MEMORY","MATE"]];
+function texture(lines,color){const c=document.createElement("canvas");c.width=512;c.height=320;const x=c.getContext("2d");x.fillStyle=color;x.fillRect(0,0,512,320);x.fillStyle="#fff";x.globalAlpha=.22;x.fillRect(0,0,512,16);x.globalAlpha=1;x.strokeStyle="#ffffffa8";x.lineWidth=9;x.strokeRect(7,7,498,306);x.fillStyle="#17151a";x.textAlign="center";x.font="800 38px Arial";x.fillText(lines[0],256,125);x.font="900 54px Arial";x.fillText(lines[1],256,218);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:t,roughness:.58})}
+const drawers=[];for(let i=0;i<4;i++){const g=new THREE.Group();g.position.set(i%2?.78:-.78,i<2?.49:-.49,1.07);product.add(g);cube(g,1.48,.91,.15,warm);cube(g,1.4,.83,.1,mat(colors[i],.5),0,0,.09);cube(g,1.35,.77,.045,texture(labels[i],colors[i]),0,0,.17);cube(g,1.42,.055,.07,gold,0,.42,.18);drawers.push(g)}
+cube(product,.055,1.98,.11,gold,0,0,1.17);cube(product,3.02,.055,.11,gold,0,0,1.17);
+roundedBox(product,2.75,1.25,.12,.1,white,0,0,-.91);const bc=document.createElement("canvas");bc.width=1000;bc.height=320;const cx=bc.getContext("2d");cx.fillStyle="#fffdf8";cx.fillRect(0,0,1000,320);cx.fillStyle="#4a3b4d";cx.font="500 65px Arial";cx.textAlign="center";cx.fillText("M E M O R Y M A T E",500,180);const tex=new THREE.CanvasTexture(bc);tex.colorSpace=THREE.SRGBColorSpace;cube(product,2.55,.82,.025,new THREE.MeshStandardMaterial({map:tex,roughness:.45}),0,0,-1);
+const orbiters=new THREE.Group();scene.add(orbiters);for(let i=0;i<7;i++){const g=new THREE.Group(),capsule=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.22,4,10),mat(i%2?"#d7c4e9":"#f0c5ad",.25));capsule.rotation.z=Math.PI/2;g.add(capsule);g.position.set(Math.cos(i/7*Math.PI*2)*2.6,Math.sin(i/7*Math.PI*2)*1.55,Math.sin(i*2)*.7);orbiters.add(g)}
+const resize=()=>{const w=canvas.clientWidth||500,h=canvas.clientHeight||450;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};resize();new ResizeObserver(resize).observe(canvas);
+let down=false,lastX=0,lastY=0,rotX=0,rotY=0;canvas.addEventListener("pointerdown",e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener("pointermove",e=>{if(!down)return;rotY+=(e.clientX-lastX)*.008;rotX+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY});canvas.addEventListener("pointerup",()=>down=false);canvas.addEventListener("pointercancel",()=>down=false);
+const clock=new THREE.Clock();function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();product.position.y=Math.sin(t*.8)*.08;product.rotation.y+=(rotY+Math.sin(t*.22)*.12-product.rotation.y)*.035;product.rotation.x+=(rotX+Math.sin(t*.31)*.035-product.rotation.x)*.035;orbiters.rotation.y=t*.09;orbiters.rotation.z=Math.sin(t*.3)*.06;orbiters.children.forEach((o,i)=>o.position.y=Math.sin(i*1.5+t*1.1)*1.55);renderer.render(scene,camera)}render();
+}catch(e){console.warn("MemoryMate 3D welcome could not start:",e)}
+}
+</script>
+</body></html>
