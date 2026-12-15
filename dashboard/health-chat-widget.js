@@ -28,15 +28,16 @@
   mic.onclick=()=>{if(!recognition){add("Voice input is not supported in this browser. Please use Chrome or type your question.","assistant");return;}if(listening){recognition.stop();return;}try{recognition.start();}catch(_){stopListening();}};
   async function getClient(){if(!window.supabase||!window.PILLMATE_SUPABASE_URL||!window.PILLMATE_SUPABASE_ANON_KEY)throw new Error("The dashboard connection is not ready. Refresh and sign in again.");if(!client)client=window.supabase.createClient(window.PILLMATE_SUPABASE_URL,window.PILLMATE_SUPABASE_ANON_KEY);const {data,error}=await client.auth.getSession();if(error||!data.session)throw new Error("Please sign in again to use Kiran AI.");return client;}
   async function markDoseFromStatement(text){
-    if(!/\b(i took|i have taken|mark|record|log).{0,50}\b(taken|dose|medicine|medication)\b/i.test(text))return null;
+    if(!/\b(i took|i have taken|mark|record|log)\b/i.test(text))return null;
     const db=await getClient(),{data:{session}}=await db.auth.getSession();
     const {data:meds,error}=await db.from("medications").select("id,medicine_name,reminder_times").eq("user_id",session.user.id).eq("active",true);
     if(error)throw new Error("I couldn't load your medicines to record that dose.");
     const q=text.toLowerCase(),med=meds.find(m=>q.includes(String(m.medicine_name).toLowerCase()));
-    if(!med)return null;
+    if(!med)return {reply:"Which saved medicine did you take? Tell me its name and I’ll ask you to confirm the dose before recording it."};
     const now=new Date(),times=(med.reminder_times||[]).filter(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t));
     if(!times.length)return {reply:"I found "+med.medicine_name+", but it has no saved reminder time. Please update its schedule before recording a dose."};
-    const candidates=times.map(t=>{const [h,m]=t.split(":").map(Number),d=new Date(now);d.setHours(h,m,0,0);return d;}).sort((a,b)=>Math.abs(a-now)-Math.abs(b-now));
+    const candidates=times.map(t=>{const [h,m]=t.split(":").map(Number),dt=new Date(now);dt.setHours(h,m,0,0);return dt;}).filter(dt=>dt<=now).sort((a,b)=>b-a);
+    if(!candidates.length)return {reply:"None of the saved reminder times for "+med.medicine_name+" has passed yet today. I haven’t recorded a dose. If you took it early, please use the dose history to select the correct scheduled time."};
     const scheduled=candidates[0];
     if(!window.confirm("Confirm that you took "+med.medicine_name+" for the "+scheduled.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" dose today? This will save it as TAKEN."))return {reply:"No change made. I haven't marked the dose as taken."};
     const {error:saveError}=await db.from("medication_dose_logs").upsert({user_id:session.user.id,medication_id:med.id,scheduled_at:scheduled.toISOString(),status:"taken",confirmed_by:session.user.id,confirmed_at:new Date().toISOString()},{onConflict:"medication_id,scheduled_at"});
