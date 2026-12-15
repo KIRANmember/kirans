@@ -55,7 +55,7 @@ Deno.serve(async (request: Request) => {
   const { data: authData, error: authError } = await supabase.auth.getUser();
   if (authError || !authData.user) return respond({ error: "Your session has expired. Please sign in again." }, 401, corsOrigin);
 
-  let body: { messages?: ChatMessage[] };
+  let body: { messages?: ChatMessage[]; localTime?: string; timeZone?: string };
   try { body = await request.json(); } catch { return respond({ error: "Invalid request." }, 400, corsOrigin); }
   if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 12) {
     return respond({ error: "Please send up to 12 recent messages." }, 400, corsOrigin);
@@ -83,7 +83,9 @@ Deno.serve(async (request: Request) => {
       return respond({ error: "I couldn't securely read your medication records just now. Please try again." }, 503, corsOrigin);
     }
     const medicationContext = JSON.stringify({
-      currentTime: now.toISOString(),
+      currentTimeUtc: now.toISOString(),
+      userLocalTime: typeof body.localTime === "string" ? body.localTime.slice(0, 100) : null,
+      userTimeZone: typeof body.timeZone === "string" ? body.timeZone.slice(0, 80) : null,
       activeMedications: medResult.data || [],
       recentDoseLogs: logResult.data || [],
     });
