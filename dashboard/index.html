@@ -157,7 +157,7 @@ html[data-view="home"] #home-welcome{display:grid!important}html[data-view="home
 html[data-view]:not([data-view="home"]) #home-welcome,html[data-view]:not([data-view="home"]) #home-explore{display:none!important}
 html[data-view="add-medication"] .feature-panel:not(#add-medication){display:none!important}
 html[data-view="your-medications"] .feature-panel:not(#your-medications){display:none!important}
-html[data-view="weekly-review"] .feature-panel:not(#weekly-review){display:none!important}
+html[data-view="weekly-review"] .feature-panel:not(#weekly-review){display:none!important}html[data-view="weekly-report"] .feature-panel:not(#weekly-report){display:none!important}
 html[data-view="emergency-help"] .feature-panel:not(#emergency-help){display:none!important}
 html[data-view="nearby-hospitals"] .feature-panel:not(#nearby-hospitals){display:none!important}
 html[data-view="device-connect"] .feature-panel:not(#device-connect){display:none!important}
@@ -174,6 +174,7 @@ html[data-view="add-medication"] #add-medication .panel{box-shadow:0 16px 50px #
 @media(max-width:520px){.dash-top .brand{font-size:24px!important}#home-welcome{padding:30px 20px 12px;border-radius:22px}#home-welcome h1{font-size:48px}#memorymate-home-product{height:290px}.mm-explore{padding-top:34px}.mm-explore-grid{grid-template-columns:1fr 1fr;gap:10px}.mm-explore-card{min-height:155px;padding:16px}.mm-explore-card strong{font-size:15px}.mm-explore-card small{font-size:12px}.mm-explore-head{display:block}}
 @media(prefers-reduced-motion:reduce){.mm-explore-card{transition:none!important}}
 </style>
+<style id="weekly-report-styles">html[data-view="weekly-report"] #weekly-report{max-width:900px}#weekly-report .field input,#weekly-report .field select{width:100%}</style>
 </head>
 <body>
 <main class="auth-shell dash">
@@ -187,7 +188,7 @@ html[data-view="add-medication"] #add-medication .panel{box-shadow:0 16px 50px #
 <div class="mm-explore-grid">
 <a class="mm-explore-card" href="?view=add-medication"><span class="card-icon">＋</span><strong>Add medication</strong><small>Set up a medicine, pill count and reminders.</small><span class="card-arrow">Open page ↗</span></a>
 <a class="mm-explore-card" href="?view=your-medications"><span class="card-icon">💊</span><strong>My medications</strong><small>View your medicines and manage refills.</small><span class="card-arrow">Explore ↗</span></a>
-<a class="mm-explore-card" href="?view=weekly-review"><span class="card-icon">▦</span><strong>Medication routine</strong><small>Review doses and weekly progress.</small><span class="card-arrow">Explore ↗</span></a>
+<a class="mm-explore-card" href="?view=weekly-review"><span class="card-icon">▦</span><strong>Medication routine</strong><small>Review doses and weekly progress.</small><span class="card-arrow">Explore ↗</span></a><a class="mm-explore-card" href="?view=weekly-report"><span class="card-icon">✉</span><strong>AI weekly report</strong><small>Email a weekly medication summary to you or your care team.</small><span class="card-arrow">Set up report ↗</span></a>
 <a class="mm-explore-card" href="?view=brain-games"><span class="card-icon">🧠</span><strong>Brain games</strong><small>Play memory games and view activity reports.</small><span class="card-arrow">Explore ↗</span></a>
 <a class="mm-explore-card" href="?view=care-access"><span class="card-icon">👥</span><strong>Care team</strong><small>Manage connected doctors and caregivers.</small><span class="card-arrow">Explore ↗</span></a>
 <a class="mm-explore-card" href="?view=nearby-hospitals"><span class="card-icon">🏥</span><strong>Nearby hospitals</strong><small>Find hospitals and clinics around you.</small><span class="card-arrow">Explore ↗</span></a>
@@ -256,6 +257,15 @@ html[data-view="add-medication"] #add-medication .panel{box-shadow:0 16px 50px #
 <p class="muted" style="font-size:12px;margin-top:16px">Use Record refill after you physically receive a new pack. It adds the number of pills received to your current stock. Find a Pharmacy opens Tata 1mg; it does not place an order automatically.</p>
 </section>
 <section class="panel feature-panel" id="weekly-review"><div class="section-head"><div><h2>Weekly medication review</h2><p class="muted">Review scheduled doses and record the caretaker's confirmation.</p></div><button class="review-btn" id="weekly-review-toggle" type="button">Open weekly review</button></div><div id="weekly-review-content" hidden><p class="muted" id="review-period"></p><div class="review-summary" id="review-summary"></div><div class="review-note" id="review-insights"></div><div id="review-dose-list" class="dose-list"></div><p class="muted" style="font-size:11px;margin-top:14px">Caretaker-recorded activity is not proof of ingestion, a diagnosis, or a substitute for advice from the prescribing clinician.</p></div></section>
+<section class="panel feature-panel" id="weekly-report" aria-labelledby="weekly-report-title">
+<h2 id="weekly-report-title">AI weekly medication report</h2><p class="muted">Get a supportive AI-generated summary of your medication routine by email every week. Choose the recipient and delivery time.</p>
+<div class="grid" style="margin-top:18px"><div class="field"><label for="weekly-report-email">Send report to email</label><input id="weekly-report-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+<div class="field"><label for="weekly-report-day">Send every</label><select id="weekly-report-day"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
+<div class="field"><label for="weekly-report-hour">Delivery time (local)</label><select id="weekly-report-hour"></select></div><div class="field"><label for="weekly-report-zone">Time zone</label><input id="weekly-report-zone" readonly></div></div>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:var(--text);font-size:14px"><input id="weekly-report-consent" type="checkbox" style="margin-top:4px"> I agree to send my medication schedule and dose-confirmation summary to this email address. I understand this is sensitive health information and the report is not a medical assessment.</label>
+<div class="actions"><button class="submit" id="weekly-report-save" type="button">Save weekly report settings</button><button class="secondary" id="weekly-report-test" type="button">Send a test report</button><button class="secondary" id="weekly-report-disable" type="button">Turn off reports</button></div>
+<p class="muted" id="weekly-report-status" role="status" aria-live="polite">Reports are off until you save and give consent.</p><div id="weekly-report-history" class="med-list" style="margin-top:14px"></div>
+<p class="emergency-note">The report distinguishes confirmed taken, marked missed, skipped and unconfirmed doses. An unconfirmed dose is not automatically counted as missed or taken. You can turn off emails at any time.</p></section>
 <section class="panel feature-panel" id="brain-games" aria-labelledby="brain-games-title">
 <h2 id="brain-games-title">Brain games &amp; wellness</h2>
 <p class="muted">Enjoy short activities that practise memory, attention and pattern recognition. Each completed game gives you a personal activity report.</p>
@@ -359,6 +369,7 @@ if(pendingSync){
 }
 await loadMeds();
 await loadVoiceRecordings();
+await loadWeeklyReportSettings();
 $("connect-pillmate-wifi").addEventListener("click",()=>{$("device-connect-hint").textContent="Opening the MemoryMate setup page. If it does not load, connect your phone or computer to the MemoryMate Wi-Fi network and try again.";});
 $("signout").onclick=async()=>{await sb.auth.signOut();location.replace("/auth/login.html")};
 $("med-form").onsubmit=async e=>{e.preventDefault();const total=Number($("total").value),remaining=Number($("remaining").value),daily=Number($("daily").value);if(!Number.isInteger(total)||total<1||!Number.isInteger(remaining)||remaining<0||remaining>total||!Number.isFinite(daily)||daily<=0){show("med-message","Check the pill counts and daily dosage. Remaining pills cannot exceed the pack size.","error");return}
@@ -457,6 +468,14 @@ async function loadVoiceRecordings(){
 }catch(e){document.body.insertAdjacentHTML("beforeend",'<p style="color:#e06c75;text-align:center;padding:16px">'+String(e.message).replace(/[<>&]/g,"")+'</p>')}
 
 $("weekly-review-toggle").onclick=async()=>{const el=$("weekly-review-content");el.hidden=!el.hidden;$("weekly-review-toggle").textContent=el.hidden?"Open weekly review":"Hide weekly review";if(!el.hidden)await loadWeeklyReview();};
+const reportDay=$("weekly-report-day"),reportHour=$("weekly-report-hour"),reportEmail=$("weekly-report-email"),reportZone=$("weekly-report-zone"),reportConsent=$("weekly-report-consent"),reportStatus=$("weekly-report-status");
+for(let h=0;h<24;h++){const o=document.createElement("option");o.value=String(h);o.textContent=String(h).padStart(2,"0")+":00";reportHour.append(o);}
+reportZone.value=Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
+async function reportAction(action,body={}){const {data,error}=await sb.functions.invoke("weekly-ai-report",{body:{action,...body}});if(error)throw new Error(data?.error||error.message||"Weekly report request failed.");if(data?.error)throw new Error(data.error);return data;}
+async function loadWeeklyReportSettings(){try{const r=await reportAction("get_preferences"),p=r.preferences;if(p){reportEmail.value=p.recipient_email||"";reportDay.value=String(p.day_of_week??1);reportHour.value=String(p.send_hour??9);reportZone.value=p.timezone||reportZone.value;reportConsent.checked=!!p.consent_at;reportStatus.textContent=p.enabled?"Weekly reports are enabled.":"Reports are currently off.";}else reportEmail.value=user.email||"";const h=r.deliveries||[];$("weekly-report-history").innerHTML=h.length?'<h3>Recent deliveries</h3>'+h.map(x=>'<article class="med-card"><strong>'+escapeHtml(x.week_start)+'</strong><p class="pill-meta">'+escapeHtml(x.status)+' · '+escapeHtml(x.recipient_email||"")+(x.sent_at?' · '+new Date(x.sent_at).toLocaleString():"")+'</p></article>').join(""):'<p class="muted">No reports sent yet.</p>';}catch(e){reportStatus.textContent=e.message||"Could not load report settings.";}}
+$("weekly-report-save").onclick=async()=>{try{reportStatus.textContent="Saving settings…";await reportAction("save_preferences",{recipient_email:reportEmail.value.trim(),day_of_week:Number(reportDay.value),send_hour:Number(reportHour.value),timezone:reportZone.value,enabled:true,consent:reportConsent.checked});reportStatus.textContent="Weekly reports enabled. Your first report will arrive on the next selected day and time.";await loadWeeklyReportSettings();}catch(e){reportStatus.textContent=e.message||"Could not save settings.";}}
+$("weekly-report-test").onclick=async()=>{try{reportStatus.textContent="Generating and emailing a test report…";const r=await reportAction("send_test");reportStatus.textContent="Test report sent to "+r.to+".";}catch(e){reportStatus.textContent=e.message||"Could not send test report.";}}
+$("weekly-report-disable").onclick=async()=>{try{reportStatus.textContent="Turning reports off…";await reportAction("save_preferences",{recipient_email:reportEmail.value.trim()||user.email,day_of_week:Number(reportDay.value),send_hour:Number(reportHour.value),timezone:reportZone.value,enabled:false,consent:false});reportConsent.checked=false;reportStatus.textContent="Weekly reports are now turned off.";await loadWeeklyReportSettings();}catch(e){reportStatus.textContent=e.message||"Could not turn off reports.";}}
 async function loadWeeklyReview(){
  const host=$("review-dose-list");host.innerHTML='<div class="empty">Loading this week…</div>';
  const mr=await sb.from("medications").select("*").eq("user_id",user.id).eq("active",true);
