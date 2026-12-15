@@ -18,14 +18,14 @@
   document.body.append(launcher,panel);
   const messagesEl=panel.querySelector("#kiran-ai-messages"),input=panel.querySelector("#kiran-ai-input"),send=panel.querySelector("#kiran-ai-send"),mic=panel.querySelector("#kiran-ai-mic"),voiceReplies=panel.querySelector("#kiran-ai-voice-replies"),consent=panel.querySelector("#kiran-ai-consent");
   send.disabled=true;mic.disabled=true;consent.addEventListener("change",()=>{send.disabled=!consent.checked;mic.disabled=!consent.checked;});
-  const history=[];let client=null,recognition=null,listening=false;
+  const history=[];let client=null,recognition=null,listening=false,voiceFinal=false;
   const add=(text,role)=>{const el=document.createElement("div");el.className="kiran-ai-msg "+(role==="user"?"kiran-ai-user":"kiran-ai-bot");el.textContent=text;messagesEl.append(el);messagesEl.scrollTop=messagesEl.scrollHeight;return el;};
   const speak=text=>{if(!voiceReplies.checked||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.96;window.speechSynthesis.speak(u);};
   launcher.onclick=()=>panel.classList.add("open");
   panel.querySelector("#kiran-ai-close").onclick=()=>{panel.classList.remove("open");if(listening&&recognition)recognition.stop();if("speechSynthesis"in window)window.speechSynthesis.cancel();};
   const stopListening=()=>{listening=false;mic.classList.remove("listening");mic.textContent="🎙";};
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){recognition=new SR();recognition.lang="en-IN";recognition.interimResults=true;recognition.continuous=false;recognition.onstart=()=>{listening=true;mic.classList.add("listening");mic.textContent="■";};recognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t;}input.value=(finalText||interim).trim();};recognition.onerror=()=>stopListening();recognition.onend=()=>stopListening();}
+  if(SR){recognition=new SR();recognition.lang="en-IN";recognition.interimResults=true;recognition.continuous=false;recognition.onstart=()=>{voiceFinal=false;listening=true;mic.classList.add("listening");mic.textContent="■";};recognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal){finalText+=t;voiceFinal=true;}else interim+=t;}input.value=(finalText||interim).trim();};recognition.onerror=()=>{voiceFinal=false;stopListening();};recognition.onend=()=>{stopListening();if(voiceFinal&&input.value.trim())panel.querySelector("#kiran-ai-form").requestSubmit();};}
   mic.onclick=()=>{if(!recognition){add("Voice input is not supported in this browser. Please use Chrome or type your question.","assistant");return;}if(listening){recognition.stop();return;}try{recognition.start();}catch(_){stopListening();}};
   async function getClient(){if(!window.supabase||!window.PILLMATE_SUPABASE_URL||!window.PILLMATE_SUPABASE_ANON_KEY)throw new Error("The dashboard connection is not ready. Refresh and sign in again.");if(!client)client=window.supabase.createClient(window.PILLMATE_SUPABASE_URL,window.PILLMATE_SUPABASE_ANON_KEY);const {data,error}=await client.auth.getSession();if(error||!data.session)throw new Error("Please sign in again to use Kiran AI.");return client;}
   async function markDoseFromStatement(text){
@@ -58,6 +58,6 @@
       if(!data||typeof data.reply!=="string")throw new Error(data?.error||"No response received.");
       pending.remove();history.push({role:"assistant",content:data.reply});add(data.reply,"assistant");speak(data.reply);
     }catch(err){pending.remove();add(err?.message||"Kiran AI is temporarily unavailable. Please try again.","assistant");}
-    finally{send.disabled=false;input.focus();}
+    finally{send.disabled=!consent.checked;mic.disabled=!consent.checked;input.focus();}
   };
 })();
