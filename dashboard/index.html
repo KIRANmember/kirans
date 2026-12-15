@@ -153,7 +153,7 @@ body{background:var(--mm-paper)!important;color:var(--mm-ink)!important;font-fam
 .mm-explore-card .card-arrow{margin-top:auto;color:var(--mm-purple);font-weight:800}
 .dash-top .back-home{display:none;margin-left:auto;margin-right:12px;color:#704b8d;text-decoration:none;font-weight:700;font-size:14px}
 html[data-view="home"] .feature-panel{display:none!important}
-html[data-view="home"] #home-welcome,html[data-view="home"] #home-explore{display:block!important}
+html[data-view="home"] #home-welcome{display:grid!important}html[data-view="home"] #home-explore{display:block!important}
 html[data-view]:not([data-view="home"]) #home-welcome,html[data-view]:not([data-view="home"]) #home-explore{display:none!important}
 html[data-view="add-medication"] .feature-panel:not(#add-medication){display:none!important}
 html[data-view="your-medications"] .feature-panel:not(#your-medications){display:none!important}
@@ -195,7 +195,7 @@ html[data-view="add-medication"] #add-medication .panel{box-shadow:0 16px 50px #
 <a class="mm-explore-card" href="?view=voice-record"><span class="card-icon">🎙</span><strong>Voice reminders</strong><small>Record and save a spoken reminder.</small><span class="card-arrow">Explore ↗</span></a>
 <a class="mm-explore-card" href="?view=emergency-help"><span class="card-icon">🆘</span><strong>Emergency help</strong><small>Quick access to India's emergency number 112.</small><span class="card-arrow">Open page ↗</span></a>
 </div></section>
-<section class="panel emergency-panel" id="emergency-help" aria-labelledby="emergency-help-title">
+<section class="panel feature-panel emergency-panel" id="emergency-help" aria-labelledby="emergency-help-title">
 <h2 id="emergency-help-title">Emergency help</h2>
 <p class="emergency-copy">If you or someone nearby needs urgent police, ambulance, fire or other emergency assistance in India, call the national emergency number.</p>
 <a class="emergency-call" href="tel:112" aria-label="Call India's emergency number 112">☎ Call 112 now</a>
