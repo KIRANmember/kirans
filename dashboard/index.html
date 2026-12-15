@@ -322,7 +322,7 @@ try{
 if(!window.PILLMATE_SUPABASE_URL||!window.PILLMATE_SUPABASE_ANON_KEY)throw new Error("Supabase configuration is missing.");
 sb=window.supabase.createClient(window.PILLMATE_SUPABASE_URL,window.PILLMATE_SUPABASE_ANON_KEY);
 const {data,error}=await sb.auth.getSession();if(error)throw error;if(!data.session){location.replace("/auth/login.html");return}
-user=data.session.user;const displayName=user.user_metadata?.full_name||user.email?.split("@")[0]||"there";$("user-name").textContent=displayName;const homeName=$("home-user-name");if(homeName)homeName.textContent=displayName;
+user=data.session.user;const displayName=user.user_metadata?.full_name||user.email?.split("@")[0]||"there";const nameEl=$("user-name");if(nameEl)nameEl.textContent=displayName;const homeName=$("home-user-name");if(homeName)homeName.textContent=displayName;
 const pendingSync=sessionStorage.getItem(PILLMATE_PENDING_SYNC_KEY);
 if(pendingSync){
   try{
