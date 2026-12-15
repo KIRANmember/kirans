@@ -72,7 +72,9 @@ Deno.serve(async(req:Request)=>{
   const {error}=await db.from("weekly_report_preferences").upsert({user_id:user.id,recipient_email:email,enabled,day_of_week:day,send_hour:hour,timezone:tz,consent_at:enabled?new Date().toISOString():null,updated_at:new Date().toISOString()},{onConflict:"user_id"});
   if(error)return reply({error:"Could not save settings."},500,origin);return reply({saved:true,enabled},200,origin);
  }
- const {data:p,error:pe}=await db.from("weekly_report_preferences").select("recipient_email,timezone,enabled,consent_at").eq("user_id",user.id).maybeSingle();
- if(pe||!p?.enabled||!p.consent_at)return reply({error:"Enable weekly reports and save the recipient email first."},400,origin);
- try{const r=await sendForUser(db,user.id,p.recipient_email,p.timezone,true);return reply({sent:true,to:p.recipient_email,subject:r.subject},200,origin);}catch(e){console.error("Test report error",String(e));return reply({error:e.message||"Could not send test report."},502);}
+ const email=String(body.recipient_email||"").trim(),tz=String(body.timezone||"Asia/Kolkata");
+ if(body.consent!==true)return reply({error:"Please confirm consent before sending a report email."},400,origin);
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||email.length>254)return reply({error:"Enter a valid recipient email address."},400,origin);
+ try{new Intl.DateTimeFormat("en",{timeZone:tz});}catch{return reply({error:"Invalid timezone."},400,origin);}
+ try{const r=await sendForUser(db,user.id,email,tz,true);return reply({sent:true,to:email,subject:r.subject},200,origin);}catch(e){console.error("Test report error",String(e));return reply({error:e.message||"Could not send the test report."},502,origin);}
 });
