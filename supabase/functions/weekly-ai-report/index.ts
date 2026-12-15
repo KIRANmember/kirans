@@ -74,7 +74,7 @@ Deno.serve(async(req:Request)=>{
  }
  const email=String(body.recipient_email||"").trim(),tz=String(body.timezone||"Asia/Kolkata");
  if(body.consent!==true)return reply({error:"Please confirm consent before sending a report email."},400,origin);
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||email.length>254)return reply({error:"Enter a valid recipient email address."},400,origin);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return reply({error:"Enter a valid recipient email address."},400,origin);
  try{new Intl.DateTimeFormat("en",{timeZone:tz});}catch{return reply({error:"Invalid timezone."},400,origin);}
  try{const r=await sendForUser(db,user.id,email,tz,true);return reply({sent:true,to:email,subject:r.subject},200,origin);}catch(e){console.error("Test report error",String(e));return reply({error:e.message||"Could not send the test report."},502,origin);}
 });
