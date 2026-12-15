@@ -19,7 +19,7 @@
   const messagesEl=panel.querySelector("#kiran-ai-messages"),input=panel.querySelector("#kiran-ai-input"),send=panel.querySelector("#kiran-ai-send"),mic=panel.querySelector("#kiran-ai-mic"),voiceReplies=panel.querySelector("#kiran-ai-voice-replies"),consent=panel.querySelector("#kiran-ai-consent");
   send.disabled=true;mic.disabled=true;consent.addEventListener("change",()=>{send.disabled=!consent.checked;mic.disabled=!consent.checked;});
   const history=[];let client=null,recognition=null,listening=false,voiceFinal=false;
-  const add=(text,role)=>{const el=document.createElement("div");el.className="kiran-ai-msg "+(role==="user"?"kiran-ai-user":"kiran-ai-bot");el.textContent=text;messagesEl.append(el);messagesEl.scrollTop=messagesEl.scrollHeight;return el;};
+  const add=(text,role)=>{const el=document.createElement("div");el.className="kiran-ai-msg "+(role==="user"?"kiran-ai-user":"kiran-ai-bot");const displayText=role==="assistant"?String(text).replace(/\*\*(.*?)\*\*/g,"$1").replace(/^\s*\*\s+/gm,"• ").replace(/\*/g,""):text;el.textContent=displayText;messagesEl.append(el);messagesEl.scrollTop=messagesEl.scrollHeight;return el;};
   const speak=text=>{if(!voiceReplies.checked||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.96;window.speechSynthesis.speak(u);};
   launcher.onclick=()=>panel.classList.add("open");
   panel.querySelector("#kiran-ai-close").onclick=()=>{panel.classList.remove("open");if(listening&&recognition)recognition.stop();if("speechSynthesis"in window)window.speechSynthesis.cancel();};
