@@ -52,7 +52,7 @@
       const localAction=await markDoseFromStatement(text);
       if(localAction){pending.remove();history.push({role:"assistant",content:localAction.reply});add(localAction.reply,"assistant");speak(localAction.reply);return;}
       const db=await getClient();
-      const {data,error}=await db.functions.invoke("website-health-chat",{body:{messages:history.slice(-12)}});
+      const {data,error}=await db.functions.invoke("website-health-chat",{body:{messages:history.slice(-12),localTime:new Date().toString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}});
       if(error){let detail="Kiran AI is temporarily unavailable. Please try again.";try{const response=error.context;if(response&&typeof response.clone==="function"){const payload=await response.clone().json();if(payload?.error)detail=payload.error;}}catch{}throw new Error(detail);}
       if(!data||typeof data.reply!=="string")throw new Error(data?.error||"No response received.");
       pending.remove();history.push({role:"assistant",content:data.reply});add(data.reply,"assistant");speak(data.reply);
