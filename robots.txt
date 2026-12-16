@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Keep private account and dashboard areas out of search crawling.
+Disallow: /dashboard/
+Disallow: /auth/
+
+Sitemap: https://thekiran.in/sitemap.xml
