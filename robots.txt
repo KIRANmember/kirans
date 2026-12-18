@@ -5,4 +5,4 @@ Allow: /
 Disallow: /dashboard/
 Disallow: /auth/
 
-Sitemap: https://thekiran.in/sitemap.xml
+Sitemap: https://www.thekiran.in/sitemap.xml
