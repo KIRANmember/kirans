@@ -110,6 +110,47 @@ nav{height:82px;display:flex;align-items:center;justify-content:space-between}.b
 </div>
 </div>
 </section>
+
+<style>
+/* Additive enhancement: visual app walkthrough, clearly marked as illustrative. */
+.mm-app-preview{padding:86px 0;background:linear-gradient(120deg,#eee6f2 0%,#f8f1eb 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mm-app-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center}
+.mm-app-layout h2{font:800 clamp(42px,6vw,72px)/.9 Manrope;letter-spacing:-.09em;text-transform:uppercase;margin:14px 0 18px}
+.mm-app-layout h2 em{font-style:normal;color:var(--violet)}
+.mm-app-layout .app-intro{font-size:14px;line-height:1.8;color:#6c626c;max-width:430px}
+.mm-app-note{margin-top:22px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8a7c8c}
+.mm-app-shell{max-width:520px;margin:auto;padding:11px;border-radius:27px;background:#28212d;box-shadow:0 28px 70px #39243a24}
+.mm-app-screen{background:#fbf8fc;border-radius:19px;padding:23px;color:#30263a}
+.mm-app-top{display:flex;justify-content:space-between;align-items:center;font:800 10px Manrope;letter-spacing:.1em}
+.mm-app-greeting{font:800 26px Manrope;letter-spacing:-.06em;margin:27px 0 3px}
+.mm-app-date{font-size:9px;letter-spacing:.13em;color:#948797;text-transform:uppercase}
+.mm-app-progress{height:5px;border-radius:8px;background:#e7dfea;margin:17px 0 20px;overflow:hidden}
+.mm-app-progress i{display:block;width:66%;height:100%;background:#8b68a8;border-radius:8px}
+.mm-app-dose{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #eee7f0;border-radius:13px;padding:12px;margin-top:9px}
+.mm-app-pill{width:32px;height:32px;border-radius:10px;background:#e5d4f0;flex:none}
+.mm-app-dose:nth-of-type(4) .mm-app-pill{background:#f3dfd3}.mm-app-dose:nth-of-type(5) .mm-app-pill{background:#dce8e2}
+.mm-app-dose b{display:block;font-size:10px}.mm-app-dose small{display:block;font-size:8px;color:#918493;margin-top:3px}
+.mm-app-state{margin-left:auto;font-size:8px;letter-spacing:.08em;color:#63956c;font-weight:800}
+.mm-app-state.next{color:#b58a4c}.mm-app-privacy{margin-top:15px;font-size:8px;color:#928697;line-height:1.5}
+@media(max-width:760px){.mm-app-preview{padding:70px 0}.mm-app-layout{grid-template-columns:1fr;gap:30px}.mm-app-shell{width:100%}}
+</style>
+<section class="mm-app-preview" aria-labelledby="mm-app-title">
+ <div class="wrap mm-app-layout">
+  <div><div class="eyebrow">A LOOK AT THE DIGITAL SIDE</div><h2 id="mm-app-title">The routine,<br><em>at a glance.</em></h2><p class="app-intro">The connected MemoryMate experience is being developed alongside the physical dispenser. This illustrative screen shows how a simple daily schedule could be presented in the app.</p><p class="mm-app-note">Illustrative interface · Sample schedule only · Not a live patient account</p></div>
+  <div class="mm-app-shell" role="img" aria-label="Illustrative MemoryMate app schedule showing sample morning, afternoon and evening reminders">
+   <div class="mm-app-screen">
+    <div class="mm-app-top"><span>MEMORYMATE</span><span>DAILY OVERVIEW</span></div>
+    <div class="mm-app-greeting">Good morning.</div><div class="mm-app-date">YOUR SAMPLE DAILY ROUTINE</div>
+    <div class="mm-app-progress"><i></i></div>
+    <div class="mm-app-dose"><div class="mm-app-pill"></div><div><b>Morning routine</b><small>Sample reminder · 8:00 AM</small></div><span class="mm-app-state">SCHEDULED</span></div>
+    <div class="mm-app-dose"><div class="mm-app-pill"></div><div><b>Afternoon routine</b><small>Sample reminder · 1:00 PM</small></div><span class="mm-app-state next">UP NEXT</span></div>
+    <div class="mm-app-dose"><div class="mm-app-pill"></div><div><b>Evening routine</b><small>Sample reminder · 8:00 PM</small></div><span class="mm-app-state">LATER</span></div>
+    <div class="mm-app-privacy">Concept preview only. A reminder or device interaction does not verify that medicine has been swallowed.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="section" id="questions">
 <div class="wrap faq">
 <div class="eyebrow">A few things you may be wondering</div><h2>GOOD TO<br><em>KNOW.</em></h2>
