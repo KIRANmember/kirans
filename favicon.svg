@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 192 192"><image width="192" height="192" xlink:href="data:image/png;base64,DATA"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+<rect width="192" height="192" rx="38" fill="#0d1820"/>
+<path d="M37 137 48 61c2-14 18-19 28-8l24 27 19-27c10-14 27-9 29 7l8 77c1 10-6 17-16 17s-16-6-17-16l-4-42-14 19c-7 9-17 9-24 0L66 95l-5 43c-1 10-8 16-17 15-9-1-14-7-13-16Z" fill="#f7f6f2"/>
+<path d="m104 80 15-21c10-14 27-9 29 7l8 77c1 10-6 17-16 17s-16-6-17-16l-4-42-14 19c-4 5-9 7-14 6l-12-14Z" fill="#78bd87"/>
+<g transform="rotate(-35 43 38)"><rect x="26" y="30" width="36" height="16" rx="8" fill="#f7f6f2"/><path d="M44 30h10a8 8 0 0 1 0 16H44Z" fill="#78bd87"/></g>
+<g transform="rotate(-35 148 145)"><rect x="130" y="137" width="38" height="17" rx="8.5" fill="#f7f6f2"/><path d="M149 137h10a8.5 8.5 0 0 1 0 17h-10Z" fill="#78bd87"/></g>
+<ellipse cx="145" cy="38" rx="14" ry="9" transform="rotate(-25 145 38)" fill="#f7f6f2"/>
+<ellipse cx="40" cy="151" rx="14" ry="9" transform="rotate(25 40 151)" fill="#f7f6f2"/>
+</svg>
